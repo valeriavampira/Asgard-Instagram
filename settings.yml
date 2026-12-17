@@ -4,15 +4,15 @@
 #  Important: do not change the indentation (spaces at the start of a line)!
 # ============================================================
 
-# Language of the kit, its messages and your posts: "en" (English) or "de" (German)
-language: "en"
+# Language of the kit, its messages and your posts: "en" (English) or "es" (Spanish)
+language: "es"
 
 # Your Instagram username WITHOUT @ (safety check: the autopilot only ever
 # posts to this account, never to another one by mistake).
 instagram_name: "ellegadodeodin"
 
 # Written at the bottom of every image. Leave empty ("") = no name in the image.
-name_in_image: "@ellegadodeodin"
+instagram_account_id: "17841468058684009"
 
 # Your Instagram account ID: the long number (usually starting with 1784) below your
 # account name in the Meta dashboard under "Generate access tokens". Needed for tokens
