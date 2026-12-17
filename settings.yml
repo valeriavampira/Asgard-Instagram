@@ -4,8 +4,8 @@
 #  Important: do not change the indentation (spaces at the start of a line)!
 # ============================================================
 
-# Language of the kit, its messages and your posts: "en" (English) or "es" (Spanish)
-language: "es"
+# Language of the kit, its messages and your posts:
+language: "latam"
 
 # Your Instagram username WITHOUT @ (safety check: the autopilot only ever
 # posts to this account, never to another one by mistake).
@@ -25,7 +25,7 @@ instagram_account_id: 17841468058684009
 #  What is it about? For whom? Which tone? What should NOT appear?
 # ------------------------------------------------------------
 account:
-  description: "Topic: language: latam (argentina) nordic mythology. Audience: followers of an instagram page of a nordic themed place with bar and crafts. Tone: factual and helpful, speaking to the reader as 'you'. Please avoid: no advertising, no stories that arent cannon or havent been checked. Example of a typical post: 'Did you know the origins of Mjolnir?' Nordic mythology stories about the Gods, their stories, the creatures, scandinavia, iceland, norway viking era stories, use the Edda as reference and other cannon sources. Stories about the wolves that chase the sun and moon, Odin, Thor, Loki, Fenrir, Freja, Tyr, Baldr, Mjolnir, Odins ravens, the charriots pulled by goats and the goats fo Thor, the one pulled by cats from Freja, the yule origins and traditions, the 13 naughty icelandic elves, the yule icelandic cat, and all stories from these eras and areas."
+  description: "Topic: nordic mythology. Audience: followers of an instagram page of a nordic themed place with bar and crafts. Tone: factual and helpful, speaking to the reader as 'you'. Please avoid: no advertising, no stories that arent cannon or havent been checked. Example of a typical post: 'Did you know the origins of Mjolnir?' Nordic mythology stories about the Gods, their stories, the creatures, scandinavia, iceland, norway viking era stories, use the Edda as reference and other cannon sources. Stories about the wolves that chase the sun and moon, Odin, Thor, Loki, Fenrir, Freja, Tyr, Baldr, Mjolnir, Odins ravens, the charriots pulled by goats and the goats fo Thor, the one pulled by cats from Freja, the yule origins and traditions, the 13 naughty icelandic elves, the yule icelandic cat, and all stories from these eras and areas."
 
   # Look of all AI images (image posts and Reels). See examples: run the action "image-styles".
   #   "auto" = matching your description
@@ -214,9 +214,9 @@ stories:
   #   "emma", "ava"  US, female
   #   "sonia"        British, female
   #   "off"          no narrator, music only
-  voice: "auto"
+  voice: "christopher"
   # Speech rate: 1.0 = normal, 0.9 = faster, 1.1 = slower
-  speech_rate: 1.0
+  speech_rate: 1.1
 
   # Text AI: "cloudflare" (free) or "claude" (optional, paid,
   # needs the secret ANTHROPIC_API_KEY)
@@ -233,7 +233,7 @@ own_media:
   # This many photos/videos from the folder "media" go into one Reel
   per_reel: 8
   # How long each photo/video is shown (seconds)
-  seconds_per_clip: 3.5
+  seconds_per_clip: 5
   # Write a text into the Reel? (true/false). Where it comes from is set above under "texts".
   # With false the caption consists only of the hashtags.
   show_text: true
