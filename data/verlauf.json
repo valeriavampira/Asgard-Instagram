@@ -5,5 +5,30 @@
   },
   "zuletzt": {},
   "heute_bild": {},
-  "token_erneuert": "2026-12-17"
+  "token_erneuert": "2026-12-17",
+  "profil": {
+    "thema": "Exploring the fascinating world of Nordic mythology and its rich stories",
+    "stil": "factual and helpful",
+    "bildstil": "mystical, atmospheric illustrations with muted colors",
+    "bildmotiv": "Norse gods and goddesses in Scandinavian landscapes and scenes",
+    "hashtags": [
+      "#nordicmythology",
+      "#vikingera",
+      "#scandinavianfolklore",
+      "#icelandicmyths",
+      "#norwegianmythology",
+      "#edda",
+      "#norsegods",
+      "#mythology"
+    ],
+    "suchbegriffe": [
+      "Norse mythology",
+      "Viking era",
+      "Scandinavian folklore",
+      "Icelandic myths",
+      "Norse gods"
+    ],
+    "suchbegriffe_englisch": [],
+    "hash": "2b59251e8d9a"
+  }
 }
