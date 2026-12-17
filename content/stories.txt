@@ -1,0 +1,16 @@
+# ============================================================
+#  Your own stories (only for stories → source: "own_texts")
+#
+#  How it works:
+#  - First line = title, below it your text (bullet points are enough).
+#  - Between two stories, a line with only three dashes: ---
+#  - Lines starting with # are explanations and are ignored.
+#  - Every story is posted once. Simply add new ones at the bottom.
+#
+#  Example (without the # in front it would be posted):
+#  The Flannan Isles lighthouse
+#  In December 1900, three lighthouse keepers vanished without a trace ...
+#  ---
+#  Next title
+#  Next text ...
+# ============================================================

@@ -1,0 +1,238 @@
+# ============================================================
+#  Insta Autopilot – Settings
+#  Everything is set up here. Lines starting with # are only explanations.
+#  Important: do not change the indentation (spaces at the start of a line)!
+# ============================================================
+
+# Language of the kit, its messages and your posts: "en" (English) or "de" (German)
+language: "en"
+
+# Your Instagram username WITHOUT @ (safety check: the autopilot only ever
+# posts to this account, never to another one by mistake).
+instagram_name: "your_account_name"
+
+# Written at the bottom of every image. Leave empty ("") = no name in the image.
+name_in_image: "@your_account_name"
+
+# Your Instagram account ID: the long number (usually starting with 1784) below your
+# account name in the Meta dashboard under "Generate access tokens". Needed for tokens
+# that start with EAA (standard since 2026). Leave empty for older IGAA tokens.
+instagram_account_id: ""
+
+# ------------------------------------------------------------
+#  Your account in your own words (the most important part!)
+#  The AI derives topic, tone, image style and hashtags from it. 3 to 5 sentences:
+#  What is it about? For whom? Which tone? What should NOT appear?
+# ------------------------------------------------------------
+account:
+  description: ""
+
+  # Look of all AI images (image posts and Reels). See examples: run the action "image-styles".
+  #   "auto" = matching your description
+  #   "photo", "cinematic", "anime", "comic", "3d", "watercolor", "oil_painting", "sketch",
+  #   "pixel", "flat", "vintage", "dark", "fantasy"
+  image_style: "auto"
+
+# ------------------------------------------------------------
+#  Which kind of Reels? Enter exactly ONE (all of them include image posts):
+#    quotes     = text Reels: your text animated on an image or colour gradient
+#    stories    = voiced Reels: knowledge, tips or stories with AI images, narrator and subtitles
+#    own_media  = Reels from your own photos and videos (folder "media")
+# ------------------------------------------------------------
+content_type: "quotes"
+
+# ------------------------------------------------------------
+#  Texts (for image posts, text Reels and the text on media Reels)
+# ------------------------------------------------------------
+texts:
+  # Where do the texts for image posts and text Reels come from?
+  #   "ai"          = a free AI writes a new text for every post, matching your
+  #                   description (needs the Cloudflare account, see the guide)
+  #   "facts"       = surprising facts from Wikipedia, fact-checked, with the source in the image
+  #                   (for subjects like animals, nature, history, technology)
+  #   "quotes"      = real quotes with source (e.g. Bible verses, poets, philosophers, proverbs).
+  #                   Bible verses in the wording of the World English Bible, all others checked on Wikiquote.
+  #   "own_sources" = facts from your own documents in the folder sources
+  #                   (PDFs, text files, websites from sources/links.txt), fact-checked
+  #   "file"        = your own texts from content/posts.csv
+  source: "ai"
+
+  # Optional: leave empty = derived from your description
+  topic: ""
+  style: ""
+
+  # "cloudflare" (free) or "claude" (optional, paid)
+  text_ai: "cloudflare"
+
+# ------------------------------------------------------------
+#  Image posts
+# ------------------------------------------------------------
+image_post:
+  # What do image posts look like?
+  #   "ai_with_text"    = AI image matching the text, the text is written large on it
+  #   "ai_without_text" = only the AI image, the text is in the caption
+  #   "text"            = text on a colour gradient (or on your photos in the folder backgrounds)
+  #   "own_photos"      = your photos from the folder media, with the text on them
+  style: "ai_with_text"
+  # Optional, for pros: your own image style in English (overrides account → image_style)
+  image_style: ""
+  motif: ""
+
+# ------------------------------------------------------------
+#  Schedule
+# ------------------------------------------------------------
+schedule:
+  # Your timezone, e.g. America/New_York, America/Los_Angeles, Europe/London, Australia/Sydney
+  timezone: "America/New_York"
+
+  # Image post in the feed. Image and Reel can alternate (different days)
+  # or both come on the same day (different times).
+  image:
+    active: true
+    days: [mon, tue, wed, thu, fri, sat, sun]
+    time: "18:00"
+
+  # Reel
+  reel:
+    active: true
+    days: [sun]
+    time: "17:00"
+
+  # Story: also posts the main post of the day as a story
+  # (the image if there is one today, otherwise the Reel's cover image)
+  #   with: "both" = with every post, "image" = only on image days, "reel" = only on Reel days
+  story:
+    active: true
+    with: "both"
+
+# Order of the texts from content/posts.csv:
+#   random    = random, but no repeats until all have been used
+#   in_order  = from top to bottom
+order: "random"
+
+# ------------------------------------------------------------
+#  Design
+# ------------------------------------------------------------
+design:
+  # Font for the text: Poppins-Bold, Poppins-SemiBold or Poppins-Regular
+  # (put your own .ttf file into the folder "fonts" and enter its name here)
+  font: "Poppins-Bold"
+  text_color: "#FFFFFF"
+
+  # How much your own background photos are darkened (0 = not at all, 100 = black)
+  darken: 40
+
+  # If there are NO photos in the folder "backgrounds", the autopilot creates
+  # colour gradients from these colour pairs (top to bottom).
+  gradients:
+    - ["#0F2027", "#2C5364"]
+    - ["#232526", "#414345"]
+    - ["#42275A", "#734B6D"]
+    - ["#1D2B64", "#5C4B51"]
+    - ["#134E5E", "#2B6B4F"]
+    - ["#3A1C71", "#B2475D"]
+
+# ------------------------------------------------------------
+#  Caption & hashtags
+# ------------------------------------------------------------
+caption:
+  # Placeholders: {text} = the text, {author} = author (if given),
+  # {hashtags} = automatically chosen hashtags
+  template: "{text}\n{author}\n\n{hashtags}"
+  hashtag_count: 7
+
+hashtags:
+  # A few are always taken from this list. Leave empty = derived from your description.
+  general: []
+  # Optional, only for your own texts in posts.csv: hashtags per category (column "category"),
+  # e.g.  Training: ["#training", "#workout"]
+  by_category: {}
+
+# ------------------------------------------------------------
+#  Reel
+# ------------------------------------------------------------
+reel:
+  # Volume of the music from the folder "music" (0.0 to 1.0)
+  music_volume: 0.3
+  # Text Reels: at least this many seconds (0 = automatic by text length, 6 to 14 s)
+  min_duration: 0
+
+# ------------------------------------------------------------
+#  Only for content_type "stories"
+# ------------------------------------------------------------
+stories:
+  # Optional: topic in one sentence. Leave empty = derived from your description.
+  #   e.g. "True creepy stories and mysterious criminal cases"
+  topic: ""
+
+  # What are the voiced Reels about?
+  #   "knowledge"   = tips, how-tos and facts on your topic (fits almost always).
+  #                   For subjects (animals, nature, history …) facts from Wikipedia,
+  #                   for travel destinations from the travel guide Wikivoyage.
+  #   "wikipedia"   = true stories, facts from Wikipedia, with source
+  #   "retelling"   = well-known stories retold: Bible, legends, fairy tales, myths, fables.
+  #                   Where possible from the original text (World English Bible, tales from Wikisource).
+  #   "fiction"     = the AI invents stories on your topic (e.g. horror).
+  #                   The caption automatically says "Fictional story".
+  #   "own_texts"   = from your own texts in content/stories.txt
+  #   "own_sources" = from your documents in the folder sources (PDFs, text files, websites)
+  source: "knowledge"
+
+  # Images in the Reel: "ai" (generated to match), "own" (your photos from the folder media)
+  # or "mixed" (alternating your photos and AI images)
+  images: "ai"
+
+  # Optional. For "wikipedia": extra search terms (otherwise the AI suggests articles itself).
+  # For "fiction": ideas from which the AI invents a story each time.
+  # The more terms, the more variety. Leave empty = derived from your description.
+  search_terms: []
+
+  # Only for "wikipedia", optional: articles that come first (exact title from Wikipedia)
+  start_articles: []
+
+  # Optional, for pros: your own image style in English (overrides account → image_style)
+  image_style: ""
+
+  # Colour for highlighted words in the subtitles
+  accent_color: "#F5B700"
+
+  # Sound of the narrator: "auto" (matching the tone of your description), "neutral",
+  # "dark" (deeper, slower, with reverb, ideal for horror) or "calm"
+  mood: "auto"
+
+  # Number of scenes per story: 4 = approx. 30 s, 6 = approx. 45 s, 9 = approx. 65 s
+  scenes: 6
+
+  # Narrator (all free). Listen to them: run the action "voice-samples".
+  #   "auto"         = "christopher" for dark accounts, otherwise "andrew" (recommended)
+  #   "andrew"       US, warm and natural
+  #   "christopher"  US, deep and calm, great for horror and mystery
+  #   "guy"          US, lively
+  #   "brian"        US, relaxed and friendly
+  #   "thomas"       British
+  #   "emma", "ava"  US, female
+  #   "sonia"        British, female
+  #   "off"          no narrator, music only
+  voice: "auto"
+  # Speech rate: 1.0 = normal, 0.9 = faster, 1.1 = slower
+  speech_rate: 1.0
+
+  # Text AI: "cloudflare" (free) or "claude" (optional, paid,
+  # needs the secret ANTHROPIC_API_KEY)
+  text_ai: "cloudflare"
+
+  # Fixed hashtags for every Reel (plus 2-3 matching the story).
+  # Leave empty = derived from your description.
+  hashtags: []
+
+# ------------------------------------------------------------
+#  Only for content_type "own_media"
+# ------------------------------------------------------------
+own_media:
+  # This many photos/videos from the folder "media" go into one Reel
+  per_reel: 4
+  # How long each photo/video is shown (seconds)
+  seconds_per_clip: 2.5
+  # Write a text into the Reel? (true/false). Where it comes from is set above under "texts".
+  # With false the caption consists only of the hashtags.
+  show_text: true
