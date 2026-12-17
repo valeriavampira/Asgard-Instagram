@@ -9,10 +9,10 @@ language: "en"
 
 # Your Instagram username WITHOUT @ (safety check: the autopilot only ever
 # posts to this account, never to another one by mistake).
-instagram_name: "your_account_name"
+instagram_name: "ellegadodeodin"
 
 # Written at the bottom of every image. Leave empty ("") = no name in the image.
-name_in_image: "@your_account_name"
+name_in_image: "@ellegadodeodin"
 
 # Your Instagram account ID: the long number (usually starting with 1784) below your
 # account name in the Meta dashboard under "Generate access tokens". Needed for tokens
@@ -25,13 +25,13 @@ instagram_account_id: ""
 #  What is it about? For whom? Which tone? What should NOT appear?
 # ------------------------------------------------------------
 account:
-  description: ""
+  description: "Topic: nordic mythology. Audience: followers of an instagram page of a nordic themed place with bar and crafts. Tone: factual and helpful, speaking to the reader as 'you'. Please avoid: no advertising, no stories that arent cannon or havent been checked. Example of a typical post: 'Did you know the origins of Mjolnir?' Nordic mythology stories about the Gods, their stories, the creatures, scandinavia, iceland, norway viking era stories, use the Edda as reference and other cannon sources. Stories about the wolves that chase the sun and moon, Odin, Thor, Loki, Fenrir, Freja, Tyr, Baldr, Mjolnir, Odins ravens, the charriots pulled by goats and the goats fo Thor, the one pulled by cats from Freja, the yule origins and traditions, the 13 naughty icelandic elves, the yule icelandic cat, and all stories from these eras and areas."
 
   # Look of all AI images (image posts and Reels). See examples: run the action "image-styles".
   #   "auto" = matching your description
   #   "photo", "cinematic", "anime", "comic", "3d", "watercolor", "oil_painting", "sketch",
   #   "pixel", "flat", "vintage", "dark", "fantasy"
-  image_style: "auto"
+  image_style: "fantasy"
 
 # ------------------------------------------------------------
 #  Which kind of Reels? Enter exactly ONE (all of them include image posts):
@@ -39,7 +39,7 @@ account:
 #    stories    = voiced Reels: knowledge, tips or stories with AI images, narrator and subtitles
 #    own_media  = Reels from your own photos and videos (folder "media")
 # ------------------------------------------------------------
-content_type: "quotes"
+content_type: "stories"
 
 # ------------------------------------------------------------
 #  Texts (for image posts, text Reels and the text on media Reels)
@@ -55,7 +55,7 @@ texts:
   #   "own_sources" = facts from your own documents in the folder sources
   #                   (PDFs, text files, websites from sources/links.txt), fact-checked
   #   "file"        = your own texts from content/posts.csv
-  source: "ai"
+  source: "facts"
 
   # Optional: leave empty = derived from your description
   topic: ""
@@ -83,20 +83,20 @@ image_post:
 # ------------------------------------------------------------
 schedule:
   # Your timezone, e.g. America/New_York, America/Los_Angeles, Europe/London, Australia/Sydney
-  timezone: "America/New_York"
+  timezone: "America/Argentina/Buenos_Aires"
 
   # Image post in the feed. Image and Reel can alternate (different days)
   # or both come on the same day (different times).
   image:
-    active: true
-    days: [mon, tue, wed, thu, fri, sat, sun]
-    time: "18:00"
+    active: false
+    days: [mon]
+    time: "16:30"
 
   # Reel
   reel:
     active: true
-    days: [sun]
-    time: "17:00"
+    days: [tue, thu]
+    time: "16:30"
 
   # Story: also posts the main post of the day as a story
   # (the image if there is one today, otherwise the Reel's cover image)
@@ -143,7 +143,7 @@ caption:
 
 hashtags:
   # A few are always taken from this list. Leave empty = derived from your description.
-  general: []
+  general: ["#nordic", "#viking", "#thor", "#odin", "#valhalla"]
   # Optional, only for your own texts in posts.csv: hashtags per category (column "category"),
   # e.g.  Training: ["#training", "#workout"]
   by_category: {}
@@ -155,7 +155,7 @@ reel:
   # Volume of the music from the folder "music" (0.0 to 1.0)
   music_volume: 0.3
   # Text Reels: at least this many seconds (0 = automatic by text length, 6 to 14 s)
-  min_duration: 0
+  min_duration: 15
 
 # ------------------------------------------------------------
 #  Only for content_type "stories"
@@ -176,7 +176,7 @@ stories:
   #                   The caption automatically says "Fictional story".
   #   "own_texts"   = from your own texts in content/stories.txt
   #   "own_sources" = from your documents in the folder sources (PDFs, text files, websites)
-  source: "knowledge"
+  source: "retelling"
 
   # Images in the Reel: "ai" (generated to match), "own" (your photos from the folder media)
   # or "mixed" (alternating your photos and AI images)
@@ -201,7 +201,7 @@ stories:
   mood: "auto"
 
   # Number of scenes per story: 4 = approx. 30 s, 6 = approx. 45 s, 9 = approx. 65 s
-  scenes: 6
+  scenes: 9
 
   # Narrator (all free). Listen to them: run the action "voice-samples".
   #   "auto"         = "christopher" for dark accounts, otherwise "andrew" (recommended)
@@ -209,7 +209,8 @@ stories:
   #   "christopher"  US, deep and calm, great for horror and mystery
   #   "guy"          US, lively
   #   "brian"        US, relaxed and friendly
-  #   "thomas"       British
+  #   "ryan"         British
+  #   "thomas"       British, a bit deeper
   #   "emma", "ava"  US, female
   #   "sonia"        British, female
   #   "off"          no narrator, music only
@@ -230,9 +231,9 @@ stories:
 # ------------------------------------------------------------
 own_media:
   # This many photos/videos from the folder "media" go into one Reel
-  per_reel: 4
+  per_reel: 8
   # How long each photo/video is shown (seconds)
-  seconds_per_clip: 2.5
+  seconds_per_clip: 3.5
   # Write a text into the Reel? (true/false). Where it comes from is set above under "texts".
   # With false the caption consists only of the hashtags.
   show_text: true
