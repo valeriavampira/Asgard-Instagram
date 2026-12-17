@@ -9,7 +9,7 @@ from PIL import Image
 
 from . import design, ki_bilder, video
 from .einstellungen import MEDIEN
-from .sprache import EN, t
+from .sprache import EN, ES, aus, t
 
 BILDENDUNGEN = (".jpg", ".jpeg", ".png", ".webp", ".heic")
 
@@ -39,9 +39,11 @@ def segmente(cfg, skript):
     teile = [{"text": skript["hook"]["text"], "bild": 0, "gross": True}]
     teile += [{"text": s["text"], "bild": i + 1, "gross": False} for i, s in enumerate(skript["szenen"])]
     teile.append({"text": skript["frage"], "bild": 0, "gross": True,
-                  "unterzeile": t(f"Folge {name} für mehr", f"Follow {name} for more"),
+                  "unterzeile": t(f"Folge {name} für mehr", aus(f"Follow {name} for more",
+                                                                     f"Seguí a {name} para más historias")),
                   "sprechen": skript["frage"].replace("*", "") + t(" Schreib es in die Kommentare.",
-                                                                   " Tell me in the comments.")})
+                                                                   aus(" Tell me in the comments.",
+                                                                       " Contámelo en los comentarios."))})
     return teile
 
 
@@ -113,7 +115,13 @@ def geschichten_reel(cfg, skript, ziel, musik=None, sprecher=None, bild_quelle=N
         prompts = [skript["hook"]["bild"]] + [s["bild"] for s in skript["szenen"]]
         bilder, quellen = [], []
         for i, prompt in enumerate(prompts):
-            bild = bild_quelle(f"{prompt}, {g['bildstil'] or 'cinematic painting, dramatic light'}, vertical 9:16, no text")
+            stil = g['bildstil'] or 'cinematic painting, dramatic light'
+            if g.get("quelle") == "edda":  # Figuren so malen, wie die Edda sie beschreibt
+                from . import nordisch
+
+                bild = bild_quelle(nordisch.bild_prompt(prompt, stil))
+            else:
+                bild = bild_quelle(f"{prompt}, {stil}, vertical 9:16, no text")
             if bild is None:
                 bild = design.hintergrund(cfg, f"verlauf:{zufall.randrange(len(cfg['farbverlaeufe']))}", design.HOCH)
                 quellen.append("farbverlauf")
@@ -168,11 +176,24 @@ if EN:
         "fiktion": "Fictional story, made up. Images AI-generated.",
         "eigene_texte": "Images AI-generated.",
     }
-KI_BILDER = t("Bilder KI-generiert.", "Images AI-generated.")
+if ES:
+    HERKUNFT = {
+        "eigene_quellen": "Fuente: {quelle}. Imágenes generadas con IA.",
+        "wissen": "Imágenes generadas con IA.",
+        "nacherzaehlung": "Basado en {quelle}. Imágenes generadas con IA.",
+        "wikipedia": "Fuente: Wikipedia ({titel}). Imágenes generadas con IA.",
+        "fiktion": "Historia ficticia. Imágenes generadas con IA.",
+        "eigene_texte": "Imágenes generadas con IA.",
+    }
+KI_BILDER = t("Bilder KI-generiert.", aus("Images AI-generated.", "Imágenes generadas con IA."))
 
 
 def _herkunft(skript):
     art = skript.get("quelle_art", "wikipedia")
+    if art == "edda":
+        from . import nordisch
+
+        return nordisch.herkunft(skript)
     if art == "nacherzaehlung":
         q = skript.get("quelle") or ""
         if skript.get("quelle_projekt") == "wikipedia" and skript.get("quelle_artikel"):

@@ -20,7 +20,7 @@ import time
 import requests
 
 from .einstellungen import EIGENE_TEXTE, KitFehler
-from .sprache import EN, WIKI, falsche_sprache, t
+from .sprache import EN, ES, WIKI, ausgabesprache_regel, falsche_sprache, t
 
 WIKI_API = "https://{lang}.wikipedia.org/w/api.php"
 def _cf_oder_pollinations(nachrichten, modell):
@@ -316,8 +316,11 @@ REGELN_EN = """Rules:
 - Exactly 1 keyword per scene in *asterisks* (it gets highlighted in colour): the most important noun or the
   surprise, not an adjective like "dark" or "cold".
 - Respectful, no gory details.
-- "bild": image description IN ENGLISH, 10 to 25 words: place, mood, light, objects.
-  No recognisable real people (prefer silhouettes), no text in the image, no blood.
+- "bild": image description IN ENGLISH, 15 to 30 words: place, mood, light, objects. Name mythological
+  beings and objects explicitly (e.g. "Thor", "the wolf Fenrir", "Odin's ravens") so the image matches the story.
+  One clear subject per image. Prefer wide or medium-wide shots: landscapes, creatures, objects and at most two
+  figures, seen from a distance, from behind or in silhouette. No close-ups of faces or hands, no crowds,
+  no modern objects. No recognisable real people, no text in the image, no blood.
 - "hashtags": 2 to 3 fitting English hashtags.
 - Keep the JSON keys exactly as shown (they are German), but write all values in English."""
 
@@ -374,7 +377,24 @@ def system_prompt(thema, quelle="wikipedia", szenen=6, beschreibung=""):
     regeln = QUELLEN_REGELN_EN if EN else QUELLEN_REGELN
     text = (KOPF_EN if EN else KOPF).format(thema=thema, beschreibung=zusatz) + regeln[quelle] + FORMAT + (
         REGELN_EN if EN else REGELN)
-    return text.replace("{szenen}", str(szenen)).replace("{bogen}", bogen)
+    text = text.replace("{szenen}", str(szenen)).replace("{bogen}", bogen)
+    return _spanisch(text) if ES else text
+
+
+# Spanische Posts: die englischen Anweisungen bleiben, nur die Ausgabesprache wird ausgetauscht.
+_ES_ERSETZEN = [
+    ("short Instagram Reels in English", "short Instagram Reels in Argentine Spanish"),
+    ("modern, lively English", "modern, lively Argentine Spanish"),
+    ("Only simple, natural English words", "Only simple, natural Spanish words as spoken in Argentina"),
+    ("2 to 3 fitting English hashtags.", "2 to 3 fitting Spanish hashtags without accents (e.g. #mitologianordica)."),
+    ("but write all values in English.", 'but write all values in Argentine Spanish, only "bild" stays in English.'),
+]
+
+
+def _spanisch(text):
+    for alt, neu in _ES_ERSETZEN:
+        text = text.replace(alt, neu)
+    return text + ausgabesprache_regel()
 
 
 def _anfuehrungszeichen_reparieren(text):
@@ -429,7 +449,10 @@ def pruefen(skript, soll=6):
     p = []
     teile = [(skript.get("hook") or {}).get("text", "")] + [s.get("text", "") for s in skript.get("szenen") or []
                                                            if isinstance(s, dict)] + [skript.get("frage", "")]
-    if any(englisch(x) for x in teile):
+    if ES and any(englisch(x) for x in teile):
+        p.append("Parts are not in Spanish. Write EVERYTHING in Argentine Spanish, every sentence, even if the "
+                 "source is in English. Only \"bild\" stays in English")
+    elif any(englisch(x) for x in teile):
         p.append(t("Teile sind auf Englisch. Schreibe ALLES auf Deutsch, jeden Satz, auch wenn die Quelle "
                    "englisch ist oder du auf Englisch nachdenkst",
                    "Parts are not in English. Write EVERYTHING in English, every sentence, even if the source "
@@ -604,6 +627,8 @@ def skript_schreiben(g, titel, text, chat=None, quelle="wikipedia"):
     fremd = _fremdsprachig(text)
     hinweis = t(" Der Text ist englisch: schreibe trotzdem auf DEUTSCH und übersetze genau.",
                 " The text is in another language: still write in ENGLISH and translate accurately.") if fremd else ""
+    if ES:
+        hinweis = " The text is in English: still write in ARGENTINE SPANISH and translate accurately."
     if quelle in ("fiktion", "wissen", "nacherzaehlung"):
         nutzer = text
     elif quelle == "eigene_quelle":
@@ -728,7 +753,8 @@ def ideen(g, art, bisher, chat=None, n=8, zufall=random):
     system = t("Du hilfst bei der Planung eines deutschsprachigen Instagram-Accounts.\n"
                f"Beschreibung des Accounts: {g.get('beschreibung') or g.get('thema')}\n"
                f"Thema: {g.get('thema', '')}\nAntworte NUR mit JSON.",
-               "You help plan an English-language Instagram account.\n"
+               ("You help plan a Spanish-language (Argentina) Instagram account.\n" if ES else
+                "You help plan an English-language Instagram account.\n") +
                f"Account description: {g.get('beschreibung') or g.get('thema')}\n"
                f"Topic: {g.get('thema', '')}\nAnswer ONLY with JSON. Keep the JSON keys exactly as requested.")
     auftrag = (IDEEN_EN if EN else IDEEN)[art].format(n=n) + t(
@@ -937,8 +963,36 @@ def _eigene_quellen(g, verlauf, chat=None):
                       "No Reel could be written from your own sources right now. The next run tries again."))
 
 
+def _edda(g, verlauf, chat=None):
+    """Feste Geschichtenliste aus content/edda.csv mit Originaltext (siehe nordisch.py)."""
+    from . import nordisch
+
+    eintraege = nordisch.laden()
+    benutzt = set(verlauf.get("wiki_benutzt", []))
+    abgelehnt = set(verlauf.get("wiki_abgelehnt", []))
+    for eintrag in nordisch.reihenfolge(eintraege, benutzt, abgelehnt)[:3]:
+        text, art = nordisch.originaltext(eintrag)
+        if not text:
+            print(f"- {eintrag['titulo']}: " + t("kein Quelltext erreichbar", "no source text reachable"))
+            continue
+        skript, grund = skript_schreiben(g, eintrag["titulo"], nordisch.auftrag(eintrag, art) + "\n" + text, chat,
+                                         quelle="nacherzaehlung_text")
+        if skript:
+            skript.update(quelle_art="edda", quelle=eintrag.get("fuente", ""), titel=skript.get("titel") or
+                          eintrag["titulo"], merken=[f"edda:{eintrag['id']}"], quelle_projekt=art,
+                          quelle_artikel=eintrag.get("wikipedia_titel", ""))
+            print(f"+ {eintrag['titulo']} ({eintrag.get('fuente', '')}, {art}): " + GESCHRIEBEN)
+            return skript
+        print(f"- {eintrag['titulo']}: {grund}")
+        verlauf["wiki_abgelehnt"] = (verlauf.get("wiki_abgelehnt", []) + [f"edda:{eintrag['id']}"])[-500:]
+    raise KitFehler(t("Gerade ließ sich keine Edda-Geschichte schreiben. Beim nächsten Lauf neuer Versuch.",
+                      "No Edda story could be written right now. The next run tries again."))
+
+
 def neue_geschichte(g, verlauf, http=HTTP, chat=None, zufall=random):
     """Wählt je nach Einstellung die Quelle."""
+    if g.get("quelle") == "edda":
+        return _edda(g, verlauf, chat)
     if g.get("quelle") == "eigene_quellen":
         return _eigene_quellen(g, verlauf, chat)
     if g.get("quelle") == "wissen":

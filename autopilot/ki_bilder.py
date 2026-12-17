@@ -55,7 +55,9 @@ def stil_name(schluessel):
 STIL_PROBE_MOTIV = "a small cozy house by a lake with mountains behind it, a cat sitting on the porch, evening"
 
 OHNE_TEXT = "clean composition, plain unmarked surfaces, no text"
-MODELLE = ["@cf/black-forest-labs/flux-1-schnell", "@cf/black-forest-labs/flux-2-klein-4b"]
+# FLUX.2 klein zuerst: deutlich weniger Fehler bei Körpern, Händen und Gegenständen als FLUX.1 schnell,
+# braucht aber nur ca. 160 der 10.000 kostenlosen Neurons pro Bild. schnell bleibt als Ersatz.
+MODELLE = ["@cf/black-forest-labs/flux-2-klein-4b", "@cf/black-forest-labs/flux-1-schnell"]
 BREITE, HOEHE = 768, 1344
 
 
@@ -86,7 +88,7 @@ def _erzeugen_cloudflare(prompt, http=requests, schlafen=time.sleep):
                                      files={k: (None, v) for k, v in form.items()}, timeout=180)
                 else:
                     resp = http.post(url, headers={"Authorization": f"Bearer {token}"},
-                                     json={"prompt": prompt, "steps": 4}, timeout=180)
+                                     json={"prompt": prompt, "steps": 8}, timeout=180)
                 if resp.ok:
                     return Image.open(io.BytesIO(_bild_aus(resp))).convert("RGB")
                 if "daily free allocation" in resp.text:

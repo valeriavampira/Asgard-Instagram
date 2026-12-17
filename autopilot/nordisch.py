@@ -1,0 +1,230 @@
+"""Nordische Mythologie: feste Geschichtenliste aus der Edda (content/edda.csv) und Figurenblatt für KI-Bilder.
+
+Quelle "edda" (settings.yml → stories → source: "edda"):
+- Jede Zeile in content/edda.csv ist eine Geschichte mit genauer Fundstelle (z.B. Gylfaginning XXXIV).
+- Der Originaltext (Prosa-Edda von Snorri Sturluson in der Übersetzung von A. G. Brodeur, Lieder-Edda in der
+  Übersetzung von H. A. Bellows, beide gemeinfrei) wird beim Lauf geladen und nur die genannten Kapitel
+  werden der KI gegeben. Die KI erzählt nur daraus nach, danach läuft der Faktencheck gegen diesen Text.
+- Klappt das nicht, nimmt das Kit den englischen Wikipedia-Artikel aus der Spalte "wikipedia".
+- Geschichten mit passendem Monat (Spalte "meses", z.B. 12 für Yule) kommen in dem Monat zuerst.
+"""
+import csv
+import datetime
+import os
+import re
+import unicodedata
+
+import requests
+
+from .einstellungen import INHALTE, KitFehler
+from .sprache import aus, t
+
+LISTE = os.path.join(INHALTE, "edda.csv")
+MAX_ZEICHEN = 16000
+HTTP = requests.Session()
+HTTP.headers["User-Agent"] = "Insta-Autopilot/2.0 (Edda-Geschichten)"
+
+# Kurzname in edda.csv → Adressen (erste zuerst, die zweite als Ersatz)
+QUELLEN = {
+    "gylfaginning": ["https://archive.sacred-texts.com/neu/pre/pre04.htm",
+                     "https://sacred-texts.com/book/the-prose-edda/gylfaginning"],
+    "skaldskaparmal": ["https://archive.sacred-texts.com/neu/pre/pre05.htm",
+                       "https://sacred-texts.com/book/the-prose-edda/skaldskaparmal"],
+}
+POETISCH = "https://sacred-texts.com/book/the-poetic-edda/{}"
+
+
+def _normal(text):
+    """Klein, ohne Akzente (Fenrir = Fenrír, Skaði ≈ Skadi), für den Abgleich der Prüfwörter."""
+    text = str(text).lower().replace("ð", "d").replace("þ", "th").replace("æ", "ae").replace("ø", "o")
+    return "".join(c for c in unicodedata.normalize("NFKD", text) if not unicodedata.combining(c))
+
+
+def laden(pfad=LISTE):
+    """Liste der Geschichten als Dicts. Zeilen mit # am Anfang sind Erklärungen."""
+    if not os.path.exists(pfad):
+        raise KitFehler(t("content/edda.csv fehlt.", "content/edda.csv is missing."))
+    with open(pfad, encoding="utf-8-sig") as f:
+        zeilen = [z for z in f if z.strip() and not z.lstrip().startswith("#")]
+    eintraege = []
+    for z in csv.DictReader(zeilen, delimiter=";"):
+        z = {k.strip(): (v or "").strip() for k, v in z.items() if k}
+        if z.get("id") and z.get("titulo"):
+            z["meses"] = [int(m) for m in re.findall(r"\d+", z.get("meses", ""))]
+            eintraege.append(z)
+    return eintraege
+
+
+def reihenfolge(eintraege, benutzt, abgelehnt=(), heute=None):
+    """Noch nicht gepostete Geschichten, die zum Monat passenden zuerst. Alles durch: wieder von vorn."""
+    monat = (heute or datetime.date.today()).month
+    frei = [e for e in eintraege if f"edda:{e['id']}" not in benutzt]
+    if not frei:
+        frei = list(eintraege)
+    # außerhalb ihres Monats kommen Saison-Geschichten (z.B. Yule) nicht dran
+    frei = [e for e in frei if not e["meses"] or monat in e["meses"]] or frei
+    frei.sort(key=lambda e: (f"edda:{e['id']}" in abgelehnt, not (e["meses"] and monat in e["meses"])))
+    return frei
+
+
+# ---------------------------------------------------------------- Originaltext laden
+
+def _seitentext(url, http=HTTP):
+    from .eigene_quellen import _NurText, _sauber
+
+    resp = http.get(url, timeout=40)
+    resp.raise_for_status()
+    p = _NurText()
+    p.feed(resp.text)
+    text = _sauber("".join(p.teile))
+    # Seitenzahlen der Buchausgabe ("p. 87", "{p. 87}") stören beim Nacherzählen
+    return re.sub(r"\{?\s*p\.\s*\d+\s*\}?", " ", text)
+
+
+ROEMISCH = {"I": 1, "V": 5, "X": 10, "L": 50, "C": 100}
+
+
+def roemisch(zahl):
+    wert, vorher = 0, 0
+    for z in reversed(zahl.upper()):
+        n = ROEMISCH[z]
+        wert = wert - n if n < vorher else wert + n
+        vorher = max(vorher, n)
+    return wert
+
+
+def kapitel_bereiche(angabe):
+    """'XLV-XLVII, L' → [(45, 47), (50, 50)]"""
+    bereiche = []
+    for teil in re.split(r"[,+]", angabe):
+        teil = teil.strip().upper()
+        if not teil:
+            continue
+        von, _, bis = teil.partition("-")
+        bereiche.append((roemisch(von.strip()), roemisch((bis or von).strip())))
+    return bereiche
+
+
+def kapitel(text, angabe):
+    """Schneidet die genannten Kapitel aus einem Text, in dem jedes Kapitel mit "XIV. " beginnt."""
+    marken = []
+    for m in re.finditer(r"(?m)^[ \t]*([IVXLC]{1,7})\.\s+(?=\S)", text):
+        n = roemisch(m.group(1))
+        if not marken or n == marken[-1][0] + 1:  # nur fortlaufende Kapitel, keine Aufzählungen im Text
+            marken.append((n, m.start()))
+    if not marken:
+        return ""
+    stuecke = []
+    for von, bis in kapitel_bereiche(angabe):
+        start = next((pos for n, pos in marken if n == von), None)
+        if start is None:
+            return ""
+        ende = next((pos for n, pos in marken if n == bis + 1), len(text))
+        stuecke.append(text[start:ende].strip())
+    return "\n\n".join(stuecke)
+
+
+def _pruefwort_ok(text, clave):
+    if not clave:
+        return True
+    n = _normal(text)
+    return any(_normal(w.strip()) in n for w in clave.split("/") if w.strip())
+
+
+def originaltext(eintrag, http=HTTP):
+    """(Quelltext, Art) für einen Eintrag: Art "edda" (Original) oder "wikipedia" (Ersatz), sonst (None, "")."""
+    quelle = eintrag.get("url", "").strip()
+    adressen = []
+    if quelle in QUELLEN:
+        adressen = QUELLEN[quelle]
+    elif quelle.startswith("poema:"):
+        adressen = [POETISCH.format(quelle.removeprefix("poema:").strip())]
+    elif quelle.startswith("https://"):
+        adressen = [quelle]
+    for url in adressen:
+        try:
+            text = _seitentext(url, http)
+        except Exception as exc:  # noqa: BLE001 - nächste Adresse oder Wikipedia
+            print(t(f"  {url} nicht erreichbar ({type(exc).__name__})", f"  {url} not reachable ({type(exc).__name__})"))
+            continue
+        if eintrag.get("capitulos"):
+            text = kapitel(text, eintrag["capitulos"])
+        if len(text) >= 400 and _pruefwort_ok(text, eintrag.get("clave", "")):
+            return text[:MAX_ZEICHEN], "edda"
+        print(t(f"  {url}: Kapitel {eintrag.get('capitulos', '')} nicht gefunden oder passt nicht",
+                f"  {url}: chapter {eintrag.get('capitulos', '')} not found or does not match"))
+    if eintrag.get("wikipedia"):
+        from .geschichten import _wissensartikel
+
+        a = _wissensartikel(eintrag["wikipedia"])
+        if a and _pruefwort_ok(a[2], eintrag.get("clave", "")):
+            eintrag["wikipedia_titel"] = a[1]
+            return a[2][:MAX_ZEICHEN], "wikipedia"
+    return None, ""
+
+
+def auftrag(eintrag, art="edda"):
+    """Text für die KI: worauf sie sich konzentrieren soll, dann der Quelltext."""
+    kopf = f'Story: "{eintrag["titulo"]}" ({eintrag.get("fuente", "")}).\n'
+    if eintrag.get("foco"):
+        kopf += ("Retell ONLY this part of the source, leave out everything else: " + eintrag["foco"] + "\n")
+    if art == "edda":
+        kopf += ("The source is an old English translation with footnotes and verse. Ignore footnotes, page "
+                 "numbers and scholarly remarks; tell only the story itself.\n")
+    return kopf
+
+
+def herkunft(skript):
+    """Quellenangabe für die Caption."""
+    if skript.get("quelle_projekt") == "wikipedia":
+        return aus(f"Retold from {skript.get('quelle', '')} (summary after Wikipedia: {skript.get('quelle_artikel', '')}). "
+                   "Images AI-generated.",
+                   f"Basado en {skript.get('quelle', '')} (resumen según Wikipedia: {skript.get('quelle_artikel', '')}). "
+                   "Imágenes generadas con IA.")
+    return aus(f"Retold from {skript.get('quelle', '')}. Images AI-generated.",
+               f"Basado en {skript.get('quelle', '')}. Imágenes generadas con IA.")
+
+
+# ---------------------------------------------------------------- Figurenblatt für KI-Bilder
+
+# Damit die Bild-KI die Figuren so malt, wie die Überlieferung sie beschreibt (z.B. Mjölnir mit kurzem Stiel,
+# Odin mit einem Auge). Nur sichtbare Merkmale, auf Englisch.
+FIGUREN = [
+    (r"\bthor\b", "Thor: muscular red-bearded Norse god in a simple tunic and iron belt, holding a short-handled "
+                  "iron war hammer"),
+    (r"\bodin\b|\bodín\b", "Odin: old Norse god with a grey beard, only one eye, a wide-brimmed hat and a long "
+                           "dark blue cloak, holding a spear"),
+    (r"\bloki\b", "Loki: slender, clean-shaven trickster god with dark red hair and a sly smile"),
+    (r"\bfreyja\b|\bfreya\b", "Freyja: Norse goddess with long golden hair, a cloak of falcon feathers and a "
+                              "golden necklace"),
+    (r"\bfrigg\b", "Frigg: dignified Norse queen with braided hair, a blue robe and a spindle"),
+    (r"\btyr\b|\btýr\b", "Tyr: stern Norse war god with a sword, his right hand missing"),
+    (r"\bbaldr\b|\bbalder\b", "Baldr: young fair-haired god surrounded by soft light"),
+    (r"\bheimdall", "Heimdall: armoured watchman god holding a long curved horn, standing at a rainbow bridge"),
+    (r"\bfenrir\b|\bfenris\b", "Fenrir: an enormous grey wolf with glowing yellow eyes"),
+    (r"midgard serpent|world serpent|j[öo]rmungand", "the Midgard Serpent: a colossal sea serpent rising out of a "
+                                                    "stormy sea"),
+    (r"\bsleipnir\b", "Sleipnir: Odin's grey horse with eight legs, seen from the side at a distance"),
+    (r"\bravens?\b|huginn|muninn", "two black ravens"),
+    (r"yggdrasil", "Yggdrasil: a colossal ash tree whose branches reach into the sky and whose roots go deep "
+                   "into the earth"),
+    (r"\bgoats?\b", "goats: two large grey billy goats with curved horns"),
+    (r"\bcats?\b", "cats: two large grey Norwegian forest cats"),
+    (r"\bvalkyries?\b", "a valkyrie: woman warrior in a mail shirt and helmet, riding through the clouds"),
+    (r"\bymir\b", "Ymir: a primeval giant made of ice and frost"),
+    (r"\bhel\b", "Hel: pale stern goddess of the underworld, one half of her face in deep shadow"),
+    (r"yule lads?|j[óo]lasvein", "the Yule Lads: mischievous, scruffy Icelandic troll-like men in old wool clothes"),
+    (r"yule cat|j[óo]lak[öo]tt", "the Yule Cat: a huge black cat with glowing eyes prowling through snowy "
+                                 "Icelandic farmland"),
+]
+# Bildaufbau, bei dem die Bild-KI am wenigsten Fehler macht (Hände, Gesichter, Menschenmengen)
+AUFBAU = ("wide cinematic composition, figures small or seen from behind, coherent anatomy, "
+          "natural proportions, sharp focus")
+
+
+def bild_prompt(prompt, stil):
+    """Ergänzt die Bildbeschreibung um die Merkmale der genannten Figuren (höchstens 3) und den Bildaufbau."""
+    klein = _normal(prompt)
+    zusatz = [text for muster, text in FIGUREN if re.search(_normal(muster), klein)][:3]
+    teile = [prompt.rstrip(". ")] + zusatz + [stil, AUFBAU, "vertical 9:16, no text"]
+    return ", ".join(x for x in teile if x)

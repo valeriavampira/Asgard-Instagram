@@ -14,7 +14,7 @@ import sys
 import wave
 
 from .einstellungen import STIMMEN, KitFehler
-from .sprache import EN, t
+from .sprache import EN, ES, t
 
 # Name in einstellungen.yml → (Piper-Modell, Sprechstil im Modell)
 SPRECHER = {
@@ -24,8 +24,9 @@ SPRECHER = {
     "thorsten_muede": ("de_DE-thorsten_emotional-medium", "sleepy"),
     "karlsson": ("de_DE-karlsson-low", None),
     "libritts": ("en_US-libritts_r-medium", None),
+    "daniela": ("es_AR-daniela-high", None),
 }
-RUECKFALL = "libritts" if EN else "thorsten"
+RUECKFALL = "daniela" if ES else ("libritts" if EN else "thorsten")
 STIMME = SPRECHER[RUECKFALL][0]
 
 
@@ -71,12 +72,16 @@ def sprecher_waehlen(wert, klang):
     """'auto' = natürliche Microsoft-Stimme: Killian (Deutsch), Christopher bei düster bzw. Andrew (Englisch)."""
     if wert != "auto":
         return wert
+    if ES:
+        return "tomas"
     if EN:
         return "christopher" if klang == "duester" else "andrew"
     return "killian"
 
 
 def erlaubte_sprecher():
+    if ES:
+        return ("auto", *EDGE_STIMMEN_ES, "daniela", "aus")
     if EN:
         return ("auto", *EDGE_STIMMEN_EN, "libritts", "aus")
     return ("auto", "killian", "conrad", "thorsten", "thorsten_ruhig", "thorsten_fluestern", "thorsten_muede",
@@ -118,8 +123,10 @@ EDGE_STIMMEN_EN = {
     "brian": "en-US-BrianNeural", "thomas": "en-GB-ThomasNeural",
     "emma": "en-US-EmmaNeural", "ava": "en-US-AvaNeural", "sonia": "en-GB-SoniaNeural",
 }
-EDGE_STIMMEN = EDGE_STIMMEN_EN if EN else EDGE_STIMMEN_DE
-STANDARD_EDGE = "andrew" if EN else "killian"
+# Spanisch (Argentinien) für spanische Posts
+EDGE_STIMMEN_ES = {"tomas": "es-AR-TomasNeural", "elena": "es-AR-ElenaNeural"}
+EDGE_STIMMEN = EDGE_STIMMEN_ES if ES else (EDGE_STIMMEN_EN if EN else EDGE_STIMMEN_DE)
+STANDARD_EDGE = "tomas" if ES else ("andrew" if EN else "killian")
 # Klang je Stimmung: Tempo und Tonhöhe direkt bei der Stimme, danach Feinschliff mit ffmpeg.
 #   duester: tiefe Erzählerstimme. Tonhöhe ca. 13 % tiefer bei gleichem Tempo, Bass, Hall.
 EDGE_KLANG = {
@@ -260,7 +267,17 @@ PROBEN = [  # (Dateiname, Sprecher, Klang)
     ("3_killian_normal", "killian", "neutral"),
     ("4_thorsten_fluestern", "thorsten_fluestern", "duester"),
 ]
-if EN:
+if ES:
+    PROBE_TEXT = ("A medianoche, el lobo Fenrir rompió sus cadenas. "
+                  "Y en Asgard, nadie se animó a mirar hacia el norte.")
+    PROBEN = [
+        ("1_tomas_oscuro", "tomas", "duester"),
+        ("2_tomas_calmo", "tomas", "ruhig"),
+        ("3_tomas_normal", "tomas", "neutral"),
+        ("4_elena_calma", "elena", "ruhig"),
+        ("5_elena_normal", "elena", "neutral"),
+    ]
+elif EN:
     PROBEN = [
         ("1_christopher_dark", "christopher", "duester"),
         ("2_andrew_calm", "andrew", "ruhig"),

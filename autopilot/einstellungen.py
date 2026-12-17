@@ -24,7 +24,7 @@ STIMMEN = os.path.join(ROOT, ".stimmen")  # Download-Ordner für die Sprecher-St
 WOCHENTAGE = ["mo", "di", "mi", "do", "fr", "sa", "so"]
 TYPEN = ("bild", "reel", "story")
 INHALTSARTEN = ("zitate", "geschichten", "eigene_medien")
-QUELLEN = ("wissen", "wikipedia", "nacherzaehlung", "fiktion", "eigene_texte", "eigene_quellen")
+QUELLEN = ("wissen", "wikipedia", "nacherzaehlung", "fiktion", "eigene_texte", "eigene_quellen", "edda")
 BILDSTILE = ("ki_mit_text", "ki_ohne_text", "text", "eigene_fotos")
 EIGENE_TEXTE = os.path.join(INHALTE, _t("geschichten.txt", "stories.txt"))
 if not os.path.exists(EIGENE_TEXTE):

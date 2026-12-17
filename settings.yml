@@ -4,7 +4,8 @@
 #  Important: do not change the indentation (spaces at the start of a line)!
 # ============================================================
 
-# Language of the kit, its messages and your posts:
+# Language of your posts: "latam" = Spanish (Argentina), with the Argentine voice "tomas".
+# The kit's own messages stay in English.
 language: "latam"
 
 # Your Instagram username WITHOUT @ (safety check: the autopilot only ever
@@ -12,7 +13,7 @@ language: "latam"
 instagram_name: "ellegadodeodin"
 
 # Written at the bottom of every image. Leave empty ("") = no name in the image.
-instagram_account_id: 17841468058684009
+name_in_image: "@ellegadodeodin"
 
 # Your Instagram account ID: the long number (usually starting with 1784) below your
 # account name in the Meta dashboard under "Generate access tokens". Needed for tokens
@@ -176,7 +177,9 @@ stories:
   #                   The caption automatically says "Fictional story".
   #   "own_texts"   = from your own texts in content/stories.txt
   #   "own_sources" = from your documents in the folder sources (PDFs, text files, websites)
-  source: "retelling"
+  #   "edda"        = Norse myths from a fixed list (content/edda.csv) with the original text of the
+  #                   Prose and Poetic Edda, fact-checked. Edit the list to add or reorder stories.
+  source: "edda"
 
   # Images in the Reel: "ai" (generated to match), "own" (your photos from the folder media)
   # or "mixed" (alternating your photos and AI images)
@@ -191,7 +194,7 @@ stories:
   start_articles: []
 
   # Optional, for pros: your own image style in English (overrides account → image_style)
-  image_style: ""
+  image_style: "dark Nordic oil painting, muted earth tones and deep blue shadows, dramatic northern sky, painterly brush strokes, cinematic lighting, highly detailed"
 
   # Colour for highlighted words in the subtitles
   accent_color: "#F5B700"
@@ -214,7 +217,8 @@ stories:
   #   "emma", "ava"  US, female
   #   "sonia"        British, female
   #   "off"          no narrator, music only
-  voice: "christopher"
+  # Spanish (latam): "tomas" (Argentina, male), "elena" (Argentina, female)
+  voice: "tomas"
   # Speech rate: 1.0 = normal, 0.9 = faster, 1.1 = slower
   speech_rate: 1.1
 
@@ -224,7 +228,7 @@ stories:
 
   # Fixed hashtags for every Reel (plus 2-3 matching the story).
   # Leave empty = derived from your description.
-  hashtags: []
+  hashtags: ["#mitologianordica", "#vikingos", "#asgard", "#santelmo", "#buenosaires"]
 
 # ------------------------------------------------------------
 #  Only for content_type "own_media"

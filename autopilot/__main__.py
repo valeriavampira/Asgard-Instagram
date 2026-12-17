@@ -380,6 +380,16 @@ def pruefen():
             datei = _rel(geschichten.EIGENE_TEXTE)
             (ok if n else schlecht)(t(f"{datei}: {n} eigene Texte", f"{datei}: {n} of your own texts") if n else
                                     t(f"{datei} enthält noch keinen Text", f"{datei} has no text yet"))
+        elif quelle == "edda":
+            from . import nordisch
+            try:
+                n = len(nordisch.laden())
+            except Exception:
+                n = 0
+            datei = _rel(nordisch.LISTE)
+            (ok if n else schlecht)(t(f"Quelle: Edda-Geschichten aus {datei} ({n} Einträge, Originaltext wird geprüft)",
+                                      f"Source: Norse myths from {datei} ({n} entries, checked against the original Edda text)")
+                                    if n else t(f"{datei} fehlt oder ist leer", f"{datei} is missing or empty"))
         elif quelle != "eigene_quellen":
             from .bibel import UEBERSETZUNG_LANG
 
