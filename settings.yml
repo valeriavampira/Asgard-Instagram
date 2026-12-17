@@ -12,12 +12,12 @@ language: "es"
 instagram_name: "ellegadodeodin"
 
 # Written at the bottom of every image. Leave empty ("") = no name in the image.
-instagram_account_id: "17841468058684009"
+instagram_account_id: 17841468058684009
 
 # Your Instagram account ID: the long number (usually starting with 1784) below your
 # account name in the Meta dashboard under "Generate access tokens". Needed for tokens
 # that start with EAA (standard since 2026). Leave empty for older IGAA tokens.
-instagram_account_id: ""
+instagram_account_id: 17841468058684009
 
 # ------------------------------------------------------------
 #  Your account in your own words (the most important part!)
@@ -25,7 +25,7 @@ instagram_account_id: ""
 #  What is it about? For whom? Which tone? What should NOT appear?
 # ------------------------------------------------------------
 account:
-  description: "Topic: nordic mythology. Audience: followers of an instagram page of a nordic themed place with bar and crafts. Tone: factual and helpful, speaking to the reader as 'you'. Please avoid: no advertising, no stories that arent cannon or havent been checked. Example of a typical post: 'Did you know the origins of Mjolnir?' Nordic mythology stories about the Gods, their stories, the creatures, scandinavia, iceland, norway viking era stories, use the Edda as reference and other cannon sources. Stories about the wolves that chase the sun and moon, Odin, Thor, Loki, Fenrir, Freja, Tyr, Baldr, Mjolnir, Odins ravens, the charriots pulled by goats and the goats fo Thor, the one pulled by cats from Freja, the yule origins and traditions, the 13 naughty icelandic elves, the yule icelandic cat, and all stories from these eras and areas."
+  description: "Topic: language: latam (argentina) nordic mythology. Audience: followers of an instagram page of a nordic themed place with bar and crafts. Tone: factual and helpful, speaking to the reader as 'you'. Please avoid: no advertising, no stories that arent cannon or havent been checked. Example of a typical post: 'Did you know the origins of Mjolnir?' Nordic mythology stories about the Gods, their stories, the creatures, scandinavia, iceland, norway viking era stories, use the Edda as reference and other cannon sources. Stories about the wolves that chase the sun and moon, Odin, Thor, Loki, Fenrir, Freja, Tyr, Baldr, Mjolnir, Odins ravens, the charriots pulled by goats and the goats fo Thor, the one pulled by cats from Freja, the yule origins and traditions, the 13 naughty icelandic elves, the yule icelandic cat, and all stories from these eras and areas."
 
   # Look of all AI images (image posts and Reels). See examples: run the action "image-styles".
   #   "auto" = matching your description
