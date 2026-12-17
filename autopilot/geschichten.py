@@ -980,7 +980,8 @@ def _edda(g, verlauf, chat=None):
         if skript:
             skript.update(quelle_art="edda", quelle=eintrag.get("fuente", ""), titel=skript.get("titel") or
                           eintrag["titulo"], merken=[f"edda:{eintrag['id']}"], quelle_projekt=art,
-                          quelle_artikel=eintrag.get("wikipedia_titel", ""))
+                          quelle_artikel=eintrag.get("wikipedia_titel", ""),
+                          wiki_bild=eintrag.get("wikipedia", ""))
             print(f"+ {eintrag['titulo']} ({eintrag.get('fuente', '')}, {art}): " + GESCHRIEBEN)
             return skript
         print(f"- {eintrag['titulo']}: {grund}")

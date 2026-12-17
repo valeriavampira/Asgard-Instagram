@@ -8,7 +8,7 @@ import tempfile
 from PIL import Image
 
 from . import design, ki_bilder, video
-from .einstellungen import MEDIEN
+from .einstellungen import MEDIEN, KitFehler
 from .sprache import EN, ES, aus, t
 
 BILDENDUNGEN = (".jpg", ".jpeg", ".png", ".webp", ".heic")
@@ -114,11 +114,25 @@ def geschichten_reel(cfg, skript, ziel, musik=None, sprecher=None, bild_quelle=N
     try:
         prompts = [skript["hook"]["bild"]] + [s["bild"] for s in skript["szenen"]]
         bilder, quellen = [], []
+        edda = skript.get("quelle_art") == "edda"
+        if edda:
+            from . import nordisch
         for i, prompt in enumerate(prompts):
             stil = g['bildstil'] or 'cinematic painting, dramatic light'
-            if g.get("quelle") == "edda":  # Figuren so malen, wie die Edda sie beschreibt
-                from . import nordisch
-
+            if edda and i == 0 and skript.get("wiki_bild"):  # echtes Gemälde als erstes Bild
+                try:
+                    info = nordisch.illustration(skript["wiki_bild"])
+                    if info:
+                        bild = nordisch.illustration_bild(info)
+                        bilder.append(design.ki_bild_vorbereiten(bild, os.path.join(arbeit, f"bild_{i}.png")))
+                        quellen.append("commons")
+                        skript["titelbild_info"] = info
+                        print(t(f"Bild 1: echtes Gemälde ({info['datei']})", f"Image 1: real artwork ({info['datei']})"))
+                        continue
+                except Exception as exc:
+                    print(t(f"Echtes Titelbild nicht ladbar ({type(exc).__name__}), nehme KI-Bild.",
+                            f"Real cover image not loadable ({type(exc).__name__}), using an AI image."))
+            if edda:  # Figuren so malen, wie die Edda sie beschreibt
                 bild = bild_quelle(nordisch.bild_prompt(prompt, stil))
             else:
                 bild = bild_quelle(f"{prompt}, {stil}, vertical 9:16, no text")
@@ -126,8 +140,16 @@ def geschichten_reel(cfg, skript, ziel, musik=None, sprecher=None, bild_quelle=N
                 bild = design.hintergrund(cfg, f"verlauf:{zufall.randrange(len(cfg['farbverlaeufe']))}", design.HOCH)
                 quellen.append("farbverlauf")
             else:
+                if edda:
+                    bild = nordisch.farblook(bild)
                 quellen.append("ki")
             bilder.append(design.ki_bild_vorbereiten(bild, os.path.join(arbeit, f"bild_{i}.png")))
+        # Wie bei den Grusel-Reels: lieber nicht posten als ein Reel mit vielen leeren Farbflächen.
+        if edda and quellen.count("farbverlauf") > 2:
+            raise KitFehler(t(f"{quellen.count('farbverlauf')} von {len(quellen)} Bildern konnten nicht erzeugt werden. "
+                              "Das Reel wird nicht gepostet, die Geschichte bleibt für den nächsten Lauf.",
+                              f"{quellen.count('farbverlauf')} of {len(quellen)} images could not be made. "
+                              "The Reel is not posted, the story stays for the next run."))
 
         teile = segmente(cfg, skript)
         stimmen, dauern = sprechen_mit_ersatz(teile, sprecher, arbeit)

@@ -176,6 +176,13 @@ def auftrag(eintrag, art="edda"):
 
 def herkunft(skript):
     """Quellenangabe für die Caption."""
+    text = _herkunft_text(skript)
+    if skript.get("titelbild_info"):
+        text += " " + bildnachweis(skript["titelbild_info"])
+    return text
+
+
+def _herkunft_text(skript):
     if skript.get("quelle_projekt") == "wikipedia":
         return aus(f"Retold from {skript.get('quelle', '')} (summary after Wikipedia: {skript.get('quelle_artikel', '')}). "
                    "Images AI-generated.",
@@ -183,6 +190,100 @@ def herkunft(skript):
                    "Imágenes generadas con IA.")
     return aus(f"Retold from {skript.get('quelle', '')}. Images AI-generated.",
                f"Basado en {skript.get('quelle', '')}. Imágenes generadas con IA.")
+
+
+# ---------------------------------------------------------------- Echtes Titelbild (wie bei den Grusel-Reels)
+
+# Erstes Bild des Reels: das Titelbild des englischen Wikipedia-Artikels, wenn es frei lizenziert auf
+# Wikimedia Commons liegt (meist Gemälde und Buchillustrationen aus dem 19. Jahrhundert, gemeinfrei).
+# Ein echtes Kunstwerk hat keine KI-Fehler; die Quelle kommt in die Caption.
+FREI = re.compile(r"public domain|\bpd\b|cc0|cc[ -]by", re.I)
+NICHT_FREI = re.compile(r"fair use|non-free|copyrighted", re.I)
+BILDBREITE = 1600
+
+
+def _ohne_html(text):
+    return re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", str(text or ""))).strip()
+
+
+def _api(url, params, http=None):
+    http = http or HTTP
+    resp = http.get(url, params={"format": "json", "formatversion": 2, **params}, timeout=30)
+    resp.raise_for_status()
+    return resp.json()
+
+
+def illustration(wiki_titel, http=None):
+    """{url, datei, autor, lizenz} des freien Titelbilds zum Artikel oder None."""
+    if not wiki_titel:
+        return None
+    daten = _api("https://en.wikipedia.org/w/api.php",
+                 {"action": "query", "prop": "pageimages", "piprop": "name", "titles": wiki_titel, "redirects": 1},
+                 http)
+    seiten = daten.get("query", {}).get("pages", [])
+    name = seiten[0].get("pageimage") if seiten else None
+    if not name:
+        return None
+    info = _api("https://commons.wikimedia.org/w/api.php",
+                {"action": "query", "titles": f"File:{name}", "prop": "imageinfo",
+                 "iiprop": "url|extmetadata|mime|size", "iiurlwidth": BILDBREITE}, http)
+    seiten = info.get("query", {}).get("pages", [])
+    if not seiten or seiten[0].get("missing") or not seiten[0].get("imageinfo"):
+        return None  # nicht auf Commons (z.B. Fair-Use-Bild der englischen Wikipedia): nie verwenden
+    ii = seiten[0]["imageinfo"][0]
+    if ii.get("mime") not in ("image/jpeg", "image/png") or min(ii.get("width", 0), ii.get("height", 0)) < 500:
+        return None
+    meta = ii.get("extmetadata", {})
+    lizenz = _ohne_html(meta.get("LicenseShortName", {}).get("value"))
+    nutzung = _ohne_html(meta.get("UsageTerms", {}).get("value"))
+    if not FREI.search(f"{lizenz} {nutzung}") or NICHT_FREI.search(f"{lizenz} {nutzung}"):
+        return None
+    autor = _ohne_html(meta.get("Artist", {}).get("value")) or aus("unknown", "autor desconocido")
+    return {"url": ii.get("thumburl") or ii["url"], "datei": name, "autor": autor[:80], "lizenz": lizenz or nutzung}
+
+
+def illustration_bild(info, http=None):
+    """Lädt das Bild und bringt es auf 9:16. Querformat wird nicht beschnitten, sondern vor einen
+    unscharfen, abgedunkelten Hintergrund aus demselben Bild gesetzt (sonst fehlt bei Gemälden die Hälfte)."""
+    import io
+
+    from PIL import Image, ImageFilter
+
+    resp = (http or HTTP).get(info["url"], timeout=60)
+    resp.raise_for_status()
+    bild = Image.open(io.BytesIO(resp.content)).convert("RGB")
+    w, h = 1080, 1920
+    if bild.width / bild.height <= 0.8:
+        f = max(w / bild.width, h / bild.height)
+        gross = bild.resize((round(bild.width * f) + 1, round(bild.height * f) + 1), Image.LANCZOS)
+        l, o = (gross.width - w) // 2, (gross.height - h) // 2
+        return gross.crop((l, o, l + w, o + h))
+    f = max(w / bild.width, h / bild.height)
+    hinten = bild.resize((round(bild.width * f) + 1, round(bild.height * f) + 1), Image.LANCZOS)
+    l, o = (hinten.width - w) // 2, (hinten.height - h) // 2
+    hinten = hinten.crop((l, o, l + w, o + h)).filter(ImageFilter.GaussianBlur(40))
+    hinten = Image.blend(hinten, Image.new("RGB", (w, h), (0, 0, 0)), 0.45)
+    f = w / bild.width
+    vorne = bild.resize((w, round(bild.height * f)), Image.LANCZOS)
+    hinten.paste(vorne, (0, (h - vorne.height) // 2))
+    return hinten
+
+
+def bildnachweis(info):
+    return aus(f"Cover image: {info['autor']} / Wikimedia Commons ({info['lizenz']}).",
+               f"Imagen de portada: {info['autor']} / Wikimedia Commons ({info['lizenz']}).")
+
+
+def farblook(bild):
+    """Einheitlicher kalter Nordlook für alle KI-Bilder eines Reels (aus den Grusel-Reels übernommen):
+    weniger Sättigung, etwas Kontrast, Blau-Schimmer. Die Bilder wirken so wie aus einer Serie, und
+    kleine Farbfehler der Bild-KI fallen weniger auf."""
+    from PIL import Image, ImageEnhance
+
+    bild = ImageEnhance.Contrast(bild.convert("RGB")).enhance(1.08)
+    bild = ImageEnhance.Color(bild).enhance(0.7)
+    bild = Image.blend(bild, Image.new("RGB", bild.size, (20, 40, 70)), 0.10)
+    return ImageEnhance.Brightness(bild).enhance(0.92)
 
 
 # ---------------------------------------------------------------- Figurenblatt für KI-Bilder
