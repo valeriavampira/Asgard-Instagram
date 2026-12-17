@@ -7,28 +7,28 @@
   "heute_bild": {},
   "token_erneuert": "2026-12-17",
   "profil": {
-    "thema": "Exploring the fascinating world of Nordic mythology and its rich stories",
+    "thema": "Exploring Nordic mythology from the Viking era, based on canonical sources like the Edda",
     "stil": "factual and helpful",
-    "bildstil": "mystical, atmospheric illustrations with muted colors",
-    "bildmotiv": "Norse gods and goddesses in Scandinavian landscapes and scenes",
+    "bildstil": "muted colors, dramatic lighting, reminiscent of Scandinavian landscapes",
+    "bildmotiv": "Norse gods and goddesses in mythical Scandinavian landscapes and scenes",
     "hashtags": [
       "#nordicmythology",
       "#vikingera",
       "#scandinavianfolklore",
-      "#icelandicmyths",
-      "#norwegianmythology",
       "#edda",
-      "#norsegods",
-      "#mythology"
+      "#icelandicmythology",
+      "#norwegianmythology",
+      "#loki",
+      "#thor"
     ],
     "suchbegriffe": [
       "Norse mythology",
       "Viking era",
       "Scandinavian folklore",
-      "Icelandic myths",
-      "Norse gods"
+      "Edda",
+      "Icelandic mythology"
     ],
     "suchbegriffe_englisch": [],
-    "hash": "2b59251e8d9a"
+    "hash": "f4f6e5a5bdfd"
   }
 }
