@@ -3,7 +3,10 @@
     "bild": [],
     "reel": []
   },
-  "zuletzt": {},
+  "zuletzt": {
+    "reel": "2026-12-17",
+    "story": "2026-12-17"
+  },
   "heute_bild": {},
   "token_erneuert": "2026-12-17",
   "profil": {
@@ -30,5 +33,8 @@
     ],
     "suchbegriffe_englisch": [],
     "hash": "f4f6e5a5bdfd"
-  }
+  },
+  "wiki_benutzt": [
+    "erz:The Origin of Mjolnir"
+  ]
 }
