@@ -55,7 +55,7 @@ texts:
   #   "own_sources" = facts from your own documents in the folder sources
   #                   (PDFs, text files, websites from sources/links.txt), fact-checked
   #   "file"        = your own texts from content/posts.csv
-  source: "facts"
+  source: "ai"
 
   # Optional: leave empty = derived from your description
   topic: ""
@@ -198,7 +198,7 @@ stories:
 
   # Sound of the narrator: "auto" (matching the tone of your description), "neutral",
   # "dark" (deeper, slower, with reverb, ideal for horror) or "calm"
-  mood: "auto"
+  mood: "dark"
 
   # Number of scenes per story: 4 = approx. 30 s, 6 = approx. 45 s, 9 = approx. 65 s
   scenes: 9
