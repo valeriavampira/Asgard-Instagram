@@ -152,7 +152,7 @@ hashtags:
 #  Reel
 # ------------------------------------------------------------
 reel:
-  # Volume of the music from the folder "music" (0.0 to 1.0)
+  # Volume of the music from the folder "music/dark" (0.0 to 1.0)
   music_volume: 0.3
   # Text Reels: at least this many seconds (0 = automatic by text length, 6 to 14 s)
   min_duration: 15
