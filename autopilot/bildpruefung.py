@@ -23,8 +23,10 @@ Look closely. Answer ONLY with JSON: {{"ok": true or false, "fehler": ["short de
 Set "ok": false ONLY for clear, clearly visible defects:
 - ANY text, letters, scribbles that look like writing, signs or boards with words, open books with writing,
   numbers, signatures or watermarks (also small ones in a corner)
-- deformed bodies: extra or missing arms, legs, hands or heads, merged figures, distorted or melted faces,
-  wrong number of eyes (a god with one eye is correct only for Odin)
+- deformed bodies: count the legs of every animal (a wolf has exactly 4) and the arms and legs of every
+  person; extra or missing arms, legs, paws, hands or heads, merged figures or animals, people or creatures
+  whose face is missing, blank or melted, extra fingers, wrong number of eyes (one eye is correct only for
+  Odin, one hand only for Tyr after he lost it)
 - modern objects (cars, phones, power lines, modern buildings or clothes)
 - the main subject of the scene is completely missing (e.g. no wolf at all in a scene about a wolf)
 Do NOT judge mythological accuracy, size, colours, clothing details, number of side figures or whether a

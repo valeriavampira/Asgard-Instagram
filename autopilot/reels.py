@@ -150,7 +150,7 @@ def geschichten_reel(cfg, skript, ziel, musik=None, sprecher=None, bild_quelle=N
         prompts = [skript["hook"]["bild"]] + [s["bild"] for s in skript["szenen"]]
         bilder, quellen = [], []
         edda = skript.get("quelle_art") == "edda"
-        budget = {"neu": 4}  # höchstens 4 zusätzliche Bilder pro Reel, wenn die Prüfung Fehler findet
+        budget = {"neu": 14}  # höchstens 14 zusätzliche Bilder pro Reel, wenn die Prüfung Fehler findet
         if edda:
             from . import nordisch
         for i, prompt in enumerate(prompts):

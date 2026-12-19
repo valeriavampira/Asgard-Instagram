@@ -14,11 +14,14 @@
       {"text": "Desesperado, Odín mandó a pedir ayuda a los enanos, que fabricaron una cinta mágica llamada *Gleipnir*.", "bild": "dwarves, short bearded smiths in leather aprons, working in a glowing underground forge, a thin shining ribbon on the anvil"},
       {"text": "La hicieron con el ruido de los pasos de un gato, la barba de una mujer y las raíces de una *montaña*.", "bild": "a thin silky ribbon glowing softly in the dark, magical mist around it, dwarf hands holding it"},
       {"text": "También con los tendones de un oso, el aliento de un pez y la saliva de un pájaro. Por eso ya no *existen*.", "bild": "a thin glowing ribbon floating above a dark forge, faint shapes of a bear, a fish and a bird in the smoke"},
-      {"text": "En una isla, los dioses le mostraron la cinta a Fenrir. Era suave como la seda, y eso le dio *desconfianza*.", "bild": "a huge grey wolf on a lonely island in a dark lake sniffing a thin shining ribbon held by the gods"},
+      {"text": "Llevaron a Fenrir a la isla de Lyngvi y le mostraron la cinta. Era suave como la seda, y eso le dio *desconfianza*.", "bild": "a huge grey wolf on a lonely island in a dark lake sniffing a thin shining ribbon held by the gods"},
+      {"text": "Fenrir dijo que romper una cinta tan fina no le daba ninguna gloria, y que si tenía magia, no se iba a dejar *atar*.", "bild": "a huge grey wolf turning his head away from a thin glowing ribbon, gods standing in a half circle on a rocky island"},
       {"text": "Fenrir aceptó con una condición: que un dios le pusiera la mano en la boca como prueba de que no había *trampa*.", "bild": "an enormous wolf with open jaws facing a group of hesitant Norse gods on a rocky island"},
       {"text": "Nadie se animó, hasta que Tyr dio un paso al frente y metió su mano derecha entre los *colmillos*.", "bild": "the god Tyr bravely placing his right hand between the jaws of an enormous grey wolf, seen from the side"},
       {"text": "Cuanto más tiraba Fenrir, más se apretaba la cinta. Los dioses se rieron, todos menos Tyr: el lobo le arrancó la *mano*.", "bild": "the huge wolf bound by a shining ribbon struggling on the ground, the god Tyr turning away holding his arm, gods in the background"},
-      {"text": "Le clavaron una espada entre las mandíbulas, y ahí sigue Fenrir, atado, esperando el *Ragnarök*.", "bild": "the giant wolf Fenrir bound on a rock with a sword wedged in his open jaws, a river flowing from his mouth, dark stormy sky"}
+      {"text": "Ataron la cinta a una roca enorme y la hundieron en lo profundo de la tierra. Fenrir mordía y aullaba con *furia*.", "bild": "a huge grey wolf bound by a glowing ribbon to a massive boulder sunk into the earth, howling, dark island"},
+      {"text": "Para que no mordiera más, le clavaron una espada entre las *mandíbulas*: la punta hacia arriba, la empuñadura abajo.", "bild": "a huge grey wolf bound on a rock with a sword wedged upright between his open jaws, stormy sky"},
+      {"text": "De su boca cae tanta baba que forma un río, el *Ván*. Y ahí sigue Fenrir, atado, esperando el Ragnarök.", "bild": "a river flowing away from a huge bound wolf lying on a dark island, misty lake, stormy sky"}
     ],
     "frage": "¿Tyr fue un héroe o un ingenuo?",
     "hashtags": ["#fenrir", "#tyr"]
@@ -86,7 +89,7 @@
     "szenen": [
       {"text": "Un constructor desconocido les ofreció a los dioses levantar una muralla alrededor de *Asgard* en solo tres inviernos.", "bild": "a strong stranger in rough clothes standing before the gods at the edge of Asgard, an unfinished stone wall behind"},
       {"text": "A cambio pedía a la diosa Freya, el sol y la *luna*.", "bild": "the goddess Freyja with long golden hair looking shocked, the sun and moon in the sky behind her"},
-      {"text": "Los dioses aceptaron, seguros de que no iba a llegar. Loki incluso le dejó usar a su caballo, *Svadilfari*.", "bild": "a powerful dark stallion dragging huge blocks of stone at night, a builder walking beside it"},
+      {"text": "Los dioses aceptaron, pero solo si terminaba en un invierno y sin ayuda. Loki convenció a todos de dejarle usar su caballo, *Svadilfari*.", "bild": "a powerful dark stallion dragging huge blocks of stone at night, a builder walking beside it"},
       {"text": "Pero el caballo trabajaba el doble que su dueño, y la muralla crecía a una velocidad *increíble*.", "bild": "a massive stone fortress wall almost finished around Asgard under a winter sky, a stallion hauling rocks"},
       {"text": "Tres días antes del verano, faltaba muy poco. Los dioses, furiosos, culparon a *Loki* por el trato.", "bild": "angry Norse gods surrounding Loki, a slender red-haired trickster, in a hall, pointing at him"},
       {"text": "Loki tuvo que arreglarlo: se transformó en una yegua y apareció en el *bosque*, relinchando.", "bild": "a beautiful white mare in a moonlit forest at the edge of a construction site, a dark stallion turning its head"},
@@ -248,7 +251,7 @@
     "szenen": [
       {"text": "Odín le apostó al gigante Hrungnir que su caballo Sleipnir era más rápido que el suyo, *Gullfaxi*.", "bild": "Odin on an eight-legged grey horse racing against a giant on a golden-maned horse across hills"},
       {"text": "Corrieron una carrera tan furiosa que Hrungnir terminó entrando a *Asgard* sin darse cuenta.", "bild": "a giant on a horse galloping through the gates of Asgard, surprised gods watching"},
-      {"text": "Los dioses lo invitaron a beber, pero Hrungnir se emborrachó y amenazó con destruir el *Valhalla*.", "bild": "a drunk stone giant shouting in a great Viking feast hall, gods frowning around him"},
+      {"text": "Los dioses lo invitaron a beber, pero Hrungnir se emborrachó y amenazó con llevarse el *Valhalla* y hundir Asgard.", "bild": "a drunk stone giant shouting in a great Viking feast hall, gods frowning around him"},
       {"text": "Thor llegó furioso, y Hrungnir lo desafió a un *duelo* en la frontera de su tierra.", "bild": "Thor facing a huge stone giant in a hall, both pointing at each other in anger"},
       {"text": "Hrungnir tenía la cabeza y el corazón de *piedra*, un escudo de roca y una enorme piedra de afilar como arma.", "bild": "a stone giant with a rock shield and a huge whetstone weapon waiting on a rocky battlefield"},
       {"text": "Thjálfi, el sirviente de Thor, lo engañó: le dijo que Thor iba a atacar desde *abajo*.", "bild": "a young servant boy shouting to a huge stone giant on a battlefield"},
@@ -387,7 +390,7 @@
     "szenen": [
       {"text": "Con la giganta Angrboda, Loki tuvo tres hijos que crecieron escondidos en *Jötunheim*.", "bild": "a dark forest of iron trees in the land of the giants, a giantess with three strange children"},
       {"text": "El primero fue Fenrir, un *lobo*. El segundo, Jörmungandr, una serpiente.", "bild": "a wolf pup and a young serpent playing in a dark misty forest"},
-      {"text": "Y la tercera fue Hel, una chica con la mitad del cuerpo viva y la otra mitad *muerta*.", "bild": "Hel, a pale stern young woman with one half of her face in deep shadow"},
+      {"text": "Y la tercera fue Hel, una chica con la mitad del cuerpo pálida y la otra mitad *oscura* como un cadáver.", "bild": "Hel, a pale stern young woman with one half of her face in deep shadow"},
       {"text": "Las profecías anunciaron que esos hijos iban a traer *desgracias* a los dioses.", "bild": "Odin listening to a hooded seeress in a dark hall, worried"},
       {"text": "Odín los hizo traer y tiró a la serpiente al *océano*.", "bild": "a serpent thrown into a stormy sea from a high cliff"},
       {"text": "Allá creció tanto que rodea el mundo entero y se muerde su propia *cola*.", "bild": "the Midgard Serpent, a colossal sea serpent encircling the world, biting its own tail"},
@@ -423,7 +426,7 @@
       {"text": "Tyr contó que el gigante Hymir tenía uno enorme, y fue con Thor a *buscarlo*.", "bild": "Thor and Tyr walking towards a frozen land of giants"},
       {"text": "Hymir era tan feroz que, cuando los miró, una columna de piedra se partió en *dos*.", "bild": "a grim frost giant with a frozen beard glaring in his hall, a stone pillar cracking"},
       {"text": "En la cena, Thor se comió dos bueyes enteros, y el gigante se *preocupó*.", "bild": "Thor eating two whole roasted oxen at a giant's table, the giant staring"},
-      {"text": "Al día siguiente salieron a pescar, y Thor sacó a la serpiente de Midgard del *agua*.", "bild": "Thor pulling a giant serpent out of a stormy sea from a small boat"},
+      {"text": "Al día siguiente salieron a pescar, y Thor enganchó a la serpiente de Midgard en su *anzuelo*.", "bild": "Thor pulling a giant serpent out of a stormy sea from a small boat"},
       {"text": "Después, Hymir le pidió que rompiera una copa de *cristal* que nadie podía romper.", "bild": "a giant handing a crystal cup to Thor in a firelit hall"},
       {"text": "Thor la tiró contra una columna, pero la que se rompió fue la *columna*.", "bild": "a stone pillar shattering in a giant's hall, a cup flying intact"},
       {"text": "Siguiendo un consejo secreto, la tiró contra la cabeza de Hymir, y la copa estalló en *pedazos*.", "bild": "a crystal cup shattering against the head of a giant, sparks of glass"},
