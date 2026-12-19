@@ -29,8 +29,11 @@ Set "ok": false ONLY for clear, clearly visible defects:
   Odin, one hand only for Tyr after he lost it)
 - modern objects (cars, phones, power lines, modern buildings or clothes)
 - the main subject of the scene is completely missing (e.g. no wolf at all in a scene about a wolf)
-Do NOT judge mythological accuracy, size, colours, clothing details, number of side figures or whether a
-figure "looks like" a specific god. Artistic style, darkness and small imperfections are fine."""
+- an important detail is clearly wrong: an animal standing upright like a human or holding an object with
+  its paws, Odin with two visible eyes, an object in a clearly different place than described
+{pflicht}
+Apart from the points above (and anything under "THIS MUST BE VISIBLE"), do NOT judge mythological
+accuracy, size, colours, clothing details, number of side figures or whether a figure "looks like" a god. Artistic style, darkness and small imperfections are fine."""
 
 _tot = set()  # Modelle, die in diesem Lauf nicht antworten
 
@@ -55,13 +58,14 @@ def _antwort(daten):
     return json.loads(m.group(0)) if m else None
 
 
-def pruefen(bild, szene, http=requests):
+def pruefen(bild, szene, http=requests, pflicht=""):
     """(ok, fehler). ok=True auch dann, wenn nicht geprüft werden konnte."""
     konto = os.environ.get("CLOUDFLARE_ACCOUNT_ID", "").strip()
     token = os.environ.get("CLOUDFLARE_API_TOKEN", "").strip()
     if not konto or not token:
         return True, []
-    inhalt = [{"type": "text", "text": FRAGE.format(szene=szene[:400])},
+    inhalt = [{"type": "text", "text": FRAGE.format(szene=szene[:400], pflicht=(
+        "- THIS MUST BE VISIBLE EXACTLY LIKE THIS, otherwise ok=false: " + pflicht) if pflicht else "")},
               {"type": "image_url", "image_url": {"url": "data:image/jpeg;base64," + _jpeg_base64(bild)}}]
     for modell in MODELLE:
         if modell in _tot:

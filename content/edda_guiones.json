@@ -2,562 +2,1737 @@
   "_info": "Guiones escritos a mano según la Edda (Snorri Sturluson, Edda prosaica; Edda poética). Si una historia de edda.csv tiene guion acá, se usa este texto tal cual (sin IA). Una *palabra* por escena se resalta en color. 'bild' es la descripción de la imagen en inglés.",
   "fenrir": {
     "titulo": "Cómo los dioses encadenaron a Fenrir",
-    "hook": {"text": "Los dioses criaron a Fenrir, el lobo que un día los va a devorar.", "bild": "a huge grey wolf pup with glowing yellow eyes in the golden halls of Asgard, gods watching it uneasily from a distance"},
+    "hook": {
+      "text": "Los dioses criaron a Fenrir, el lobo que un día los va a devorar.",
+      "bild": "a huge grey wolf pup with glowing yellow eyes in the golden halls of Asgard, gods watching it uneasily from a distance",
+      "pruefen": "every wolf stands or lies on four legs like a real wolf, never upright like a human, never holding anything"
+    },
     "szenen": [
-      {"text": "Loki tuvo tres hijos con la giganta Angrboda: la serpiente Jörmungandr, Hel y un lobo llamado *Fenrir*.", "bild": "the giantess Angrboda in a dark iron forest at night with a wolf pup, a small serpent and a pale girl beside her"},
-      {"text": "Las profecías avisaban que esos tres hijos traerían la ruina de los dioses, así que Odín decidió *separarlos*.", "bild": "Odin, old one-eyed god in a wide-brimmed hat and dark blue cloak, on his high throne looking grim, ravens on his shoulders"},
-      {"text": "Tiró a la serpiente al mar y mandó a Hel al mundo de los muertos. Pero al lobo lo dejaron en *Asgard*.", "bild": "a colossal sea serpent sinking into a stormy sea under a dark sky, seen from a cliff"},
-      {"text": "Fenrir crecía cada día más, y era tan feroz que solo el dios Tyr se animaba a darle de *comer*.", "bild": "the war god Tyr, a stern bearded warrior, holding out a big piece of meat to an enormous grey wolf"},
-      {"text": "Asustados, los dioses forjaron una cadena enorme, Leyding, y le propusieron un juego: probar su *fuerza*.", "bild": "Norse gods in cloaks dragging a massive iron chain towards a huge grey wolf on a rocky field"},
-      {"text": "Fenrir se dejó atar, estiró las patas una sola vez y la cadena saltó en *pedazos*.", "bild": "a huge grey wolf bursting a massive iron chain, broken links flying through the air"},
-      {"text": "Entonces hicieron Dromi, el doble de fuerte. Fenrir sacudió el cuerpo y también la *rompió*.", "bild": "an enormous wolf shaking off a giant broken chain, gods stepping back in fear, dramatic sky"},
-      {"text": "Desesperado, Odín mandó a pedir ayuda a los enanos, que fabricaron una cinta mágica llamada *Gleipnir*.", "bild": "dwarves, short bearded smiths in leather aprons, working in a glowing underground forge, a thin shining ribbon on the anvil"},
-      {"text": "La hicieron con el ruido de los pasos de un gato, la barba de una mujer y las raíces de una *montaña*.", "bild": "a thin silky ribbon glowing softly in the dark, magical mist around it, dwarf hands holding it"},
-      {"text": "También con los tendones de un oso, el aliento de un pez y la saliva de un pájaro. Por eso ya no *existen*.", "bild": "a thin glowing ribbon floating above a dark forge, faint shapes of a bear, a fish and a bird in the smoke"},
-      {"text": "Llevaron a Fenrir a la isla de Lyngvi y le mostraron la cinta. Era suave como la seda, y eso le dio *desconfianza*.", "bild": "a huge grey wolf on a lonely island in a dark lake sniffing a thin shining ribbon held by the gods"},
-      {"text": "Fenrir dijo que romper una cinta tan fina no le daba ninguna gloria, y que si tenía magia, no se iba a dejar *atar*.", "bild": "a huge grey wolf turning his head away from a thin glowing ribbon, gods standing in a half circle on a rocky island"},
-      {"text": "Fenrir aceptó con una condición: que un dios le pusiera la mano en la boca como prueba de que no había *trampa*.", "bild": "an enormous wolf with open jaws facing a group of hesitant Norse gods on a rocky island"},
-      {"text": "Nadie se animó, hasta que Tyr dio un paso al frente y metió su mano derecha entre los *colmillos*.", "bild": "the god Tyr bravely placing his right hand between the jaws of an enormous grey wolf, seen from the side"},
-      {"text": "Cuanto más tiraba Fenrir, más se apretaba la cinta. Los dioses se rieron, todos menos Tyr: el lobo le arrancó la *mano*.", "bild": "the huge wolf bound by a shining ribbon struggling on the ground, the god Tyr turning away holding his arm, gods in the background"},
-      {"text": "Ataron la cinta a una roca enorme y la hundieron en lo profundo de la tierra. Fenrir mordía y aullaba con *furia*.", "bild": "a huge grey wolf bound by a glowing ribbon to a massive boulder sunk into the earth, howling, dark island"},
-      {"text": "Para que no mordiera más, le clavaron una espada entre las *mandíbulas*: la punta hacia arriba, la empuñadura abajo.", "bild": "a huge grey wolf bound on a rock with a sword wedged upright between his open jaws, stormy sky"},
-      {"text": "De su boca cae tanta baba que forma un río, el *Ván*. Y ahí sigue Fenrir, atado, esperando el Ragnarök.", "bild": "a river flowing away from a huge bound wolf lying on a dark island, misty lake, stormy sky"}
+      {
+        "text": "Loki tuvo tres hijos con la giganta Angrboda: la serpiente Jörmungandr, Hel y un lobo llamado *Fenrir*.",
+        "bild": "the giantess Angrboda in a dark iron forest at night with a wolf pup, a small serpent and a pale girl beside her",
+        "pruefen": "every wolf stands or lies on four legs like a real wolf, never upright like a human, never holding anything"
+      },
+      {
+        "text": "Las profecías avisaban que esos tres hijos traerían la ruina de los dioses, así que Odín decidió *separarlos*.",
+        "bild": "Odin, old one-eyed god in a wide-brimmed hat and dark blue cloak, on his high throne looking grim, ravens on his shoulders",
+        "pruefen": "Odin has only one eye (eye patch or closed empty socket) and a wide-brimmed European traveller's hat, not a conical hat"
+      },
+      {
+        "text": "Tiró a la serpiente al mar y mandó a Hel al mundo de los muertos. Pero al lobo lo dejaron en *Asgard*.",
+        "bild": "a colossal sea serpent sinking into a stormy sea under a dark sky, seen from a cliff"
+      },
+      {
+        "text": "Fenrir crecía cada día más, y era tan feroz que solo el dios Tyr se animaba a darle de *comer*.",
+        "bild": "the war god Tyr, a stern bearded warrior, holding out a big piece of meat to an enormous grey wolf",
+        "pruefen": "every wolf stands or lies on four legs like a real wolf, never upright like a human, never holding anything"
+      },
+      {
+        "text": "Asustados, los dioses forjaron una cadena enorme, Leyding, y le propusieron un juego: probar su *fuerza*.",
+        "bild": "Norse gods in cloaks dragging a massive iron chain towards a huge grey wolf on a rocky field",
+        "pruefen": "every wolf stands or lies on four legs like a real wolf, never upright like a human, never holding anything"
+      },
+      {
+        "text": "Fenrir se dejó atar, estiró las patas una sola vez y la cadena saltó en *pedazos*.",
+        "bild": "a huge grey wolf bursting a massive iron chain, broken links flying through the air",
+        "pruefen": "the wolf stands on four legs like a real wolf, not upright like a human"
+      },
+      {
+        "text": "Entonces hicieron Dromi, el doble de fuerte. Fenrir sacudió el cuerpo y también la *rompió*.",
+        "bild": "an enormous grey wolf on all four legs tearing apart a giant iron chain wrapped around his body, broken links flying, Norse gods in cloaks stepping back in fear, dramatic sky",
+        "pruefen": "the wolf stands on four legs like a real wolf, not upright like a human"
+      },
+      {
+        "text": "Desesperado, Odín mandó a pedir ayuda a los enanos, que fabricaron una cinta mágica llamada *Gleipnir*.",
+        "bild": "dwarves, short bearded smiths in leather aprons, working in a glowing underground forge, a thin shining ribbon on the anvil"
+      },
+      {
+        "text": "La hicieron con el ruido de los pasos de un gato, la barba de una mujer y las raíces de una *montaña*.",
+        "bild": "a thin silky ribbon glowing softly in the dark, magical mist around it, dwarf hands holding it"
+      },
+      {
+        "text": "También con los tendones de un oso, el aliento de un pez y la saliva de un pájaro. Por eso ya no *existen*.",
+        "bild": "a thin glowing ribbon floating above a dark forge, faint shapes of a bear, a fish and a bird in the smoke"
+      },
+      {
+        "text": "Llevaron a Fenrir a la isla de Lyngvi y le mostraron la cinta. Era suave como la seda, y eso le dio *desconfianza*.",
+        "bild": "a huge grey wolf on a lonely island in a dark lake sniffing a thin shining ribbon held by the gods",
+        "pruefen": "every wolf stands or lies on four legs like a real wolf, never upright like a human, never holding anything"
+      },
+      {
+        "text": "Fenrir dijo que romper una cinta tan fina no le daba ninguna gloria, y que si tenía magia, no se iba a dejar *atar*.",
+        "bild": "a huge grey wolf turning his head away from a thin glowing ribbon, gods standing in a half circle on a rocky island",
+        "pruefen": "every wolf stands or lies on four legs like a real wolf, never upright like a human, never holding anything"
+      },
+      {
+        "text": "Fenrir aceptó con una condición: que un dios le pusiera la mano en la boca como prueba de que no había *trampa*.",
+        "bild": "an enormous wolf with open jaws facing a group of hesitant Norse gods on a rocky island",
+        "pruefen": "every wolf stands or lies on four legs like a real wolf, never upright like a human, never holding anything"
+      },
+      {
+        "text": "Nadie se animó, hasta que Tyr dio un paso al frente y metió su mano derecha entre los *colmillos*.",
+        "bild": "the god Tyr bravely placing his right hand between the jaws of an enormous grey wolf, seen from the side",
+        "pruefen": "a man puts his hand into the open mouth of a wolf; the wolf is on four legs"
+      },
+      {
+        "text": "Cuanto más tiraba Fenrir, más se apretaba la cinta. Los dioses se rieron, todos menos Tyr: el lobo le arrancó la *mano*.",
+        "bild": "the huge wolf bound by a shining ribbon struggling on the ground, the god Tyr turning away holding his arm, gods in the background",
+        "pruefen": "every wolf stands or lies on four legs like a real wolf, never upright like a human, never holding anything"
+      },
+      {
+        "text": "Ataron la cinta a una roca enorme y la hundieron en lo profundo de la tierra. Fenrir mordía y aullaba con *furia*.",
+        "bild": "a huge grey wolf bound by a glowing ribbon to a massive boulder sunk into the earth, howling, dark island",
+        "pruefen": "every wolf stands or lies on four legs like a real wolf, never upright like a human, never holding anything"
+      },
+      {
+        "text": "Para que no mordiera más, le clavaron una espada entre las *mandíbulas*: la punta hacia arriba, la empuñadura abajo.",
+        "bild": "side view of an enormous grey wolf lying bound on dark rocks, a long sword standing vertically INSIDE his wide open mouth like a prop, the hilt resting on his lower jaw and the point pushing up against the roof of his mouth, his front paws flat on the ground, stormy sky",
+        "pruefen": "a sword is stuck vertically inside the wolf's open mouth (between the jaws); the wolf lies on all four legs and does not hold the sword with a paw"
+      },
+      {
+        "text": "De su boca cae tanta baba que forma un río, el *Ván*. Y ahí sigue Fenrir, atado, esperando el Ragnarök.",
+        "bild": "a river flowing away from a huge bound wolf lying on a dark island, misty lake, stormy sky",
+        "pruefen": "every wolf stands or lies on four legs like a real wolf, never upright like a human, never holding anything"
+      }
     ],
     "frage": "¿Tyr fue un héroe o un ingenuo?",
-    "hashtags": ["#fenrir", "#tyr"]
+    "hashtags": [
+      "#fenrir",
+      "#tyr"
+    ]
   },
   "thrym": {
     "titulo": "Thor vestido de novia",
-    "hook": {"text": "Thor se despertó una mañana y su martillo ya no estaba.", "bild": "Thor, a muscular red-bearded god, waking up angry in a wooden Viking hall, searching around his bed"},
+    "hook": {
+      "text": "Thor se despertó una mañana y su martillo ya no estaba.",
+      "bild": "Thor, a muscular red-bearded god, waking up angry in a wooden Viking hall, searching around his bed"
+    },
     "szenen": [
-      {"text": "Furioso, Thor le contó a Loki que alguien le había robado *Mjölnir*, el martillo que protegía a los dioses.", "bild": "Thor shouting in rage in a Viking hall while Loki, a slender red-haired trickster, listens with a sly smile"},
-      {"text": "Loki pidió prestado el manto de plumas de Freya y voló hasta el mundo de los *gigantes*.", "bild": "Loki flying in a cloak of falcon feathers over snowy mountains towards the land of the giants"},
-      {"text": "Ahí lo encontró al gigante Thrym, que confesó todo: había escondido el martillo ocho leguas bajo *tierra*.", "bild": "the frost giant Thrym sitting on a mound outside his hall, braiding golden collars for his dogs, grinning"},
-      {"text": "Y solo lo iba a devolver si le daban a la diosa Freya como *esposa*.", "bild": "a huge frost giant laughing in front of his stone hall, Loki in falcon form landing before him"},
-      {"text": "Cuando Freya escuchó el trato, se enfureció tanto que su famoso collar de oro se *rompió*.", "bild": "the goddess Freyja with long golden hair in a furious rage, her golden necklace bursting apart"},
-      {"text": "Entonces Heimdall tuvo una idea: que Thor fuera disfrazado de novia, con velo, joyas y el collar de *Freya*.", "bild": "the gods dressing Thor in a bridal gown and veil in a Viking hall, Thor looking deeply annoyed"},
-      {"text": "Thor se negó, pero Loki le recordó que sin el martillo los gigantes iban a conquistar *Asgard*.", "bild": "Thor in a bridal veil arguing with Loki, gods laughing behind them"},
-      {"text": "En el banquete de bodas, la novia se comió un buey entero, ocho salmones y tres barriles de *hidromiel*.", "bild": "a giant wedding feast in a stone hall, a veiled bride with huge hands eating an entire roast ox, giants staring"},
-      {"text": "Thrym se asustó, pero Loki, disfrazado de doncella, le explicó que Freya llevaba ocho noches sin comer de los *nervios*.", "bild": "Loki disguised as a bridesmaid whispering to the frost giant Thrym at a long feast table"},
-      {"text": "Al final Thrym mandó traer el martillo para bendecir a la novia y lo apoyó en su *regazo*.", "bild": "giants bringing a short-handled iron war hammer and placing it in the lap of a veiled bride"},
-      {"text": "Thor sonrió bajo el velo, agarró a Mjölnir y no dejó a un solo gigante en pie en esa *boda*.", "bild": "Thor throwing off his bridal veil and raising his hammer in a giant's hall, lightning flashing"}
+      {
+        "text": "Furioso, Thor le contó a Loki que alguien le había robado *Mjölnir*, el martillo que protegía a los dioses.",
+        "bild": "Thor shouting in rage in a Viking hall while Loki, a slender red-haired trickster, listens with a sly smile"
+      },
+      {
+        "text": "Loki pidió prestado el manto de plumas de Freya y voló hasta el mundo de los *gigantes*.",
+        "bild": "Loki flying in a cloak of falcon feathers over snowy mountains towards the land of the giants"
+      },
+      {
+        "text": "Ahí lo encontró al gigante Thrym, que confesó todo: había escondido el martillo ocho leguas bajo *tierra*.",
+        "bild": "the frost giant Thrym sitting on a mound outside his hall, braiding golden collars for his dogs, grinning"
+      },
+      {
+        "text": "Y solo lo iba a devolver si le daban a la diosa Freya como *esposa*.",
+        "bild": "a huge frost giant laughing in front of his stone hall, Loki in falcon form landing before him"
+      },
+      {
+        "text": "Cuando Freya escuchó el trato, se enfureció tanto que su famoso collar de oro se *rompió*.",
+        "bild": "the goddess Freyja with long golden hair in a furious rage, her golden necklace bursting apart"
+      },
+      {
+        "text": "Entonces Heimdall tuvo una idea: que Thor fuera disfrazado de novia, con velo, joyas y el collar de *Freya*.",
+        "bild": "the gods dressing Thor in a bridal gown and veil in a Viking hall, Thor looking deeply annoyed"
+      },
+      {
+        "text": "Thor se negó, pero Loki le recordó que sin el martillo los gigantes iban a conquistar *Asgard*.",
+        "bild": "Thor in a bridal veil arguing with Loki, gods laughing behind them"
+      },
+      {
+        "text": "En el banquete de bodas, la novia se comió un buey entero, ocho salmones y tres barriles de *hidromiel*.",
+        "bild": "a giant wedding feast in a stone hall, a veiled bride with huge hands eating an entire roast ox, giants staring"
+      },
+      {
+        "text": "Thrym se asustó, pero Loki, disfrazado de doncella, le explicó que Freya llevaba ocho noches sin comer de los *nervios*.",
+        "bild": "Loki disguised as a bridesmaid whispering to the frost giant Thrym at a long feast table"
+      },
+      {
+        "text": "Al final Thrym mandó traer el martillo para bendecir a la novia y lo apoyó en su *regazo*.",
+        "bild": "giants bringing a short-handled iron war hammer and placing it in the lap of a veiled bride"
+      },
+      {
+        "text": "Thor sonrió bajo el velo, agarró a Mjölnir y no dejó a un solo gigante en pie en esa *boda*.",
+        "bild": "Thor throwing off his bridal veil and raising his hammer in a giant's hall, lightning flashing"
+      }
     ],
     "frage": "¿El plan de Loki fue genial o absurdo?",
-    "hashtags": ["#thor", "#mjolnir"]
+    "hashtags": [
+      "#thor",
+      "#mjolnir"
+    ]
   },
   "cabras-thor": {
     "titulo": "Las cabras mágicas de Thor",
-    "hook": {"text": "Thor se comió a sus propias cabras... y al otro día revivieron.", "bild": "Thor's chariot pulled by two large grey billy goats with curved horns racing across a stormy sky"},
+    "hook": {
+      "text": "Thor se comió a sus propias cabras... y al otro día revivieron.",
+      "bild": "Thor's chariot pulled by two large grey billy goats with curved horns racing across a stormy sky"
+    },
     "szenen": [
-      {"text": "Thor viajaba en un carro tirado por dos cabras, *Tanngrisnir* y Tanngnjóstr, y por eso hacía tronar el cielo.", "bild": "Thor riding a chariot drawn by two large grey billy goats through dark clouds, lightning around them"},
-      {"text": "Una noche, Thor y Loki pararon a dormir en la casa de un *campesino* muy pobre.", "bild": "a small poor turf farmhouse at dusk in Viking Age Scandinavia, a goat chariot parked outside"},
-      {"text": "Como no había comida, Thor mató a sus dos cabras, las cocinó e invitó a toda la familia a *cenar*.", "bild": "a humble family and Thor sharing a meal around a fire in a dark farmhouse, a big cooking pot"},
-      {"text": "Antes de comer, extendió las pieles junto al fuego y pidió que tiraran todos los *huesos* encima.", "bild": "two goat hides spread beside a hearth fire, bones being placed on them, warm firelight"},
-      {"text": "Pero Thjálfi, el hijo del campesino, partió un hueso de la pata para chupar el *tuétano*.", "bild": "a young farm boy secretly cracking a bone with a knife in the shadows of a farmhouse"},
-      {"text": "A la mañana, Thor levantó su martillo, bendijo las pieles y las cabras se pusieron de pie, *vivas*.", "bild": "Thor raising a short-handled hammer over two goat hides at dawn as two grey goats come back to life"},
-      {"text": "Pero una de ellas *rengueaba* de una pata trasera, y Thor se dio cuenta enseguida de lo que había pasado.", "bild": "a grey billy goat limping on one hind leg in a farmyard at dawn, Thor frowning"},
-      {"text": "Frunció las cejas y apretó el martillo con tanta fuerza que se le pusieron blancos los *nudillos*.", "bild": "Thor's huge hand gripping his iron hammer, the terrified farmer family kneeling in front of him"},
-      {"text": "La familia, aterrada, le rogó perdón y le ofreció todo lo que *tenía*.", "bild": "a poor farming family begging for mercy before a towering red-bearded Thor in their small farmyard"},
-      {"text": "Thor se calmó, pero se llevó a los dos hijos, Thjálfi y Röskva, que desde ese día lo *acompañaron* siempre.", "bild": "Thor walking away along a road with a boy and a girl following him, two goats beside them, morning light"}
+      {
+        "text": "Thor viajaba en un carro tirado por dos cabras, *Tanngrisnir* y Tanngnjóstr, y por eso hacía tronar el cielo.",
+        "bild": "Thor riding a chariot drawn by two large grey billy goats through dark clouds, lightning around them"
+      },
+      {
+        "text": "Una noche, Thor y Loki pararon a dormir en la casa de un *campesino* muy pobre.",
+        "bild": "a small poor turf farmhouse at dusk in Viking Age Scandinavia, a goat chariot parked outside"
+      },
+      {
+        "text": "Como no había comida, Thor mató a sus dos cabras, las cocinó e invitó a toda la familia a *cenar*.",
+        "bild": "a humble family and Thor sharing a meal around a fire in a dark farmhouse, a big cooking pot"
+      },
+      {
+        "text": "Antes de comer, extendió las pieles junto al fuego y pidió que tiraran todos los *huesos* encima.",
+        "bild": "two goat hides spread beside a hearth fire, bones being placed on them, warm firelight"
+      },
+      {
+        "text": "Pero Thjálfi, el hijo del campesino, partió un hueso de la pata para chupar el *tuétano*.",
+        "bild": "a young farm boy secretly cracking a bone with a knife in the shadows of a farmhouse"
+      },
+      {
+        "text": "A la mañana, Thor levantó su martillo, bendijo las pieles y las cabras se pusieron de pie, *vivas*.",
+        "bild": "Thor raising a short-handled hammer over two goat hides at dawn as two grey goats come back to life"
+      },
+      {
+        "text": "Pero una de ellas *rengueaba* de una pata trasera, y Thor se dio cuenta enseguida de lo que había pasado.",
+        "bild": "a grey billy goat limping on one hind leg in a farmyard at dawn, Thor frowning"
+      },
+      {
+        "text": "Frunció las cejas y apretó el martillo con tanta fuerza que se le pusieron blancos los *nudillos*.",
+        "bild": "Thor's huge hand gripping his iron hammer, the terrified farmer family kneeling in front of him"
+      },
+      {
+        "text": "La familia, aterrada, le rogó perdón y le ofreció todo lo que *tenía*.",
+        "bild": "a poor farming family begging for mercy before a towering red-bearded Thor in their small farmyard"
+      },
+      {
+        "text": "Thor se calmó, pero se llevó a los dos hijos, Thjálfi y Röskva, que desde ese día lo *acompañaron* siempre.",
+        "bild": "Thor walking away along a road with a boy and a girl following him, two goats beside them, morning light"
+      }
     ],
     "frage": "¿Thor fue justo o demasiado duro?",
-    "hashtags": ["#thor", "#cabrasdethor"]
+    "hashtags": [
+      "#thor",
+      "#cabrasdethor"
+    ]
   },
   "utgarda": {
     "titulo": "Thor en el castillo de Útgarda-Loki",
-    "hook": {"text": "Thor perdió tres pruebas seguidas... y aun así asustó a los gigantes.", "bild": "a gigantic stone castle of giants rising out of a snowy plain, so tall that the top disappears in clouds"},
+    "hook": {
+      "text": "Thor perdió tres pruebas seguidas... y aun así asustó a los gigantes.",
+      "bild": "a gigantic stone castle of giants rising out of a snowy plain, so tall that the top disappears in clouds"
+    },
     "szenen": [
-      {"text": "Thor viajó al este con Loki y sus sirvientes Thjálfi y Röskva, hacia la tierra de los *gigantes*.", "bild": "Thor, Loki, a boy and a girl walking through a vast dark forest towards distant mountains"},
-      {"text": "Una noche durmieron en una sala enorme. A la mañana descubrieron que era el *guante* de un gigante.", "bild": "four small travellers stepping out of a gigantic leather glove lying in a forest, a sleeping giant nearby"},
-      {"text": "El gigante se llamaba Skrýmir. Thor le pegó tres martillazos en la cabeza, y él pensó que le habían caído *hojas*.", "bild": "Thor striking a sleeping colossal giant on the head with his hammer under a huge oak tree at night"},
-      {"text": "Al llegar al castillo de Útgarda-Loki, el rey de los gigantes se burló de ellos y los desafió a unas *pruebas*.", "bild": "the giant king Utgarda-Loki laughing on his throne in a huge hall full of giants, small visitors before him"},
-      {"text": "Loki compitió comiendo contra Logi, pero Logi se comió hasta los huesos y la *bandeja*.", "bild": "two figures eating from a long wooden trough full of meat, one of them devouring even the wood, giants watching"},
-      {"text": "Thjálfi corrió tres carreras contra Hugi, y las perdió todas por muchísima *distancia*.", "bild": "a boy racing against a strange swift figure across a field outside a giant castle"},
-      {"text": "Thor tomó de un cuerno tres tragos gigantes, pero el nivel apenas *bajó*.", "bild": "Thor drinking from a very long drinking horn in a giants' hall, giants laughing around him"},
-      {"text": "Después no pudo levantar del piso a un gato gris, y una anciana lo hizo caer sobre una *rodilla*.", "bild": "Thor straining to lift a huge grey cat from the floor of a giants' hall, an old woman waiting nearby"},
-      {"text": "A la mañana, el rey les reveló la verdad: Logi era el *fuego*, y Hugi era el pensamiento.", "bild": "the giant king walking with Thor outside the castle at dawn, explaining, wide misty landscape"},
-      {"text": "El cuerno estaba conectado con el mar, y el gato era la serpiente de Midgard. La anciana era la *vejez*.", "bild": "a vision of a colossal sea serpent coiled around the world in a stormy ocean, Thor watching from a cliff"},
-      {"text": "Y Skrýmir había sido él mismo: los martillazos de Thor habían abierto tres *valles* en una montaña.", "bild": "a mountain with three deep square valleys cut into it, seen from far away under a dramatic sky"},
-      {"text": "Thor levantó el martillo con furia, pero el rey y su castillo ya habían *desaparecido*.", "bild": "Thor raising his hammer on an empty snowy plain where a castle stood a moment ago, mist swirling"}
+      {
+        "text": "Thor viajó al este con Loki y sus sirvientes Thjálfi y Röskva, hacia la tierra de los *gigantes*.",
+        "bild": "Thor, Loki, a boy and a girl walking through a vast dark forest towards distant mountains"
+      },
+      {
+        "text": "Una noche durmieron en una sala enorme. A la mañana descubrieron que era el *guante* de un gigante.",
+        "bild": "four small travellers stepping out of a gigantic leather glove lying in a forest, a sleeping giant nearby"
+      },
+      {
+        "text": "El gigante se llamaba Skrýmir. Thor le pegó tres martillazos en la cabeza, y él pensó que le habían caído *hojas*.",
+        "bild": "Thor striking a sleeping colossal giant on the head with his hammer under a huge oak tree at night"
+      },
+      {
+        "text": "Al llegar al castillo de Útgarda-Loki, el rey de los gigantes se burló de ellos y los desafió a unas *pruebas*.",
+        "bild": "the giant king Utgarda-Loki laughing on his throne in a huge hall full of giants, small visitors before him"
+      },
+      {
+        "text": "Loki compitió comiendo contra Logi, pero Logi se comió hasta los huesos y la *bandeja*.",
+        "bild": "two figures eating from a long wooden trough full of meat, one of them devouring even the wood, giants watching"
+      },
+      {
+        "text": "Thjálfi corrió tres carreras contra Hugi, y las perdió todas por muchísima *distancia*.",
+        "bild": "a boy racing against a strange swift figure across a field outside a giant castle"
+      },
+      {
+        "text": "Thor tomó de un cuerno tres tragos gigantes, pero el nivel apenas *bajó*.",
+        "bild": "Thor drinking from a very long drinking horn in a giants' hall, giants laughing around him"
+      },
+      {
+        "text": "Después no pudo levantar del piso a un gato gris, y una anciana lo hizo caer sobre una *rodilla*.",
+        "bild": "Thor straining to lift a huge grey cat from the floor of a giants' hall, an old woman waiting nearby"
+      },
+      {
+        "text": "A la mañana, el rey les reveló la verdad: Logi era el *fuego*, y Hugi era el pensamiento.",
+        "bild": "the giant king walking with Thor outside the castle at dawn, explaining, wide misty landscape"
+      },
+      {
+        "text": "El cuerno estaba conectado con el mar, y el gato era la serpiente de Midgard. La anciana era la *vejez*.",
+        "bild": "a vision of a colossal sea serpent coiled around the world in a stormy ocean, Thor watching from a cliff"
+      },
+      {
+        "text": "Y Skrýmir había sido él mismo: los martillazos de Thor habían abierto tres *valles* en una montaña.",
+        "bild": "a mountain with three deep square valleys cut into it, seen from far away under a dramatic sky"
+      },
+      {
+        "text": "Thor levantó el martillo con furia, pero el rey y su castillo ya habían *desaparecido*.",
+        "bild": "Thor raising his hammer on an empty snowy plain where a castle stood a moment ago, mist swirling"
+      }
     ],
     "frage": "¿Thor perdió las pruebas o las ganó?",
-    "hashtags": ["#thor", "#utgardaloki"]
+    "hashtags": [
+      "#thor",
+      "#utgardaloki"
+    ]
   },
   "sleipnir": {
     "titulo": "El gigante constructor y el nacimiento de Sleipnir",
-    "hook": {"text": "El caballo de Odín tiene ocho patas, y su madre es Loki.", "bild": "Sleipnir, a grey horse with eight legs, galloping across the clouds, seen from the side at a distance"},
+    "hook": {
+      "text": "El caballo de Odín tiene ocho patas, y su madre es Loki.",
+      "bild": "Sleipnir, a grey horse with eight legs, galloping across the clouds, seen from the side at a distance"
+    },
     "szenen": [
-      {"text": "Un constructor desconocido les ofreció a los dioses levantar una muralla alrededor de *Asgard* en solo tres inviernos.", "bild": "a strong stranger in rough clothes standing before the gods at the edge of Asgard, an unfinished stone wall behind"},
-      {"text": "A cambio pedía a la diosa Freya, el sol y la *luna*.", "bild": "the goddess Freyja with long golden hair looking shocked, the sun and moon in the sky behind her"},
-      {"text": "Los dioses aceptaron, pero solo si terminaba en un invierno y sin ayuda. Loki convenció a todos de dejarle usar su caballo, *Svadilfari*.", "bild": "a powerful dark stallion dragging huge blocks of stone at night, a builder walking beside it"},
-      {"text": "Pero el caballo trabajaba el doble que su dueño, y la muralla crecía a una velocidad *increíble*.", "bild": "a massive stone fortress wall almost finished around Asgard under a winter sky, a stallion hauling rocks"},
-      {"text": "Tres días antes del verano, faltaba muy poco. Los dioses, furiosos, culparon a *Loki* por el trato.", "bild": "angry Norse gods surrounding Loki, a slender red-haired trickster, in a hall, pointing at him"},
-      {"text": "Loki tuvo que arreglarlo: se transformó en una yegua y apareció en el *bosque*, relinchando.", "bild": "a beautiful white mare in a moonlit forest at the edge of a construction site, a dark stallion turning its head"},
-      {"text": "El caballo del constructor rompió las riendas y corrió tras ella toda la *noche*.", "bild": "a dark stallion breaking free and galloping into a dark forest after a white mare"},
-      {"text": "Sin su caballo, el constructor no pudo terminar, y en su furia mostró quién era: un *gigante*.", "bild": "an enraged frost giant towering beside an unfinished stone wall, showing his true huge form"},
-      {"text": "Thor llegó justo a tiempo y lo derribó con un solo golpe de su *martillo*.", "bild": "Thor swinging his hammer at a raging giant beside a great stone wall, lightning in the sky"},
-      {"text": "Tiempo después, Loki dio a luz un potrillo gris con ocho patas: *Sleipnir*, el mejor caballo de todos.", "bild": "a small grey foal with eight legs standing in a misty meadow at dawn"},
-      {"text": "Loki se lo regaló a Odín, y desde entonces Sleipnir lo lleva por todos los *mundos*.", "bild": "Odin with a wide-brimmed hat and dark blue cloak riding an eight-legged grey horse through the sky"}
+      {
+        "text": "Un constructor desconocido les ofreció a los dioses levantar una muralla alrededor de *Asgard* en solo tres inviernos.",
+        "bild": "a strong stranger in rough clothes standing before the gods at the edge of Asgard, an unfinished stone wall behind"
+      },
+      {
+        "text": "A cambio pedía a la diosa Freya, el sol y la *luna*.",
+        "bild": "the goddess Freyja with long golden hair looking shocked, the sun and moon in the sky behind her"
+      },
+      {
+        "text": "Los dioses aceptaron, pero solo si terminaba en un invierno y sin ayuda. Loki convenció a todos de dejarle usar su caballo, *Svadilfari*.",
+        "bild": "a powerful dark stallion dragging huge blocks of stone at night, a builder walking beside it"
+      },
+      {
+        "text": "Pero el caballo trabajaba el doble que su dueño, y la muralla crecía a una velocidad *increíble*.",
+        "bild": "a massive stone fortress wall almost finished around Asgard under a winter sky, a stallion hauling rocks"
+      },
+      {
+        "text": "Tres días antes del verano, faltaba muy poco. Los dioses, furiosos, culparon a *Loki* por el trato.",
+        "bild": "angry Norse gods surrounding Loki, a slender red-haired trickster, in a hall, pointing at him"
+      },
+      {
+        "text": "Loki tuvo que arreglarlo: se transformó en una yegua y apareció en el *bosque*, relinchando.",
+        "bild": "a beautiful white mare in a moonlit forest at the edge of a construction site, a dark stallion turning its head"
+      },
+      {
+        "text": "El caballo del constructor rompió las riendas y corrió tras ella toda la *noche*.",
+        "bild": "a dark stallion breaking free and galloping into a dark forest after a white mare"
+      },
+      {
+        "text": "Sin su caballo, el constructor no pudo terminar, y en su furia mostró quién era: un *gigante*.",
+        "bild": "an enraged frost giant towering beside an unfinished stone wall, showing his true huge form"
+      },
+      {
+        "text": "Thor llegó justo a tiempo y lo derribó con un solo golpe de su *martillo*.",
+        "bild": "Thor swinging his hammer at a raging giant beside a great stone wall, lightning in the sky"
+      },
+      {
+        "text": "Tiempo después, Loki dio a luz un potrillo gris con ocho patas: *Sleipnir*, el mejor caballo de todos.",
+        "bild": "a small grey foal with eight legs standing in a misty meadow at dawn"
+      },
+      {
+        "text": "Loki se lo regaló a Odín, y desde entonces Sleipnir lo lleva por todos los *mundos*.",
+        "bild": "Odin with a wide-brimmed hat and dark blue cloak riding an eight-legged grey horse through the sky",
+        "pruefen": "Odin has only one eye (eye patch or closed empty socket) and a wide-brimmed European traveller's hat, not a conical hat"
+      }
     ],
     "frage": "¿Loki salvó a los dioses o casi los arruina?",
-    "hashtags": ["#sleipnir", "#loki"]
+    "hashtags": [
+      "#sleipnir",
+      "#loki"
+    ]
   },
   "skoll-hati": {
     "titulo": "Los lobos que persiguen al sol y a la luna",
-    "hook": {"text": "El sol cruza el cielo tan rápido porque lo persigue un lobo.", "bild": "a huge grey wolf running across the sky chasing a glowing sun chariot, dramatic clouds"},
+    "hook": {
+      "text": "El sol cruza el cielo tan rápido porque lo persigue un lobo.",
+      "bild": "a huge grey wolf running across the sky chasing a glowing sun chariot, dramatic clouds",
+      "pruefen": "every wolf stands or lies on four legs like a real wolf, never upright like a human, never holding anything"
+    },
     "szenen": [
-      {"text": "Un hombre llamado Mundilfari tuvo dos hijos tan hermosos que los llamó Sol y *Luna*.", "bild": "a proud man in Viking Age clothes holding two radiant children, one golden, one silver, in a hall"},
-      {"text": "A los dioses les pareció una *soberbia*, así que se llevaron a los dos hermanos al cielo.", "bild": "Norse gods leading a young woman and a young man up into the night sky"},
-      {"text": "Sol maneja desde entonces el carro del sol, tirado por dos caballos que se llaman *Árvak* y Alsvid.", "bild": "a young woman driving a golden chariot of the sun pulled by two horses across the sky"},
-      {"text": "Y Luna guía a la luna por la noche y decide cuándo crece y cuándo *mengua*.", "bild": "a young man guiding the silver moon across a starry night sky above the sea"},
-      {"text": "Pero no van tranquilos: atrás del sol corre un lobo llamado *Sköll*, que quiere atraparlo.", "bild": "a huge grey wolf with glowing eyes chasing a blazing sun chariot through the clouds"},
-      {"text": "Y delante va otro lobo, Hati, que persigue a la luna sin *descanso*.", "bild": "a dark wolf leaping across a starry sky after a silver moon"},
-      {"text": "Esos lobos nacieron en un bosque de hierro, al este de Midgard, hijos de una vieja *giganta*.", "bild": "an old giantess in a dark forest of iron trees surrounded by wolves, eerie light"},
-      {"text": "El más fuerte de su familia se va a alimentar de la sangre de los que mueren, y va a manchar el cielo de *rojo*.", "bild": "a blood-red sky over a dark iron forest, a giant wolf silhouette howling"},
-      {"text": "El día del Ragnarök, los lobos por fin los van a *alcanzar*: uno se tragará el sol y el otro la luna.", "bild": "a colossal wolf swallowing the sun, the world falling into darkness, apocalyptic sky"},
-      {"text": "Por eso el sol nunca se detiene: sabe que, si para un segundo, el lobo lo *atrapa*.", "bild": "a sun chariot racing across a golden sky with a wolf shadow just behind it, sunset"}
+      {
+        "text": "Un hombre llamado Mundilfari tuvo dos hijos tan hermosos que los llamó Sol y *Luna*.",
+        "bild": "a proud man in Viking Age clothes holding two radiant children, one golden, one silver, in a hall"
+      },
+      {
+        "text": "A los dioses les pareció una *soberbia*, así que se llevaron a los dos hermanos al cielo.",
+        "bild": "Norse gods leading a young woman and a young man up into the night sky"
+      },
+      {
+        "text": "Sol maneja desde entonces el carro del sol, tirado por dos caballos que se llaman *Árvak* y Alsvid.",
+        "bild": "a young woman driving a golden chariot of the sun pulled by two horses across the sky"
+      },
+      {
+        "text": "Y Luna guía a la luna por la noche y decide cuándo crece y cuándo *mengua*.",
+        "bild": "a young man guiding the silver moon across a starry night sky above the sea"
+      },
+      {
+        "text": "Pero no van tranquilos: atrás del sol corre un lobo llamado *Sköll*, que quiere atraparlo.",
+        "bild": "a huge grey wolf with glowing eyes chasing a blazing sun chariot through the clouds",
+        "pruefen": "every wolf stands or lies on four legs like a real wolf, never upright like a human, never holding anything"
+      },
+      {
+        "text": "Y delante va otro lobo, Hati, que persigue a la luna sin *descanso*.",
+        "bild": "a dark wolf leaping across a starry sky after a silver moon",
+        "pruefen": "every wolf stands or lies on four legs like a real wolf, never upright like a human, never holding anything"
+      },
+      {
+        "text": "Esos lobos nacieron en un bosque de hierro, al este de Midgard, hijos de una vieja *giganta*.",
+        "bild": "an old giantess in a dark forest of iron trees surrounded by wolves, eerie light",
+        "pruefen": "every wolf stands or lies on four legs like a real wolf, never upright like a human, never holding anything"
+      },
+      {
+        "text": "El más fuerte de su familia se va a alimentar de la sangre de los que mueren, y va a manchar el cielo de *rojo*.",
+        "bild": "a blood-red sky over a dark iron forest, a giant wolf silhouette howling",
+        "pruefen": "every wolf stands or lies on four legs like a real wolf, never upright like a human, never holding anything"
+      },
+      {
+        "text": "El día del Ragnarök, los lobos por fin los van a *alcanzar*: uno se tragará el sol y el otro la luna.",
+        "bild": "a colossal wolf swallowing the sun, the world falling into darkness, apocalyptic sky",
+        "pruefen": "every wolf stands or lies on four legs like a real wolf, never upright like a human, never holding anything"
+      },
+      {
+        "text": "Por eso el sol nunca se detiene: sabe que, si para un segundo, el lobo lo *atrapa*.",
+        "bild": "a sun chariot racing across a golden sky with a wolf shadow just behind it, sunset",
+        "pruefen": "every wolf stands or lies on four legs like a real wolf, never upright like a human, never holding anything"
+      }
     ],
     "frage": "¿Te da más miedo Sköll o Hati?",
-    "hashtags": ["#skoll", "#hati"]
+    "hashtags": [
+      "#skoll",
+      "#hati"
+    ]
   },
   "baldr": {
     "titulo": "La muerte de Baldr",
-    "hook": {"text": "Baldr era imposible de herir... hasta que Loki encontró una ramita.", "bild": "a small sprig of mistletoe glowing on an old oak branch in a misty forest"},
+    "hook": {
+      "text": "Baldr era imposible de herir... hasta que Loki encontró una ramita.",
+      "bild": "a small sprig of mistletoe glowing on an old oak branch in a misty forest"
+    },
     "szenen": [
-      {"text": "Baldr, el hijo de Odín y Frigg, era el más bueno y luminoso de los dioses. Pero empezó a soñar con su *muerte*.", "bild": "Baldr, a young fair-haired god surrounded by soft light, sleeping uneasily in a hall, dark shapes in his dreams"},
-      {"text": "Su madre Frigg, desesperada, le hizo jurar a todas las cosas del mundo que nunca le harían *daño*.", "bild": "the goddess Frigg, a dignified queen in a blue robe, speaking to fire, stones, trees and animals around her"},
-      {"text": "El fuego, el agua, el hierro, las piedras, los árboles, los animales y los venenos lo *juraron*.", "bild": "a magical scene of trees, stones, wolves and flames bowing to a queen in a blue robe"},
-      {"text": "Desde entonces, los dioses se divertían tirándole flechas y piedras a Baldr, que no sentía *nada*.", "bild": "gods throwing stones and spears at a glowing fair-haired god who stands unharmed and smiling"},
-      {"text": "A Loki le daba envidia. Disfrazado de anciana, le preguntó a Frigg si de verdad *todo* había jurado.", "bild": "Loki disguised as an old woman talking to the goddess Frigg in her hall"},
-      {"text": "Frigg le contó que no le pidió el juramento al muérdago, porque era una planta demasiado *joven*.", "bild": "the goddess Frigg pointing towards a window, a small mistletoe plant on a tree outside"},
-      {"text": "Loki arrancó el *muérdago*, hizo con él un dardo y se lo dio a Höd, el hermano ciego de Baldr.", "bild": "Loki handing a small dart made of mistletoe to a blind god at the edge of a crowd"},
-      {"text": "Loki le guio la mano. Höd lanzó el dardo, y Baldr cayó *muerto* frente a todos.", "bild": "a fair-haired god collapsing as a small dart strikes him, gods frozen in shock, golden hall"},
-      {"text": "Lo despidieron en su barco Hringhorni, en llamas, y su esposa Nanna murió de *tristeza* a su lado.", "bild": "a Viking funeral ship burning on a dark sea at dusk, gods standing on the shore"},
-      {"text": "Hermod cabalgó nueve noches en Sleipnir hasta el reino de *Hel* para pedir que lo devolviera.", "bild": "a rider on an eight-legged grey horse crossing a dark bridge into a gloomy underworld"},
-      {"text": "Hel aceptó con una condición: que todos los seres del mundo *lloraran* por Baldr.", "bild": "Hel, a pale stern goddess with half of her face in shadow, on a throne in a dark hall"},
-      {"text": "Todos lloraron, menos una giganta en una cueva. Dicen que era Loki disfrazado, y Baldr se quedó con *Hel*.", "bild": "an old giantess sitting in a dark cave refusing to weep, cold blue light"}
+      {
+        "text": "Baldr, el hijo de Odín y Frigg, era el más bueno y luminoso de los dioses. Pero empezó a soñar con su *muerte*.",
+        "bild": "Baldr, a young fair-haired god surrounded by soft light, sleeping uneasily in a hall, dark shapes in his dreams"
+      },
+      {
+        "text": "Su madre Frigg, desesperada, le hizo jurar a todas las cosas del mundo que nunca le harían *daño*.",
+        "bild": "the goddess Frigg, a dignified queen in a blue robe, speaking to fire, stones, trees and animals around her"
+      },
+      {
+        "text": "El fuego, el agua, el hierro, las piedras, los árboles, los animales y los venenos lo *juraron*.",
+        "bild": "a magical scene of trees, stones, wolves and flames bowing to a queen in a blue robe",
+        "pruefen": "every wolf stands or lies on four legs like a real wolf, never upright like a human, never holding anything"
+      },
+      {
+        "text": "Desde entonces, los dioses se divertían tirándole flechas y piedras a Baldr, que no sentía *nada*.",
+        "bild": "gods throwing stones and spears at a glowing fair-haired god who stands unharmed and smiling"
+      },
+      {
+        "text": "A Loki le daba envidia. Disfrazado de anciana, le preguntó a Frigg si de verdad *todo* había jurado.",
+        "bild": "Loki disguised as an old woman talking to the goddess Frigg in her hall"
+      },
+      {
+        "text": "Frigg le contó que no le pidió el juramento al muérdago, porque era una planta demasiado *joven*.",
+        "bild": "the goddess Frigg pointing towards a window, a small mistletoe plant on a tree outside"
+      },
+      {
+        "text": "Loki arrancó el *muérdago*, hizo con él un dardo y se lo dio a Höd, el hermano ciego de Baldr.",
+        "bild": "Loki handing a small dart made of mistletoe to a blind god at the edge of a crowd"
+      },
+      {
+        "text": "Loki le guio la mano. Höd lanzó el dardo, y Baldr cayó *muerto* frente a todos.",
+        "bild": "a fair-haired god collapsing as a small dart strikes him, gods frozen in shock, golden hall"
+      },
+      {
+        "text": "Lo despidieron en su barco Hringhorni, en llamas, y su esposa Nanna murió de *tristeza* a su lado.",
+        "bild": "a Viking funeral ship burning on a dark sea at dusk, gods standing on the shore"
+      },
+      {
+        "text": "Hermod cabalgó nueve noches en Sleipnir hasta el reino de *Hel* para pedir que lo devolviera.",
+        "bild": "a rider on an eight-legged grey horse crossing a dark bridge into a gloomy underworld"
+      },
+      {
+        "text": "Hel aceptó con una condición: que todos los seres del mundo *lloraran* por Baldr.",
+        "bild": "Hel, a pale stern goddess with half of her face in shadow, on a throne in a dark hall"
+      },
+      {
+        "text": "Todos lloraron, menos una giganta en una cueva. Dicen que era Loki disfrazado, y Baldr se quedó con *Hel*.",
+        "bild": "an old giantess sitting in a dark cave refusing to weep, cold blue light"
+      }
     ],
     "frage": "¿La culpa fue de Loki o de Höd?",
-    "hashtags": ["#baldr", "#loki"]
+    "hashtags": [
+      "#baldr",
+      "#loki"
+    ]
   },
   "gatos-freya": {
     "titulo": "Freya y su carro tirado por gatos",
-    "hook": {"text": "Las lágrimas de Freya no son agua: son de oro rojo.", "bild": "the goddess Freyja with long golden hair weeping, her tears falling as drops of red gold"},
+    "hook": {
+      "text": "Las lágrimas de Freya no son agua: son de oro rojo.",
+      "bild": "the goddess Freyja with long golden hair weeping, her tears falling as drops of red gold"
+    },
     "szenen": [
-      {"text": "Freya, hija del dios Njord, era la diosa más admirada de los *Vanir*, la diosa del amor.", "bild": "Freyja, a Norse goddess with long golden hair, a cloak of falcon feathers and a golden necklace, in a sunlit hall"},
-      {"text": "Vivía en Fólkvang, y cuando había una batalla, ella elegía a la mitad de los guerreros *caídos*.", "bild": "Freyja walking across a misty battlefield at dawn choosing fallen warriors"},
-      {"text": "La otra mitad iba con Odín al Valhalla. Así de *poderosa* era Freya.", "bild": "two great halls in Asgard under a golden sky, warriors walking towards them"},
-      {"text": "Para viajar, usaba un carro tirado por dos enormes *gatos*.", "bild": "Freyja riding a chariot pulled by two large grey Norwegian forest cats through a forest"},
-      {"text": "Pero Freya tenía una pena: su esposo, Ód, se fue de viaje muy *lejos*, y ella lo extrañaba cada día.", "bild": "a lonely goddess with golden hair standing at the edge of a cliff looking at the horizon"},
-      {"text": "Freya salió a buscarlo por todos los pueblos del mundo, usando muchos nombres *distintos*.", "bild": "Freyja in a cat-drawn chariot travelling through snowy villages and dark forests"},
-      {"text": "Y cada vez que lloraba por él, sus lágrimas caían convertidas en oro *rojo*.", "bild": "close view of drops of red gold falling onto moss in a dark forest"},
-      {"text": "Por eso, en los antiguos poemas, al oro se le llamaba \"las lágrimas de *Freya*\".", "bild": "a glittering pile of red gold coins and jewels in candlelight in a dark Viking hall"}
+      {
+        "text": "Freya, hija del dios Njord, era la diosa más admirada de los *Vanir*, la diosa del amor.",
+        "bild": "Freyja, a Norse goddess with long golden hair, a cloak of falcon feathers and a golden necklace, in a sunlit hall"
+      },
+      {
+        "text": "Vivía en Fólkvang, y cuando había una batalla, ella elegía a la mitad de los guerreros *caídos*.",
+        "bild": "Freyja walking across a misty battlefield at dawn choosing fallen warriors"
+      },
+      {
+        "text": "La otra mitad iba con Odín al Valhalla. Así de *poderosa* era Freya.",
+        "bild": "two great halls in Asgard under a golden sky, warriors walking towards them"
+      },
+      {
+        "text": "Para viajar, usaba un carro tirado por dos enormes *gatos*.",
+        "bild": "Freyja riding a chariot pulled by two large grey Norwegian forest cats through a forest"
+      },
+      {
+        "text": "Pero Freya tenía una pena: su esposo, Ód, se fue de viaje muy *lejos*, y ella lo extrañaba cada día.",
+        "bild": "a lonely goddess with golden hair standing at the edge of a cliff looking at the horizon"
+      },
+      {
+        "text": "Freya salió a buscarlo por todos los pueblos del mundo, usando muchos nombres *distintos*.",
+        "bild": "Freyja in a cat-drawn chariot travelling through snowy villages and dark forests"
+      },
+      {
+        "text": "Y cada vez que lloraba por él, sus lágrimas caían convertidas en oro *rojo*.",
+        "bild": "close view of drops of red gold falling onto moss in a dark forest"
+      },
+      {
+        "text": "Por eso, en los antiguos poemas, al oro se le llamaba \"las lágrimas de *Freya*\".",
+        "bild": "a glittering pile of red gold coins and jewels in candlelight in a dark Viking hall"
+      }
     ],
     "frage": "¿Ód va a volver o la abandonó?",
-    "hashtags": ["#freya", "#diosanordica"]
+    "hashtags": [
+      "#freya",
+      "#diosanordica"
+    ]
   },
   "cuervos": {
     "titulo": "Huginn y Muninn, los cuervos de Odín",
-    "hook": {"text": "Odín sabe todo lo que pasa en el mundo gracias a dos cuervos.", "bild": "two black ravens flying over a misty Viking Age landscape at dawn"},
+    "hook": {
+      "text": "Odín sabe todo lo que pasa en el mundo gracias a dos cuervos.",
+      "bild": "two black ravens flying over a misty Viking Age landscape at dawn"
+    },
     "szenen": [
-      {"text": "Sobre los hombros de Odín se sientan dos cuervos: Huginn, el pensamiento, y Muninn, la *memoria*.", "bild": "Odin, old one-eyed god with a grey beard, wide-brimmed hat and dark blue cloak, two black ravens on his shoulders"},
-      {"text": "Cada mañana, al amanecer, Odín los suelta para que vuelen por el mundo *entero*.", "bild": "two black ravens taking off from Odin's raised arm at sunrise from a high tower"},
-      {"text": "Pasan sobre los mares, los bosques y las aldeas, mirando todo lo que hacen los *humanos*.", "bild": "two ravens flying over a Viking village, longships on a fjord below"},
-      {"text": "A la hora del desayuno ya están de vuelta, y le cuentan al oído cada *noticia*.", "bild": "two ravens whispering into Odin's ears as he sits on his high throne"},
-      {"text": "Odín los escucha sentado en su trono, Hlidskjalf, desde donde puede ver todos los *mundos*.", "bild": "Odin on a high throne at the top of Asgard looking over all the worlds below"},
-      {"text": "A sus pies descansan dos lobos, Geri y *Freki*, que se comen toda su comida.", "bild": "two grey wolves lying at the feet of Odin's throne eating meat from his table"},
-      {"text": "Porque Odín no come nada: lo único que necesita para vivir es *vino*.", "bild": "Odin holding a drinking horn at a long feast table, wolves eating beside him, candlelight"},
-      {"text": "Y aun así, Odín vive con un miedo: que un día los cuervos no *vuelvan*.", "bild": "Odin standing alone on a tower at dusk looking at an empty sky"},
-      {"text": "Teme perder a Huginn, el pensamiento. Pero dice que teme mucho más perder a Muninn, la *memoria*.", "bild": "a single black raven flying away into a dark stormy sky"}
+      {
+        "text": "Sobre los hombros de Odín se sientan dos cuervos: Huginn, el pensamiento, y Muninn, la *memoria*.",
+        "bild": "Odin, old one-eyed god with a grey beard, wide-brimmed hat and dark blue cloak, two black ravens on his shoulders",
+        "pruefen": "Odin has only one eye (eye patch or closed empty socket) and a wide-brimmed European traveller's hat, not a conical hat"
+      },
+      {
+        "text": "Cada mañana, al amanecer, Odín los suelta para que vuelen por el mundo *entero*.",
+        "bild": "two black ravens taking off from Odin's raised arm at sunrise from a high tower",
+        "pruefen": "Odin has only one eye (eye patch or closed empty socket) and a wide-brimmed European traveller's hat, not a conical hat"
+      },
+      {
+        "text": "Pasan sobre los mares, los bosques y las aldeas, mirando todo lo que hacen los *humanos*.",
+        "bild": "two ravens flying over a Viking village, longships on a fjord below"
+      },
+      {
+        "text": "A la hora del desayuno ya están de vuelta, y le cuentan al oído cada *noticia*.",
+        "bild": "two ravens whispering into Odin's ears as he sits on his high throne",
+        "pruefen": "Odin has only one eye (eye patch or closed empty socket) and a wide-brimmed European traveller's hat, not a conical hat"
+      },
+      {
+        "text": "Odín los escucha sentado en su trono, Hlidskjalf, desde donde puede ver todos los *mundos*.",
+        "bild": "Odin on a high throne at the top of Asgard looking over all the worlds below",
+        "pruefen": "Odin has only one eye (eye patch or closed empty socket) and a wide-brimmed European traveller's hat, not a conical hat"
+      },
+      {
+        "text": "A sus pies descansan dos lobos, Geri y *Freki*, que se comen toda su comida.",
+        "bild": "two grey wolves lying at the feet of Odin's throne eating meat from his table",
+        "pruefen": "Odin has only one eye (eye patch or closed empty socket) and a wide-brimmed European traveller's hat, not a conical hat"
+      },
+      {
+        "text": "Porque Odín no come nada: lo único que necesita para vivir es *vino*.",
+        "bild": "Odin holding a drinking horn at a long feast table, wolves eating beside him, candlelight",
+        "pruefen": "Odin has only one eye (eye patch or closed empty socket) and a wide-brimmed European traveller's hat, not a conical hat"
+      },
+      {
+        "text": "Y aun así, Odín vive con un miedo: que un día los cuervos no *vuelvan*.",
+        "bild": "Odin standing alone on a tower at dusk looking at an empty sky",
+        "pruefen": "Odin has only one eye (eye patch or closed empty socket) and a wide-brimmed European traveller's hat, not a conical hat"
+      },
+      {
+        "text": "Teme perder a Huginn, el pensamiento. Pero dice que teme mucho más perder a Muninn, la *memoria*.",
+        "bild": "a single black raven flying away into a dark stormy sky"
+      }
     ],
     "frage": "¿Qué es peor: perder el pensamiento o la memoria?",
-    "hashtags": ["#huginnymuninn", "#odin"]
+    "hashtags": [
+      "#huginnymuninn",
+      "#odin"
+    ]
   },
   "ojo-odin": {
     "titulo": "Por qué Odín tiene un solo ojo",
-    "hook": {"text": "Odín se arrancó un ojo a cambio de un solo trago.", "bild": "a dark mystical well under the giant roots of a colossal ash tree, glowing water"},
+    "hook": {
+      "text": "Odín se arrancó un ojo a cambio de un solo trago.",
+      "bild": "a dark mystical well under the giant roots of a colossal ash tree, glowing water"
+    },
     "szenen": [
-      {"text": "Bajo una de las raíces de Yggdrasil, el árbol del mundo, hay un pozo con toda la *sabiduría*.", "bild": "Yggdrasil, a colossal ash tree whose roots go deep into the earth, a glowing well beneath one root"},
-      {"text": "El pozo lo cuida Mímir, el ser más sabio de todos, que bebe de él cada mañana con un *cuerno*.", "bild": "an ancient wise giant guarding a glowing well beneath huge tree roots, holding a drinking horn"},
-      {"text": "Odín ya era el rey de los dioses, pero quería saber más: el pasado, el futuro y el *destino*.", "bild": "Odin as an old wanderer with a staff walking through a misty forest towards a giant tree"},
-      {"text": "Así que viajó hasta el pozo y le pidió a Mímir un solo *trago*.", "bild": "Odin standing before the guardian Mimir at the well, both lit by an eerie glow"},
-      {"text": "Mímir aceptó, pero exigió un *precio*: uno de los ojos de Odín.", "bild": "the wise guardian Mimir pointing at Odin's face, dark roots around them"},
-      {"text": "Odín no dudó. Se sacó un ojo y lo dejó en el fondo del *pozo*.", "bild": "a single glowing eye sinking into dark water in an ancient well, ripples spreading"},
-      {"text": "Entonces bebió, y la sabiduría del mundo entró en él como un *relámpago*.", "bild": "Odin drinking from a horn beside the well, light flowing through him"},
-      {"text": "Desde ese día, Odín ve con un solo ojo, pero sabe más que todos los *dioses* juntos.", "bild": "Odin, one-eyed god with grey beard, wide-brimmed hat and dark blue cloak, standing proudly with his spear"},
-      {"text": "Y dicen que su ojo todavía sigue allá *abajo*, mirando desde el fondo del pozo.", "bild": "the dark well under Yggdrasil at night, a faint glowing eye deep in the water"}
+      {
+        "text": "Bajo una de las raíces de Yggdrasil, el árbol del mundo, hay un pozo con toda la *sabiduría*.",
+        "bild": "Yggdrasil, a colossal ash tree whose roots go deep into the earth, a glowing well beneath one root"
+      },
+      {
+        "text": "El pozo lo cuida Mímir, el ser más sabio de todos, que bebe de él cada mañana con un *cuerno*.",
+        "bild": "an ancient wise giant guarding a glowing well beneath huge tree roots, holding a drinking horn"
+      },
+      {
+        "text": "Odín ya era el rey de los dioses, pero quería saber más: el pasado, el futuro y el *destino*.",
+        "bild": "Odin as an old wanderer with a staff walking through a misty forest towards a giant tree",
+        "pruefen": "Odin has only one eye (eye patch or closed empty socket) and a wide-brimmed European traveller's hat, not a conical hat"
+      },
+      {
+        "text": "Así que viajó hasta el pozo y le pidió a Mímir un solo *trago*.",
+        "bild": "Odin standing before the guardian Mimir at the well, both lit by an eerie glow",
+        "pruefen": "Odin has only one eye (eye patch or closed empty socket) and a wide-brimmed European traveller's hat, not a conical hat"
+      },
+      {
+        "text": "Mímir aceptó, pero exigió un *precio*: uno de los ojos de Odín.",
+        "bild": "the wise guardian Mimir pointing at Odin's face, dark roots around them",
+        "pruefen": "Odin has only one eye (eye patch or closed empty socket) and a wide-brimmed European traveller's hat, not a conical hat"
+      },
+      {
+        "text": "Odín no dudó. Se sacó un ojo y lo dejó en el fondo del *pozo*.",
+        "bild": "a single glowing eye sinking into dark water in an ancient well, ripples spreading"
+      },
+      {
+        "text": "Entonces bebió, y la sabiduría del mundo entró en él como un *relámpago*.",
+        "bild": "Odin drinking from a horn beside the well, light flowing through him",
+        "pruefen": "Odin has only one eye (eye patch or closed empty socket) and a wide-brimmed European traveller's hat, not a conical hat"
+      },
+      {
+        "text": "Desde ese día, Odín ve con un solo ojo, pero sabe más que todos los *dioses* juntos.",
+        "bild": "Odin, one-eyed god with grey beard, wide-brimmed hat and dark blue cloak, standing proudly with his spear",
+        "pruefen": "Odin has only one eye (eye patch or closed empty socket) and a wide-brimmed European traveller's hat, not a conical hat"
+      },
+      {
+        "text": "Y dicen que su ojo todavía sigue allá *abajo*, mirando desde el fondo del pozo.",
+        "bild": "the dark well under Yggdrasil at night, a faint glowing eye deep in the water"
+      }
     ],
     "frage": "¿Vos darías un ojo a cambio de sabiduría?",
-    "hashtags": ["#odin", "#mimir"]
+    "hashtags": [
+      "#odin",
+      "#mimir"
+    ]
   },
   "pesca": {
     "titulo": "Thor sale a pescar a la Serpiente de Midgard",
-    "hook": {"text": "Thor usó una cabeza de buey como carnada para pescar un monstruo.", "bild": "a small wooden rowing boat on a wild dark sea, a huge serpent shadow beneath the waves"},
+    "hook": {
+      "text": "Thor usó una cabeza de buey como carnada para pescar un monstruo.",
+      "bild": "a small wooden rowing boat on a wild dark sea, a huge serpent shadow beneath the waves"
+    },
     "szenen": [
-      {"text": "Thor quería vengarse de Jörmungandr, la serpiente gigante que rodea el mundo bajo el *mar*.", "bild": "the Midgard Serpent, a colossal sea serpent coiled around the world in a stormy ocean"},
-      {"text": "Disfrazado de muchacho, llegó a la casa del gigante Hymir y le pidió ir a *pescar* con él.", "bild": "Thor disguised as a young man arriving at the stone house of a grim frost giant by the sea"},
-      {"text": "Como carnada, Thor le arrancó la cabeza al *buey* más grande del gigante.", "bild": "Thor carrying the huge head of a black ox towards a small boat on a rocky shore"},
-      {"text": "Remó tan fuerte y tan lejos que Hymir empezó a temblar: estaban sobre la *serpiente*.", "bild": "Thor rowing a small boat at great speed over a dark sea while a frightened giant clutches the side"},
-      {"text": "Thor tiró la cabeza al agua, y la serpiente mordió el *anzuelo*.", "bild": "a giant serpent rising from the deep towards an ox head on a fishing line, dark water"},
-      {"text": "Tiró con tanta fuerza que sus pies atravesaron el bote y quedaron apoyados en el fondo del *mar*.", "bild": "Thor standing with his feet through the bottom of a boat, pulling a massive fishing line"},
-      {"text": "La serpiente sacó la cabeza del agua y escupió *veneno*, mirando a Thor a los ojos.", "bild": "the Midgard Serpent rearing out of a stormy sea, venom dripping, face to face with Thor"},
-      {"text": "Thor levantó su martillo, pero Hymir, muerto de miedo, cortó la *línea*.", "bild": "a terrified frost giant cutting a fishing line with a knife as Thor raises his hammer"},
-      {"text": "La serpiente se hundió, y Thor, furioso, tiró a Hymir al agua de un *golpe*.", "bild": "a giant falling into the sea from a small boat, Thor standing furious, waves crashing"},
-      {"text": "Jörmungandr escapó, pero los dos se van a volver a encontrar en el *Ragnarök*.", "bild": "a huge serpent tail disappearing beneath stormy waves, Thor watching from the boat"}
+      {
+        "text": "Thor quería vengarse de Jörmungandr, la serpiente gigante que rodea el mundo bajo el *mar*.",
+        "bild": "the Midgard Serpent, a colossal sea serpent coiled around the world in a stormy ocean"
+      },
+      {
+        "text": "Disfrazado de muchacho, llegó a la casa del gigante Hymir y le pidió ir a *pescar* con él.",
+        "bild": "Thor disguised as a young man arriving at the stone house of a grim frost giant by the sea"
+      },
+      {
+        "text": "Como carnada, Thor le arrancó la cabeza al *buey* más grande del gigante.",
+        "bild": "Thor carrying the huge head of a black ox towards a small boat on a rocky shore"
+      },
+      {
+        "text": "Remó tan fuerte y tan lejos que Hymir empezó a temblar: estaban sobre la *serpiente*.",
+        "bild": "Thor rowing a small boat at great speed over a dark sea while a frightened giant clutches the side"
+      },
+      {
+        "text": "Thor tiró la cabeza al agua, y la serpiente mordió el *anzuelo*.",
+        "bild": "a giant serpent rising from the deep towards an ox head on a fishing line, dark water"
+      },
+      {
+        "text": "Tiró con tanta fuerza que sus pies atravesaron el bote y quedaron apoyados en el fondo del *mar*.",
+        "bild": "Thor standing with his feet through the bottom of a boat, pulling a massive fishing line"
+      },
+      {
+        "text": "La serpiente sacó la cabeza del agua y escupió *veneno*, mirando a Thor a los ojos.",
+        "bild": "the Midgard Serpent rearing out of a stormy sea, venom dripping, face to face with Thor"
+      },
+      {
+        "text": "Thor levantó su martillo, pero Hymir, muerto de miedo, cortó la *línea*.",
+        "bild": "a terrified frost giant cutting a fishing line with a knife as Thor raises his hammer"
+      },
+      {
+        "text": "La serpiente se hundió, y Thor, furioso, tiró a Hymir al agua de un *golpe*.",
+        "bild": "a giant falling into the sea from a small boat, Thor standing furious, waves crashing"
+      },
+      {
+        "text": "Jörmungandr escapó, pero los dos se van a volver a encontrar en el *Ragnarök*.",
+        "bild": "a huge serpent tail disappearing beneath stormy waves, Thor watching from the boat"
+      }
     ],
     "frage": "¿Hymir fue cobarde o sensato?",
-    "hashtags": ["#thor", "#jormungandr"]
+    "hashtags": [
+      "#thor",
+      "#jormungandr"
+    ]
   },
   "idunn": {
     "titulo": "Idunn y las manzanas de la juventud",
-    "hook": {"text": "Sin unas manzanas, los dioses empezaron a envejecer y morir.", "bild": "a basket of glowing golden apples in a misty garden in Asgard"},
+    "hook": {
+      "text": "Sin unas manzanas, los dioses empezaron a envejecer y morir.",
+      "bild": "a basket of glowing golden apples in a misty garden in Asgard"
+    },
     "szenen": [
-      {"text": "La diosa Idunn guardaba unas *manzanas* de oro que mantenían jóvenes a todos los dioses.", "bild": "Idunn, a young Norse goddess with long brown hair carrying a basket of golden apples in a garden"},
-      {"text": "Un día, Odín, Loki y Hœnir viajaban y no podían cocinar un buey. Un *águila* gigante lo impedía.", "bild": "three travellers around a cooking fire in a valley, a giant eagle perched on a tree above them"},
-      {"text": "Loki la golpeó con un palo, pero quedó pegado al palo y el águila se lo llevó *volando*.", "bild": "a giant eagle flying low over rocks dragging Loki hanging from a pole"},
-      {"text": "El águila era el gigante *Thjazi*, y solo lo soltó cuando Loki prometió entregarle a Idunn.", "bild": "a giant in the shape of an enormous eagle holding Loki in its claws on a mountain peak"},
-      {"text": "De vuelta en Asgard, Loki engañó a Idunn: le dijo que en el bosque había manzanas *mejores*.", "bild": "Loki leading the goddess Idunn with her apple basket into a dark forest"},
-      {"text": "Ahí apareció Thjazi convertido en águila y se la llevó a su casa en las *montañas*.", "bild": "a giant eagle carrying away a young goddess with a basket over snowy mountains"},
-      {"text": "Sin las manzanas, los dioses empezaron a ponerse viejos y canosos, y tuvieron *miedo*.", "bild": "Norse gods growing old and grey in a dim hall, looking worried"},
-      {"text": "Descubrieron que Loki era el culpable y lo amenazaron de muerte si no la *traía* de vuelta.", "bild": "old gods threatening Loki in a hall, Thor gripping his hammer"},
-      {"text": "Loki voló como halcón, convirtió a Idunn en una nuez y escapó con ella entre las *garras*.", "bild": "a falcon flying fast over mountains holding a small nut in its claws"},
-      {"text": "Thjazi lo persiguió como águila, pero los dioses prendieron fuego junto a la *muralla* de Asgard.", "bild": "a giant eagle chasing a falcon towards a stone wall where gods light a great fire"},
-      {"text": "Las llamas le quemaron las alas, Thjazi cayó, y los dioses volvieron a ser *jóvenes*.", "bild": "a giant eagle falling with burning wings beside the wall of Asgard, flames rising"}
+      {
+        "text": "La diosa Idunn guardaba unas *manzanas* de oro que mantenían jóvenes a todos los dioses.",
+        "bild": "Idunn, a young Norse goddess with long brown hair carrying a basket of golden apples in a garden"
+      },
+      {
+        "text": "Un día, Odín, Loki y Hœnir viajaban y no podían cocinar un buey. Un *águila* gigante lo impedía.",
+        "bild": "three travellers around a cooking fire in a valley, a giant eagle perched on a tree above them"
+      },
+      {
+        "text": "Loki la golpeó con un palo, pero quedó pegado al palo y el águila se lo llevó *volando*.",
+        "bild": "a giant eagle flying low over rocks dragging Loki hanging from a pole"
+      },
+      {
+        "text": "El águila era el gigante *Thjazi*, y solo lo soltó cuando Loki prometió entregarle a Idunn.",
+        "bild": "a giant in the shape of an enormous eagle holding Loki in its claws on a mountain peak"
+      },
+      {
+        "text": "De vuelta en Asgard, Loki engañó a Idunn: le dijo que en el bosque había manzanas *mejores*.",
+        "bild": "Loki leading the goddess Idunn with her apple basket into a dark forest"
+      },
+      {
+        "text": "Ahí apareció Thjazi convertido en águila y se la llevó a su casa en las *montañas*.",
+        "bild": "a giant eagle carrying away a young goddess with a basket over snowy mountains"
+      },
+      {
+        "text": "Sin las manzanas, los dioses empezaron a ponerse viejos y canosos, y tuvieron *miedo*.",
+        "bild": "Norse gods growing old and grey in a dim hall, looking worried"
+      },
+      {
+        "text": "Descubrieron que Loki era el culpable y lo amenazaron de muerte si no la *traía* de vuelta.",
+        "bild": "old gods threatening Loki in a hall, Thor gripping his hammer"
+      },
+      {
+        "text": "Loki voló como halcón, convirtió a Idunn en una nuez y escapó con ella entre las *garras*.",
+        "bild": "a falcon flying fast over mountains holding a small nut in its claws"
+      },
+      {
+        "text": "Thjazi lo persiguió como águila, pero los dioses prendieron fuego junto a la *muralla* de Asgard.",
+        "bild": "a giant eagle chasing a falcon towards a stone wall where gods light a great fire"
+      },
+      {
+        "text": "Las llamas le quemaron las alas, Thjazi cayó, y los dioses volvieron a ser *jóvenes*.",
+        "bild": "a giant eagle falling with burning wings beside the wall of Asgard, flames rising"
+      }
     ],
     "frage": "¿Loki es culpable o el héroe de esta historia?",
-    "hashtags": ["#idunn", "#loki"]
+    "hashtags": [
+      "#idunn",
+      "#loki"
+    ]
   },
   "castigo-loki": {
     "titulo": "El castigo de Loki",
-    "hook": {"text": "Cada vez que tiembla la tierra, dicen que es Loki retorciéndose.", "bild": "a dark cave deep under the earth, a serpent hanging from the ceiling dripping venom"},
+    "hook": {
+      "text": "Cada vez que tiembla la tierra, dicen que es Loki retorciéndose.",
+      "bild": "a dark cave deep under the earth, a serpent hanging from the ceiling dripping venom"
+    },
     "szenen": [
-      {"text": "Después de la muerte de Baldr, Loki sabía que los dioses lo iban a *buscar*.", "bild": "Loki, a slender red-haired trickster, looking over his shoulder on a lonely mountain at dusk"},
-      {"text": "Se escondió en una casa en la montaña, con cuatro puertas para poder ver a todos *lados*.", "bild": "a small house with four doors on a mountain top beside a waterfall"},
-      {"text": "De día se convertía en salmón y se escondía bajo una *cascada*.", "bild": "a salmon hiding in the foaming water beneath a waterfall"},
-      {"text": "Loki tejió una red para imaginar cómo lo atraparían y la quemó al verlos llegar, pero su forma quedó en las *cenizas*.", "bild": "gods kneeling by the ashes of a fire, seeing the pattern of a fishing net in the ashes"},
-      {"text": "Hicieron una red igual y lo atraparon. Thor lo agarró de la *cola*, y por eso el salmón la tiene tan fina.", "bild": "Thor catching a leaping salmon by the tail above a river, gods holding a net"},
-      {"text": "Lo llevaron a una cueva y lo ataron a tres rocas con unas cuerdas que se volvieron de *hierro*.", "bild": "Loki bound to three rocks with iron fetters in a dark cave, gods standing around"},
-      {"text": "La giganta Skadi colgó una serpiente sobre su cara, para que el *veneno* le cayera encima.", "bild": "a serpent hanging from a cave ceiling above a bound man, a giantess huntress in furs walking away"},
-      {"text": "Pero Sigyn, la esposa de Loki, se quedó a su lado sosteniendo un cuenco para atrapar las *gotas*.", "bild": "a loyal woman holding a bowl above a bound man's face in a dark cave, venom dripping into it"},
-      {"text": "Cuando el cuenco se llena y Sigyn lo vacía, el veneno le cae a Loki y se retuerce de *dolor*.", "bild": "a woman carrying a bowl away while a bound man screams, venom drop falling, cave trembling"},
-      {"text": "Entonces la tierra entera *tiembla*. Y así va a seguir hasta el Ragnarök.", "bild": "a dark landscape split by an earthquake, mountains trembling under a stormy sky"}
+      {
+        "text": "Después de la muerte de Baldr, Loki sabía que los dioses lo iban a *buscar*.",
+        "bild": "Loki, a slender red-haired trickster, looking over his shoulder on a lonely mountain at dusk"
+      },
+      {
+        "text": "Se escondió en una casa en la montaña, con cuatro puertas para poder ver a todos *lados*.",
+        "bild": "a small house with four doors on a mountain top beside a waterfall"
+      },
+      {
+        "text": "De día se convertía en salmón y se escondía bajo una *cascada*.",
+        "bild": "a salmon hiding in the foaming water beneath a waterfall"
+      },
+      {
+        "text": "Loki tejió una red para imaginar cómo lo atraparían y la quemó al verlos llegar, pero su forma quedó en las *cenizas*.",
+        "bild": "gods kneeling by the ashes of a fire, seeing the pattern of a fishing net in the ashes"
+      },
+      {
+        "text": "Hicieron una red igual y lo atraparon. Thor lo agarró de la *cola*, y por eso el salmón la tiene tan fina.",
+        "bild": "Thor catching a leaping salmon by the tail above a river, gods holding a net"
+      },
+      {
+        "text": "Lo llevaron a una cueva y lo ataron a tres rocas con unas cuerdas que se volvieron de *hierro*.",
+        "bild": "Loki bound to three rocks with iron fetters in a dark cave, gods standing around"
+      },
+      {
+        "text": "La giganta Skadi colgó una serpiente sobre su cara, para que el *veneno* le cayera encima.",
+        "bild": "a serpent hanging from a cave ceiling above a bound man, a giantess huntress in furs walking away"
+      },
+      {
+        "text": "Pero Sigyn, la esposa de Loki, se quedó a su lado sosteniendo un cuenco para atrapar las *gotas*.",
+        "bild": "a loyal woman holding a bowl above a bound man's face in a dark cave, venom dripping into it"
+      },
+      {
+        "text": "Cuando el cuenco se llena y Sigyn lo vacía, el veneno le cae a Loki y se retuerce de *dolor*.",
+        "bild": "a woman carrying a bowl away while a bound man screams, venom drop falling, cave trembling"
+      },
+      {
+        "text": "Entonces la tierra entera *tiembla*. Y así va a seguir hasta el Ragnarök.",
+        "bild": "a dark landscape split by an earthquake, mountains trembling under a stormy sky"
+      }
     ],
     "frage": "¿Sigyn es leal o demasiado buena con Loki?",
-    "hashtags": ["#loki", "#sigyn"]
+    "hashtags": [
+      "#loki",
+      "#sigyn"
+    ]
   },
   "hrungnir": {
     "titulo": "Thor contra el gigante Hrungnir",
-    "hook": {"text": "Thor lleva un pedazo de piedra clavado en la cabeza para siempre.", "bild": "a giant made of stone with a stone heart standing on a rocky plain under a stormy sky"},
+    "hook": {
+      "text": "Thor lleva un pedazo de piedra clavado en la cabeza para siempre.",
+      "bild": "a giant made of stone with a stone heart standing on a rocky plain under a stormy sky"
+    },
     "szenen": [
-      {"text": "Odín le apostó al gigante Hrungnir que su caballo Sleipnir era más rápido que el suyo, *Gullfaxi*.", "bild": "Odin on an eight-legged grey horse racing against a giant on a golden-maned horse across hills"},
-      {"text": "Corrieron una carrera tan furiosa que Hrungnir terminó entrando a *Asgard* sin darse cuenta.", "bild": "a giant on a horse galloping through the gates of Asgard, surprised gods watching"},
-      {"text": "Los dioses lo invitaron a beber, pero Hrungnir se emborrachó y amenazó con llevarse el *Valhalla* y hundir Asgard.", "bild": "a drunk stone giant shouting in a great Viking feast hall, gods frowning around him"},
-      {"text": "Thor llegó furioso, y Hrungnir lo desafió a un *duelo* en la frontera de su tierra.", "bild": "Thor facing a huge stone giant in a hall, both pointing at each other in anger"},
-      {"text": "Hrungnir tenía la cabeza y el corazón de *piedra*, un escudo de roca y una enorme piedra de afilar como arma.", "bild": "a stone giant with a rock shield and a huge whetstone weapon waiting on a rocky battlefield"},
-      {"text": "Thjálfi, el sirviente de Thor, lo engañó: le dijo que Thor iba a atacar desde *abajo*.", "bild": "a young servant boy shouting to a huge stone giant on a battlefield"},
-      {"text": "Hrungnir puso el escudo bajo sus pies, y Thor le tiró el martillo desde el cielo entre *relámpagos*.", "bild": "Thor throwing his hammer from the stormy sky with lightning at a stone giant standing on his shield"},
-      {"text": "Hrungnir lanzó su piedra. Las dos armas chocaron en el aire y la piedra estalló en *pedazos*.", "bild": "a hammer and a huge whetstone colliding in mid-air, stone shards exploding outwards"},
-      {"text": "El martillo le partió la cabeza al gigante, pero un pedazo de piedra se le clavó a Thor en la *frente*.", "bild": "a stone giant falling, Thor clutching his forehead on a rocky battlefield"},
-      {"text": "Una hechicera intentó sacárselo con un canto, pero se distrajo, y la piedra quedó *adentro* para siempre.", "bild": "a sorceress chanting beside a seated Thor in a dim hall, candles burning"}
+      {
+        "text": "Odín le apostó al gigante Hrungnir que su caballo Sleipnir era más rápido que el suyo, *Gullfaxi*.",
+        "bild": "Odin on an eight-legged grey horse racing against a giant on a golden-maned horse across hills",
+        "pruefen": "Odin has only one eye (eye patch or closed empty socket) and a wide-brimmed European traveller's hat, not a conical hat"
+      },
+      {
+        "text": "Corrieron una carrera tan furiosa que Hrungnir terminó entrando a *Asgard* sin darse cuenta.",
+        "bild": "a giant on a horse galloping through the gates of Asgard, surprised gods watching"
+      },
+      {
+        "text": "Los dioses lo invitaron a beber, pero Hrungnir se emborrachó y amenazó con llevarse el *Valhalla* y hundir Asgard.",
+        "bild": "a drunk stone giant shouting in a great Viking feast hall, gods frowning around him"
+      },
+      {
+        "text": "Thor llegó furioso, y Hrungnir lo desafió a un *duelo* en la frontera de su tierra.",
+        "bild": "Thor facing a huge stone giant in a hall, both pointing at each other in anger"
+      },
+      {
+        "text": "Hrungnir tenía la cabeza y el corazón de *piedra*, un escudo de roca y una enorme piedra de afilar como arma.",
+        "bild": "a stone giant with a rock shield and a huge whetstone weapon waiting on a rocky battlefield"
+      },
+      {
+        "text": "Thjálfi, el sirviente de Thor, lo engañó: le dijo que Thor iba a atacar desde *abajo*.",
+        "bild": "a young servant boy shouting to a huge stone giant on a battlefield"
+      },
+      {
+        "text": "Hrungnir puso el escudo bajo sus pies, y Thor le tiró el martillo desde el cielo entre *relámpagos*.",
+        "bild": "Thor throwing his hammer from the stormy sky with lightning at a stone giant standing on his shield"
+      },
+      {
+        "text": "Hrungnir lanzó su piedra. Las dos armas chocaron en el aire y la piedra estalló en *pedazos*.",
+        "bild": "a hammer and a huge whetstone colliding in mid-air, stone shards exploding outwards"
+      },
+      {
+        "text": "El martillo le partió la cabeza al gigante, pero un pedazo de piedra se le clavó a Thor en la *frente*.",
+        "bild": "a stone giant falling, Thor clutching his forehead on a rocky battlefield"
+      },
+      {
+        "text": "Una hechicera intentó sacárselo con un canto, pero se distrajo, y la piedra quedó *adentro* para siempre.",
+        "bild": "a sorceress chanting beside a seated Thor in a dim hall, candles burning"
+      }
     ],
     "frage": "¿Ganó Thor o empataron?",
-    "hashtags": ["#thor", "#hrungnir"]
+    "hashtags": [
+      "#thor",
+      "#hrungnir"
+    ]
   },
   "yggdrasil": {
     "titulo": "Yggdrasil, el árbol del mundo",
-    "hook": {"text": "Todo el universo nórdico cuelga de las ramas de un árbol.", "bild": "Yggdrasil, a colossal ash tree whose branches reach into the sky and whose roots go deep into the earth"},
+    "hook": {
+      "text": "Todo el universo nórdico cuelga de las ramas de un árbol.",
+      "bild": "Yggdrasil, a colossal ash tree whose branches reach into the sky and whose roots go deep into the earth"
+    },
     "szenen": [
-      {"text": "Ese árbol es Yggdrasil, un fresno tan enorme que sus ramas cubren los nueve *mundos*.", "bild": "a colossal ash tree with branches spreading over different worlds, stars around it"},
-      {"text": "Tiene tres raíces: una llega a los dioses, otra a los gigantes y otra al mundo helado de *Niflheim*.", "bild": "three gigantic tree roots reaching into a golden land, a snowy land and an icy dark abyss"},
-      {"text": "Bajo cada raíz hay una fuente. En una de ellas, la de Urd, se reúnen los dioses cada *día*.", "bild": "Norse gods gathered in council beside a clear well under a giant tree root"},
-      {"text": "Ahí viven las Nornas, tres mujeres que tejen el *destino* de todos los seres.", "bild": "three mysterious women spinning threads beside a well under a giant tree, misty light"},
-      {"text": "Cada mañana riegan el árbol con agua del pozo, para que no se *seque* ni se pudra.", "bild": "three women pouring white water over a giant tree root at dawn"},
-      {"text": "En la copa vive un águila enorme, y en las raíces, el dragón *Nídhögg*, que las muerde sin parar.", "bild": "a dragon gnawing at a huge tree root in a dark underworld"},
-      {"text": "Y entre los dos corre una ardilla, Ratatösk, que sube y baja llevando *insultos* de uno a otro.", "bild": "a red squirrel running down the trunk of a colossal ash tree"},
-      {"text": "Cuatro ciervos comen sus hojas, y serpientes muerden sus raíces. El árbol *sufre*, pero aguanta.", "bild": "four stags eating leaves on the high branches of a colossal tree, mist below"},
-      {"text": "Y cuando llegue el Ragnarök, Yggdrasil va a *temblar*, pero seguirá en pie.", "bild": "a colossal ash tree trembling under a burning apocalyptic sky, still standing"}
+      {
+        "text": "Ese árbol es Yggdrasil, un fresno tan enorme que sus ramas cubren los nueve *mundos*.",
+        "bild": "a colossal ash tree with branches spreading over different worlds, stars around it"
+      },
+      {
+        "text": "Tiene tres raíces: una llega a los dioses, otra a los gigantes y otra al mundo helado de *Niflheim*.",
+        "bild": "three gigantic tree roots reaching into a golden land, a snowy land and an icy dark abyss"
+      },
+      {
+        "text": "Bajo cada raíz hay una fuente. En una de ellas, la de Urd, se reúnen los dioses cada *día*.",
+        "bild": "Norse gods gathered in council beside a clear well under a giant tree root"
+      },
+      {
+        "text": "Ahí viven las Nornas, tres mujeres que tejen el *destino* de todos los seres.",
+        "bild": "three mysterious women spinning threads beside a well under a giant tree, misty light"
+      },
+      {
+        "text": "Cada mañana riegan el árbol con agua del pozo, para que no se *seque* ni se pudra.",
+        "bild": "three women pouring white water over a giant tree root at dawn"
+      },
+      {
+        "text": "En la copa vive un águila enorme, y en las raíces, el dragón *Nídhögg*, que las muerde sin parar.",
+        "bild": "a dragon gnawing at a huge tree root in a dark underworld"
+      },
+      {
+        "text": "Y entre los dos corre una ardilla, Ratatösk, que sube y baja llevando *insultos* de uno a otro.",
+        "bild": "a red squirrel running down the trunk of a colossal ash tree"
+      },
+      {
+        "text": "Cuatro ciervos comen sus hojas, y serpientes muerden sus raíces. El árbol *sufre*, pero aguanta.",
+        "bild": "four stags eating leaves on the high branches of a colossal tree, mist below"
+      },
+      {
+        "text": "Y cuando llegue el Ragnarök, Yggdrasil va a *temblar*, pero seguirá en pie.",
+        "bild": "a colossal ash tree trembling under a burning apocalyptic sky, still standing"
+      }
     ],
     "frage": "¿Quién te cae mejor: el águila o el dragón?",
-    "hashtags": ["#yggdrasil", "#arboldelmundo"]
+    "hashtags": [
+      "#yggdrasil",
+      "#arboldelmundo"
+    ]
   },
   "creacion": {
     "titulo": "Ymir y el nacimiento del mundo",
-    "hook": {"text": "El mundo entero está hecho con el cuerpo de un gigante.", "bild": "a primeval giant made of ice and frost lying in a vast misty void"},
+    "hook": {
+      "text": "El mundo entero está hecho con el cuerpo de un gigante.",
+      "bild": "a primeval giant made of ice and frost lying in a vast misty void"
+    },
     "szenen": [
-      {"text": "Al principio no había nada, solo un enorme vacío llamado *Ginnungagap*.", "bild": "a vast dark empty abyss between swirling mist and darkness"},
-      {"text": "Al norte estaba el hielo de Niflheim, y al sur, el fuego de *Muspelheim*.", "bild": "a world of ice in the north and a world of fire in the south facing each other across a dark void"},
-      {"text": "Donde el calor tocó el hielo, las gotas que se derritieron tomaron vida y formaron a *Ymir*, el primer gigante.", "bild": "a giant forming from melting ice where fire meets frost in a misty void"},
-      {"text": "Ymir se alimentaba de la leche de una vaca gigante, *Audumla*, que nació del mismo hielo.", "bild": "a huge white cow in an icy landscape, four rivers of milk flowing from her"},
-      {"text": "La vaca lamía bloques de hielo salado, y de ellos fue saliendo un hombre: *Búri*, el abuelo de Odín.", "bild": "a giant cow licking a block of ice, a man emerging from the ice"},
-      {"text": "Años después, Odín y sus hermanos Vili y Vé se enfrentaron a Ymir y lo *mataron*.", "bild": "three gods standing over the fallen body of a colossal ice giant"},
-      {"text": "Corrió tanta sangre que se ahogaron casi todos los gigantes de *hielo*.", "bild": "a flood of dark water sweeping over an icy land, frost giants struggling"},
-      {"text": "Con su carne hicieron la tierra, con su sangre el mar, y con sus huesos las *montañas*.", "bild": "a landscape of mountains, seas and plains being shaped from a giant body, epic scale"},
-      {"text": "Su cráneo se convirtió en el cielo, sostenido por cuatro enanos en las cuatro *esquinas*.", "bild": "a vast dome sky held up at four corners by dwarves standing on the horizon"},
-      {"text": "Y con su cerebro hicieron las *nubes*. Así nació el mundo donde vivimos.", "bild": "dark clouds drifting across a newly formed sky over mountains and sea"}
+      {
+        "text": "Al principio no había nada, solo un enorme vacío llamado *Ginnungagap*.",
+        "bild": "a vast dark empty abyss between swirling mist and darkness"
+      },
+      {
+        "text": "Al norte estaba el hielo de Niflheim, y al sur, el fuego de *Muspelheim*.",
+        "bild": "a world of ice in the north and a world of fire in the south facing each other across a dark void"
+      },
+      {
+        "text": "Donde el calor tocó el hielo, las gotas que se derritieron tomaron vida y formaron a *Ymir*, el primer gigante.",
+        "bild": "a giant forming from melting ice where fire meets frost in a misty void"
+      },
+      {
+        "text": "Ymir se alimentaba de la leche de una vaca gigante, *Audumla*, que nació del mismo hielo.",
+        "bild": "a huge white cow in an icy landscape, four rivers of milk flowing from her"
+      },
+      {
+        "text": "La vaca lamía bloques de hielo salado, y de ellos fue saliendo un hombre: *Búri*, el abuelo de Odín.",
+        "bild": "a giant cow licking a block of ice, a man emerging from the ice"
+      },
+      {
+        "text": "Años después, Odín y sus hermanos Vili y Vé se enfrentaron a Ymir y lo *mataron*.",
+        "bild": "three gods standing over the fallen body of a colossal ice giant"
+      },
+      {
+        "text": "Corrió tanta sangre que se ahogaron casi todos los gigantes de *hielo*.",
+        "bild": "a flood of dark water sweeping over an icy land, frost giants struggling"
+      },
+      {
+        "text": "Con su carne hicieron la tierra, con su sangre el mar, y con sus huesos las *montañas*.",
+        "bild": "a landscape of mountains, seas and plains being shaped from a giant body, epic scale"
+      },
+      {
+        "text": "Su cráneo se convirtió en el cielo, sostenido por cuatro enanos en las cuatro *esquinas*.",
+        "bild": "a vast dome sky held up at four corners by dwarves standing on the horizon"
+      },
+      {
+        "text": "Y con su cerebro hicieron las *nubes*. Así nació el mundo donde vivimos.",
+        "bild": "dark clouds drifting across a newly formed sky over mountains and sea"
+      }
     ],
     "frage": "¿Odín creó el mundo o lo robó?",
-    "hashtags": ["#ymir", "#creacion"]
+    "hashtags": [
+      "#ymir",
+      "#creacion"
+    ]
   },
   "ragnarok": {
     "titulo": "El Ragnarök, el destino de los dioses",
-    "hook": {"text": "Los dioses nórdicos saben exactamente cómo y cuándo van a morir.", "bild": "a burning world under a dark red sky, gods silhouetted on a hill"},
+    "hook": {
+      "text": "Los dioses nórdicos saben exactamente cómo y cuándo van a morir.",
+      "bild": "a burning world under a dark red sky, gods silhouetted on a hill"
+    },
     "szenen": [
-      {"text": "Primero llegará el Fimbulvetr: tres inviernos seguidos, sin *verano*.", "bild": "an endless winter storm covering a Viking village in snow"},
-      {"text": "Los lobos se tragarán el sol y la luna, y las *estrellas* caerán del cielo.", "bild": "a giant wolf swallowing the sun, stars falling from a black sky"},
-      {"text": "Fenrir romperá sus cadenas, y la serpiente Jörmungandr saldrá del mar escupiendo *veneno*.", "bild": "a giant wolf breaking free and a colossal sea serpent rising from a stormy sea"},
-      {"text": "Desde el sur vendrá el gigante de fuego *Surt*, con una espada en llamas.", "bild": "Surtr, a colossal fire giant with a flaming sword, marching across a burning land"},
-      {"text": "Heimdall soplará su cuerno, y todos los dioses saldrán a la última *batalla*.", "bild": "Heimdall, an armoured watchman god, blowing a long curved horn at a rainbow bridge"},
-      {"text": "Odín pelea contra Fenrir, pero el lobo lo *devora*. Su hijo Vidar lo venga al instante.", "bild": "Odin with a spear charging at a gigantic wolf on a burning battlefield"},
-      {"text": "Thor mata a la serpiente, pero da nueve pasos y cae, *envenenado*.", "bild": "Thor standing over the dead Midgard Serpent, staggering, venom mist around him"},
-      {"text": "Frey cae ante Surt, Tyr pelea con el perro Garm y Loki y Heimdall se *matan* entre ellos.", "bild": "a chaotic battlefield of gods and giants under a burning sky, wide view"},
-      {"text": "Al final, Surt prende fuego a todo, y la tierra se *hunde* en el mar.", "bild": "the whole world burning and sinking into the sea, enormous flames"},
-      {"text": "Pero ese no es el fin: después del fuego, el mundo va a volver a *nacer*.", "bild": "a green land rising from a calm sea at dawn after a great fire"}
+      {
+        "text": "Primero llegará el Fimbulvetr: tres inviernos seguidos, sin *verano*.",
+        "bild": "an endless winter storm covering a Viking village in snow"
+      },
+      {
+        "text": "Los lobos se tragarán el sol y la luna, y las *estrellas* caerán del cielo.",
+        "bild": "a giant wolf swallowing the sun, stars falling from a black sky",
+        "pruefen": "every wolf stands or lies on four legs like a real wolf, never upright like a human, never holding anything"
+      },
+      {
+        "text": "Fenrir romperá sus cadenas, y la serpiente Jörmungandr saldrá del mar escupiendo *veneno*.",
+        "bild": "a giant wolf breaking free and a colossal sea serpent rising from a stormy sea",
+        "pruefen": "every wolf stands or lies on four legs like a real wolf, never upright like a human, never holding anything"
+      },
+      {
+        "text": "Desde el sur vendrá el gigante de fuego *Surt*, con una espada en llamas.",
+        "bild": "Surtr, a colossal fire giant with a flaming sword, marching across a burning land"
+      },
+      {
+        "text": "Heimdall soplará su cuerno, y todos los dioses saldrán a la última *batalla*.",
+        "bild": "Heimdall, an armoured watchman god, blowing a long curved horn at a rainbow bridge"
+      },
+      {
+        "text": "Odín pelea contra Fenrir, pero el lobo lo *devora*. Su hijo Vidar lo venga al instante.",
+        "bild": "Odin with a spear charging at a gigantic wolf on a burning battlefield",
+        "pruefen": "Odin has only one eye (eye patch or closed empty socket) and a wide-brimmed European traveller's hat, not a conical hat"
+      },
+      {
+        "text": "Thor mata a la serpiente, pero da nueve pasos y cae, *envenenado*.",
+        "bild": "Thor standing over the dead Midgard Serpent, staggering, venom mist around him"
+      },
+      {
+        "text": "Frey cae ante Surt, Tyr pelea con el perro Garm y Loki y Heimdall se *matan* entre ellos.",
+        "bild": "a chaotic battlefield of gods and giants under a burning sky, wide view"
+      },
+      {
+        "text": "Al final, Surt prende fuego a todo, y la tierra se *hunde* en el mar.",
+        "bild": "the whole world burning and sinking into the sea, enormous flames"
+      },
+      {
+        "text": "Pero ese no es el fin: después del fuego, el mundo va a volver a *nacer*.",
+        "bild": "a green land rising from a calm sea at dawn after a great fire"
+      }
     ],
     "frage": "¿El Ragnarök es un final o un comienzo?",
-    "hashtags": ["#ragnarok", "#fenrir"]
+    "hashtags": [
+      "#ragnarok",
+      "#fenrir"
+    ]
   },
   "hidromiel": {
     "titulo": "El hidromiel de la poesía",
-    "hook": {"text": "La poesía nació de la sangre de un hombre sabio.", "bild": "a glowing cauldron of golden mead in a dark cave"},
+    "hook": {
+      "text": "La poesía nació de la sangre de un hombre sabio.",
+      "bild": "a glowing cauldron of golden mead in a dark cave"
+    },
     "szenen": [
-      {"text": "Cuando los dioses firmaron la paz, escupieron en un cuenco, y de esa saliva crearon a *Kvasir*.", "bild": "two groups of gods gathered around a great bowl in a hall, sealing peace"},
-      {"text": "Kvasir era tan sabio que podía responder cualquier pregunta, y viajaba por el mundo *enseñando*.", "bild": "a wise wanderer with a staff talking to villagers in a Viking village"},
-      {"text": "Pero dos enanos lo *mataron* a traición y mezclaron su sangre con miel.", "bild": "two dwarves in a dark cave pouring blood and honey into a cauldron"},
-      {"text": "Así nació el hidromiel de la poesía: quien lo bebe se vuelve *poeta* o sabio.", "bild": "three vessels filled with glowing golden mead in a rocky cave"},
-      {"text": "Después, el gigante Suttung se quedó con el hidromiel y lo escondió dentro de una *montaña*.", "bild": "a giant hiding three vessels inside a mountain, his daughter standing guard"},
-      {"text": "Odín se disfrazó, trabajó todo un verano para el hermano de Suttung y consiguió un *taladro* mágico.", "bild": "Odin disguised as a farm worker drilling into a mountain with a long auger"},
-      {"text": "Hizo un agujero en la montaña, se convirtió en serpiente y entró *arrastrándose*.", "bild": "a snake slipping into a small hole in a rocky mountainside at night"},
-      {"text": "Adentro, convenció a Gunnlöd, la hija del gigante, y en tres tragos se tomó todo el *hidromiel*.", "bild": "Odin drinking from a great vessel inside a mountain hall lit by candles, a giantess watching"},
-      {"text": "Se convirtió en águila y escapó, con Suttung persiguiéndolo también como *águila*.", "bild": "two giant eagles flying fast over the mountains, one chasing the other"},
-      {"text": "Al llegar a Asgard, escupió el hidromiel en unas vasijas. Desde entonces, Odín es el dios de la *poesía*.", "bild": "an eagle spitting golden mead into vessels held by gods on the walls of Asgard"}
+      {
+        "text": "Cuando los dioses firmaron la paz, escupieron en un cuenco, y de esa saliva crearon a *Kvasir*.",
+        "bild": "two groups of gods gathered around a great bowl in a hall, sealing peace"
+      },
+      {
+        "text": "Kvasir era tan sabio que podía responder cualquier pregunta, y viajaba por el mundo *enseñando*.",
+        "bild": "a wise wanderer with a staff talking to villagers in a Viking village"
+      },
+      {
+        "text": "Pero dos enanos lo *mataron* a traición y mezclaron su sangre con miel.",
+        "bild": "two dwarves in a dark cave pouring blood and honey into a cauldron"
+      },
+      {
+        "text": "Así nació el hidromiel de la poesía: quien lo bebe se vuelve *poeta* o sabio.",
+        "bild": "three vessels filled with glowing golden mead in a rocky cave"
+      },
+      {
+        "text": "Después, el gigante Suttung se quedó con el hidromiel y lo escondió dentro de una *montaña*.",
+        "bild": "a giant hiding three vessels inside a mountain, his daughter standing guard"
+      },
+      {
+        "text": "Odín se disfrazó, trabajó todo un verano para el hermano de Suttung y consiguió un *taladro* mágico.",
+        "bild": "Odin disguised as a farm worker drilling into a mountain with a long auger",
+        "pruefen": "Odin has only one eye (eye patch or closed empty socket) and a wide-brimmed European traveller's hat, not a conical hat"
+      },
+      {
+        "text": "Hizo un agujero en la montaña, se convirtió en serpiente y entró *arrastrándose*.",
+        "bild": "a snake slipping into a small hole in a rocky mountainside at night"
+      },
+      {
+        "text": "Adentro, convenció a Gunnlöd, la hija del gigante, y en tres tragos se tomó todo el *hidromiel*.",
+        "bild": "Odin drinking from a great vessel inside a mountain hall lit by candles, a giantess watching",
+        "pruefen": "Odin has only one eye (eye patch or closed empty socket) and a wide-brimmed European traveller's hat, not a conical hat"
+      },
+      {
+        "text": "Se convirtió en águila y escapó, con Suttung persiguiéndolo también como *águila*.",
+        "bild": "two giant eagles flying fast over the mountains, one chasing the other"
+      },
+      {
+        "text": "Al llegar a Asgard, escupió el hidromiel en unas vasijas. Desde entonces, Odín es el dios de la *poesía*.",
+        "bild": "an eagle spitting golden mead into vessels held by gods on the walls of Asgard"
+      }
     ],
     "frage": "¿Odín fue astuto o tramposo?",
-    "hashtags": ["#odin", "#hidromiel"]
+    "hashtags": [
+      "#odin",
+      "#hidromiel"
+    ]
   },
   "skadi": {
     "titulo": "Skadi elige marido por los pies",
-    "hook": {"text": "Skadi tuvo que elegir marido mirando solamente los pies.", "bild": "a row of bare feet visible beneath a curtain in a Viking hall"},
+    "hook": {
+      "text": "Skadi tuvo que elegir marido mirando solamente los pies.",
+      "bild": "a row of bare feet visible beneath a curtain in a Viking hall"
+    },
     "szenen": [
-      {"text": "Cuando los dioses mataron al gigante Thjazi, su hija *Skadi* se puso la armadura y fue a vengarlo.", "bild": "Skadi, a giantess huntress in furs with a bow and a helmet, marching towards Asgard in the snow"},
-      {"text": "Los dioses no querían pelear y le ofrecieron un trato: podía elegir a un dios como *esposo*.", "bild": "Norse gods offering peace to an armoured huntress at the gate of Asgard"},
-      {"text": "Pero había una condición: tenía que elegirlo viendo solo sus *pies*.", "bild": "gods standing behind a curtain, only their bare feet showing, a huntress looking at them"},
-      {"text": "Skadi eligió los pies más lindos, convencida de que eran de *Baldr*, el dios más hermoso.", "bild": "a huntress pointing at one pair of feet beneath a curtain"},
-      {"text": "Pero eran de Njord, el dios del *mar*.", "bild": "Njord, a sea god with a grey beard standing by the shore, waves behind him"},
-      {"text": "Además, Skadi pidió que la hicieran *reír*, porque estaba de luto y creía que nadie lo iba a lograr.", "bild": "a serious huntress in furs sitting in a hall, gods trying to amuse her"},
-      {"text": "Loki se ató a una cabra con una cuerda, y los dos tiraron y gritaron hasta que Loki cayó a sus *pies*.", "bild": "Loki in a tug of war with a goat in a Viking hall, falling, gods laughing"},
-      {"text": "Skadi no aguantó la *risa*, y la paz quedó sellada.", "bild": "a huntress in furs laughing in a hall full of gods"},
-      {"text": "Para honrarla, Odín tiró los ojos de su padre al cielo, y se convirtieron en dos *estrellas*.", "bild": "Odin throwing two glowing lights into a night sky, they become two stars"}
+      {
+        "text": "Cuando los dioses mataron al gigante Thjazi, su hija *Skadi* se puso la armadura y fue a vengarlo.",
+        "bild": "Skadi, a giantess huntress in furs with a bow and a helmet, marching towards Asgard in the snow"
+      },
+      {
+        "text": "Los dioses no querían pelear y le ofrecieron un trato: podía elegir a un dios como *esposo*.",
+        "bild": "Norse gods offering peace to an armoured huntress at the gate of Asgard"
+      },
+      {
+        "text": "Pero había una condición: tenía que elegirlo viendo solo sus *pies*.",
+        "bild": "gods standing behind a curtain, only their bare feet showing, a huntress looking at them"
+      },
+      {
+        "text": "Skadi eligió los pies más lindos, convencida de que eran de *Baldr*, el dios más hermoso.",
+        "bild": "a huntress pointing at one pair of feet beneath a curtain"
+      },
+      {
+        "text": "Pero eran de Njord, el dios del *mar*.",
+        "bild": "Njord, a sea god with a grey beard standing by the shore, waves behind him"
+      },
+      {
+        "text": "Además, Skadi pidió que la hicieran *reír*, porque estaba de luto y creía que nadie lo iba a lograr.",
+        "bild": "a serious huntress in furs sitting in a hall, gods trying to amuse her"
+      },
+      {
+        "text": "Loki se ató a una cabra con una cuerda, y los dos tiraron y gritaron hasta que Loki cayó a sus *pies*.",
+        "bild": "Loki in a tug of war with a goat in a Viking hall, falling, gods laughing"
+      },
+      {
+        "text": "Skadi no aguantó la *risa*, y la paz quedó sellada.",
+        "bild": "a huntress in furs laughing in a hall full of gods"
+      },
+      {
+        "text": "Para honrarla, Odín tiró los ojos de su padre al cielo, y se convirtieron en dos *estrellas*.",
+        "bild": "Odin throwing two glowing lights into a night sky, they become two stars",
+        "pruefen": "Odin has only one eye (eye patch or closed empty socket) and a wide-brimmed European traveller's hat, not a conical hat"
+      }
     ],
     "frage": "¿Elegirías pareja por los pies?",
-    "hashtags": ["#skadi", "#njord"]
+    "hashtags": [
+      "#skadi",
+      "#njord"
+    ]
   },
   "heimdall": {
     "titulo": "Heimdall, el guardián del puente del arcoíris",
-    "hook": {"text": "Heimdall puede escuchar cómo crece el pasto.", "bild": "Heimdall, an armoured watchman god holding a long curved horn, standing at a rainbow bridge"},
+    "hook": {
+      "text": "Heimdall puede escuchar cómo crece el pasto.",
+      "bild": "Heimdall, an armoured watchman god holding a long curved horn, standing at a rainbow bridge"
+    },
     "szenen": [
-      {"text": "Heimdall es el guardián de los dioses, y vigila *Bifröst*, el puente del arcoíris que une la tierra con Asgard.", "bild": "a rainbow bridge arching from the earth up to Asgard, a lone guardian at its top"},
-      {"text": "Lo llaman el dios blanco, y dicen que es hijo de nueve madres, todas *hermanas*.", "bild": "nine tall women standing on a seashore at dawn, waves behind them"},
-      {"text": "Necesita dormir menos que un pájaro, y ve a cien leguas de distancia, de día o de *noche*.", "bild": "Heimdall in armour scanning the horizon at night from a high rock"},
-      {"text": "Su oído es tan fino que escucha crecer el pasto en la tierra y la lana en las *ovejas*.", "bild": "a guardian god kneeling with one ear to the ground in a green meadow"},
-      {"text": "Vive en Himinbjörg, junto al puente, siempre atento a que no se acerquen los *gigantes*.", "bild": "a hall on a mountain beside a rainbow bridge, clouds around"},
-      {"text": "Tiene un cuerno llamado *Gjallarhorn*, que se escucha en todos los mundos.", "bild": "Heimdall holding a long curved horn high, wind blowing his cloak"},
-      {"text": "Ese cuerno va a sonar una sola vez: cuando llegue el *Ragnarök*.", "bild": "Heimdall blowing a long curved horn under a burning sky"},
-      {"text": "Ese día, Heimdall va a pelear contra Loki, su gran enemigo, y los dos van a caer *juntos*.", "bild": "two gods fighting on a burning battlefield, one in armour, one with red hair"}
+      {
+        "text": "Heimdall es el guardián de los dioses, y vigila *Bifröst*, el puente del arcoíris que une la tierra con Asgard.",
+        "bild": "a rainbow bridge arching from the earth up to Asgard, a lone guardian at its top"
+      },
+      {
+        "text": "Lo llaman el dios blanco, y dicen que es hijo de nueve madres, todas *hermanas*.",
+        "bild": "nine tall women standing on a seashore at dawn, waves behind them"
+      },
+      {
+        "text": "Necesita dormir menos que un pájaro, y ve a cien leguas de distancia, de día o de *noche*.",
+        "bild": "Heimdall in armour scanning the horizon at night from a high rock"
+      },
+      {
+        "text": "Su oído es tan fino que escucha crecer el pasto en la tierra y la lana en las *ovejas*.",
+        "bild": "a guardian god kneeling with one ear to the ground in a green meadow"
+      },
+      {
+        "text": "Vive en Himinbjörg, junto al puente, siempre atento a que no se acerquen los *gigantes*.",
+        "bild": "a hall on a mountain beside a rainbow bridge, clouds around"
+      },
+      {
+        "text": "Tiene un cuerno llamado *Gjallarhorn*, que se escucha en todos los mundos.",
+        "bild": "Heimdall holding a long curved horn high, wind blowing his cloak"
+      },
+      {
+        "text": "Ese cuerno va a sonar una sola vez: cuando llegue el *Ragnarök*.",
+        "bild": "Heimdall blowing a long curved horn under a burning sky"
+      },
+      {
+        "text": "Ese día, Heimdall va a pelear contra Loki, su gran enemigo, y los dos van a caer *juntos*.",
+        "bild": "two gods fighting on a burning battlefield, one in armour, one with red hair"
+      }
     ],
     "frage": "¿Querrías el oído de Heimdall o no?",
-    "hashtags": ["#heimdall", "#bifrost"]
+    "hashtags": [
+      "#heimdall",
+      "#bifrost"
+    ]
   },
   "alviss": {
     "titulo": "Thor y el enano Alvíss",
-    "hook": {"text": "Thor venció a un enano sin pelear: solo con preguntas.", "bild": "a small bearded dwarf in a dark hall facing a towering red-bearded god at night"},
+    "hook": {
+      "text": "Thor venció a un enano sin pelear: solo con preguntas.",
+      "bild": "a small bearded dwarf in a dark hall facing a towering red-bearded god at night"
+    },
     "szenen": [
-      {"text": "Mientras Thor estaba de viaje, los dioses le prometieron su hija a un enano llamado *Alvíss*.", "bild": "a pale dwarf arriving at a Viking hall at night, proud and smiling"},
-      {"text": "Alvíss llegó de noche a buscar a su novia, pero en la puerta lo esperaba *Thor*.", "bild": "Thor blocking the door of a hall, arms crossed, a dwarf in front of him"},
-      {"text": "Thor no quería ese casamiento, pero le dio una oportunidad: responder todas sus *preguntas*.", "bild": "Thor and a dwarf sitting across a table in a hall lit by a fire"},
-      {"text": "Alvíss era muy sabio, y aceptó *orgulloso*.", "bild": "a proud dwarf raising his finger as he speaks, firelight"},
-      {"text": "Thor le preguntó cómo se llaman la tierra, el cielo, la luna y el sol en cada *mundo*.", "bild": "a dwarf talking while visions of sun, moon and sea swirl in the smoke above the fire"},
-      {"text": "Y el enano contestó todo: cómo lo dicen los dioses, los gigantes, los elfos y los *enanos*.", "bild": "a dwarf speaking passionately, Thor listening calmly in the dark hall"},
-      {"text": "Thor siguió preguntando por las nubes, el viento, el mar y el fuego, toda la *noche*.", "bild": "the night sky slowly turning blue through the window of a hall"},
-      {"text": "El enano estaba tan concentrado que no se dio cuenta de que estaba *amaneciendo*.", "bild": "first rays of sunrise entering a hall through an open door"},
-      {"text": "El primer rayo de sol lo tocó, y Alvíss se convirtió en *piedra*.", "bild": "a dwarf turned to stone in morning sunlight inside a Viking hall"}
+      {
+        "text": "Mientras Thor estaba de viaje, los dioses le prometieron su hija a un enano llamado *Alvíss*.",
+        "bild": "a pale dwarf arriving at a Viking hall at night, proud and smiling"
+      },
+      {
+        "text": "Alvíss llegó de noche a buscar a su novia, pero en la puerta lo esperaba *Thor*.",
+        "bild": "Thor blocking the door of a hall, arms crossed, a dwarf in front of him"
+      },
+      {
+        "text": "Thor no quería ese casamiento, pero le dio una oportunidad: responder todas sus *preguntas*.",
+        "bild": "Thor and a dwarf sitting across a table in a hall lit by a fire"
+      },
+      {
+        "text": "Alvíss era muy sabio, y aceptó *orgulloso*.",
+        "bild": "a proud dwarf raising his finger as he speaks, firelight"
+      },
+      {
+        "text": "Thor le preguntó cómo se llaman la tierra, el cielo, la luna y el sol en cada *mundo*.",
+        "bild": "a dwarf talking while visions of sun, moon and sea swirl in the smoke above the fire"
+      },
+      {
+        "text": "Y el enano contestó todo: cómo lo dicen los dioses, los gigantes, los elfos y los *enanos*.",
+        "bild": "a dwarf speaking passionately, Thor listening calmly in the dark hall"
+      },
+      {
+        "text": "Thor siguió preguntando por las nubes, el viento, el mar y el fuego, toda la *noche*.",
+        "bild": "the night sky slowly turning blue through the window of a hall"
+      },
+      {
+        "text": "El enano estaba tan concentrado que no se dio cuenta de que estaba *amaneciendo*.",
+        "bild": "first rays of sunrise entering a hall through an open door"
+      },
+      {
+        "text": "El primer rayo de sol lo tocó, y Alvíss se convirtió en *piedra*.",
+        "bild": "a dwarf turned to stone in morning sunlight inside a Viking hall"
+      }
     ],
     "frage": "¿Thor fue más sabio o más tramposo?",
-    "hashtags": ["#thor", "#enanos"]
+    "hashtags": [
+      "#thor",
+      "#enanos"
+    ]
   },
   "hijos-loki": {
     "titulo": "Los tres hijos monstruosos de Loki",
-    "hook": {"text": "Loki tuvo tres hijos, y los tres amenazan a los dioses.", "bild": "a huge wolf, a giant serpent and a pale woman standing together in a dark iron forest"},
+    "hook": {
+      "text": "Loki tuvo tres hijos, y los tres amenazan a los dioses.",
+      "bild": "a huge wolf, a giant serpent and a pale woman standing together in a dark iron forest",
+      "pruefen": "every wolf stands or lies on four legs like a real wolf, never upright like a human, never holding anything"
+    },
     "szenen": [
-      {"text": "Con la giganta Angrboda, Loki tuvo tres hijos que crecieron escondidos en *Jötunheim*.", "bild": "a dark forest of iron trees in the land of the giants, a giantess with three strange children"},
-      {"text": "El primero fue Fenrir, un *lobo*. El segundo, Jörmungandr, una serpiente.", "bild": "a wolf pup and a young serpent playing in a dark misty forest"},
-      {"text": "Y la tercera fue Hel, una chica con la mitad del cuerpo pálida y la otra mitad *oscura* como un cadáver.", "bild": "Hel, a pale stern young woman with one half of her face in deep shadow"},
-      {"text": "Las profecías anunciaron que esos hijos iban a traer *desgracias* a los dioses.", "bild": "Odin listening to a hooded seeress in a dark hall, worried"},
-      {"text": "Odín los hizo traer y tiró a la serpiente al *océano*.", "bild": "a serpent thrown into a stormy sea from a high cliff"},
-      {"text": "Allá creció tanto que rodea el mundo entero y se muerde su propia *cola*.", "bild": "the Midgard Serpent, a colossal sea serpent encircling the world, biting its own tail"},
-      {"text": "A Hel la mandó a Niflheim, donde se convirtió en la reina de los *muertos*.", "bild": "Hel on a throne in a cold dark underworld hall, shadows of the dead around her"},
-      {"text": "Y a Fenrir lo criaron en Asgard, hasta que creció tanto que tuvieron que *encadenarlo*.", "bild": "a huge grey wolf bound with a shining ribbon on a lonely island"},
-      {"text": "Los tres esperan el mismo día: el *Ragnarök*, cuando se van a vengar.", "bild": "a burning sky, a giant wolf and a serpent silhouetted, apocalyptic mood"}
+      {
+        "text": "Con la giganta Angrboda, Loki tuvo tres hijos que crecieron escondidos en *Jötunheim*.",
+        "bild": "a dark forest of iron trees in the land of the giants, a giantess with three strange children"
+      },
+      {
+        "text": "El primero fue Fenrir, un *lobo*. El segundo, Jörmungandr, una serpiente.",
+        "bild": "a wolf pup and a young serpent playing in a dark misty forest",
+        "pruefen": "every wolf stands or lies on four legs like a real wolf, never upright like a human, never holding anything"
+      },
+      {
+        "text": "Y la tercera fue Hel, una chica con la mitad del cuerpo pálida y la otra mitad *oscura* como un cadáver.",
+        "bild": "Hel, a pale stern young woman with one half of her face in deep shadow"
+      },
+      {
+        "text": "Las profecías anunciaron que esos hijos iban a traer *desgracias* a los dioses.",
+        "bild": "Odin listening to a hooded seeress in a dark hall, worried",
+        "pruefen": "Odin has only one eye (eye patch or closed empty socket) and a wide-brimmed European traveller's hat, not a conical hat"
+      },
+      {
+        "text": "Odín los hizo traer y tiró a la serpiente al *océano*.",
+        "bild": "a serpent thrown into a stormy sea from a high cliff"
+      },
+      {
+        "text": "Allá creció tanto que rodea el mundo entero y se muerde su propia *cola*.",
+        "bild": "the Midgard Serpent, a colossal sea serpent encircling the world, biting its own tail"
+      },
+      {
+        "text": "A Hel la mandó a Niflheim, donde se convirtió en la reina de los *muertos*.",
+        "bild": "Hel on a throne in a cold dark underworld hall, shadows of the dead around her"
+      },
+      {
+        "text": "Y a Fenrir lo criaron en Asgard, hasta que creció tanto que tuvieron que *encadenarlo*.",
+        "bild": "a huge grey wolf bound with a shining ribbon on a lonely island",
+        "pruefen": "every wolf stands or lies on four legs like a real wolf, never upright like a human, never holding anything"
+      },
+      {
+        "text": "Los tres esperan el mismo día: el *Ragnarök*, cuando se van a vengar.",
+        "bild": "a burning sky, a giant wolf and a serpent silhouetted, apocalyptic mood",
+        "pruefen": "every wolf stands or lies on four legs like a real wolf, never upright like a human, never holding anything"
+      }
     ],
     "frage": "¿Cuál es el hijo más peligroso de Loki?",
-    "hashtags": ["#loki", "#hel"]
+    "hashtags": [
+      "#loki",
+      "#hel"
+    ]
   },
   "askr-embla": {
     "titulo": "Askr y Embla, los primeros humanos",
-    "hook": {"text": "Los primeros humanos fueron dos troncos tirados en una playa.", "bild": "two driftwood logs lying on a lonely beach at sunrise"},
+    "hook": {
+      "text": "Los primeros humanos fueron dos troncos tirados en una playa.",
+      "bild": "two driftwood logs lying on a lonely beach at sunrise"
+    },
     "szenen": [
-      {"text": "Después de crear el mundo, Odín y sus hermanos caminaban por la orilla del *mar*.", "bild": "three gods walking along a wide misty seashore at dawn"},
-      {"text": "Ahí encontraron dos troncos de árbol, tirados en la *arena*.", "bild": "two driftwood logs lying on wet sand, three gods looking at them"},
-      {"text": "Los levantaron y decidieron darles *vida*.", "bild": "three gods lifting two wooden logs upright on a beach, magical light"},
-      {"text": "Odín les dio el aliento y el *espíritu*.", "bild": "Odin breathing life into a wooden figure on a beach, glowing light"},
-      {"text": "Vili les dio la inteligencia y el *movimiento*.", "bild": "a god touching the forehead of a wooden figure that begins to move"},
-      {"text": "Y Vé les dio la cara, la voz, el oído y la *vista*.", "bild": "a god shaping the face of a figure turning from wood into a human"},
-      {"text": "Así nacieron el hombre, *Askr*, y la mujer, Embla.", "bild": "a young man and a young woman standing on a beach at sunrise, simple wool clothes"},
-      {"text": "Los dioses les dieron ropa y un lugar para vivir: *Midgard*, protegido por una muralla.", "bild": "a green land surrounded by a great wall under a bright sky"},
-      {"text": "Y de ellos dos, dicen los mitos, venimos *todos* los humanos.", "bild": "a Viking village by a fjord with families, wide view at golden hour"}
+      {
+        "text": "Después de crear el mundo, Odín y sus hermanos caminaban por la orilla del *mar*.",
+        "bild": "three gods walking along a wide misty seashore at dawn"
+      },
+      {
+        "text": "Ahí encontraron dos troncos de árbol, tirados en la *arena*.",
+        "bild": "two driftwood logs lying on wet sand, three gods looking at them"
+      },
+      {
+        "text": "Los levantaron y decidieron darles *vida*.",
+        "bild": "three gods lifting two wooden logs upright on a beach, magical light"
+      },
+      {
+        "text": "Odín les dio el aliento y el *espíritu*.",
+        "bild": "Odin breathing life into a wooden figure on a beach, glowing light",
+        "pruefen": "Odin has only one eye (eye patch or closed empty socket) and a wide-brimmed European traveller's hat, not a conical hat"
+      },
+      {
+        "text": "Vili les dio la inteligencia y el *movimiento*.",
+        "bild": "a god touching the forehead of a wooden figure that begins to move"
+      },
+      {
+        "text": "Y Vé les dio la cara, la voz, el oído y la *vista*.",
+        "bild": "a god shaping the face of a figure turning from wood into a human"
+      },
+      {
+        "text": "Así nacieron el hombre, *Askr*, y la mujer, Embla.",
+        "bild": "a young man and a young woman standing on a beach at sunrise, simple wool clothes"
+      },
+      {
+        "text": "Los dioses les dieron ropa y un lugar para vivir: *Midgard*, protegido por una muralla.",
+        "bild": "a green land surrounded by a great wall under a bright sky"
+      },
+      {
+        "text": "Y de ellos dos, dicen los mitos, venimos *todos* los humanos.",
+        "bild": "a Viking village by a fjord with families, wide view at golden hour"
+      }
     ],
     "frage": "¿Te gusta más este origen o otros mitos?",
-    "hashtags": ["#askryembla", "#mitologianordica"]
+    "hashtags": [
+      "#askryembla",
+      "#mitologianordica"
+    ]
   },
   "hymir": {
     "titulo": "Thor y el caldero del gigante Hymir",
-    "hook": {"text": "Thor rompió una copa irrompible contra la cabeza de un gigante.", "bild": "a huge iron cauldron in the dark hall of a frost giant"},
+    "hook": {
+      "text": "Thor rompió una copa irrompible contra la cabeza de un gigante.",
+      "bild": "a huge iron cauldron in the dark hall of a frost giant"
+    },
     "szenen": [
-      {"text": "Los dioses querían hacer un banquete, pero no tenían un *caldero* tan grande para la cerveza.", "bild": "Norse gods at an empty feast table in a great hall, looking disappointed"},
-      {"text": "Tyr contó que el gigante Hymir tenía uno enorme, y fue con Thor a *buscarlo*.", "bild": "Thor and Tyr walking towards a frozen land of giants"},
-      {"text": "Hymir era tan feroz que, cuando los miró, una columna de piedra se partió en *dos*.", "bild": "a grim frost giant with a frozen beard glaring in his hall, a stone pillar cracking"},
-      {"text": "En la cena, Thor se comió dos bueyes enteros, y el gigante se *preocupó*.", "bild": "Thor eating two whole roasted oxen at a giant's table, the giant staring"},
-      {"text": "Al día siguiente salieron a pescar, y Thor enganchó a la serpiente de Midgard en su *anzuelo*.", "bild": "Thor pulling a giant serpent out of a stormy sea from a small boat"},
-      {"text": "Después, Hymir le pidió que rompiera una copa de *cristal* que nadie podía romper.", "bild": "a giant handing a crystal cup to Thor in a firelit hall"},
-      {"text": "Thor la tiró contra una columna, pero la que se rompió fue la *columna*.", "bild": "a stone pillar shattering in a giant's hall, a cup flying intact"},
-      {"text": "Siguiendo un consejo secreto, la tiró contra la cabeza de Hymir, y la copa estalló en *pedazos*.", "bild": "a crystal cup shattering against the head of a giant, sparks of glass"},
-      {"text": "Thor se puso el caldero en la cabeza y se fue, con las asas sonando en los *talones*.", "bild": "Thor walking away carrying a huge cauldron upside down over his head"},
-      {"text": "Los gigantes lo persiguieron, pero Thor los derrotó y llevó el caldero al *banquete*.", "bild": "Thor fighting giants in the snow, a cauldron on the ground beside him"}
+      {
+        "text": "Los dioses querían hacer un banquete, pero no tenían un *caldero* tan grande para la cerveza.",
+        "bild": "Norse gods at an empty feast table in a great hall, looking disappointed"
+      },
+      {
+        "text": "Tyr contó que el gigante Hymir tenía uno enorme, y fue con Thor a *buscarlo*.",
+        "bild": "Thor and Tyr walking towards a frozen land of giants"
+      },
+      {
+        "text": "Hymir era tan feroz que, cuando los miró, una columna de piedra se partió en *dos*.",
+        "bild": "a grim frost giant with a frozen beard glaring in his hall, a stone pillar cracking"
+      },
+      {
+        "text": "En la cena, Thor se comió dos bueyes enteros, y el gigante se *preocupó*.",
+        "bild": "Thor eating two whole roasted oxen at a giant's table, the giant staring"
+      },
+      {
+        "text": "Al día siguiente salieron a pescar, y Thor enganchó a la serpiente de Midgard en su *anzuelo*.",
+        "bild": "Thor pulling a giant serpent out of a stormy sea from a small boat"
+      },
+      {
+        "text": "Después, Hymir le pidió que rompiera una copa de *cristal* que nadie podía romper.",
+        "bild": "a giant handing a crystal cup to Thor in a firelit hall"
+      },
+      {
+        "text": "Thor la tiró contra una columna, pero la que se rompió fue la *columna*.",
+        "bild": "a stone pillar shattering in a giant's hall, a cup flying intact"
+      },
+      {
+        "text": "Siguiendo un consejo secreto, la tiró contra la cabeza de Hymir, y la copa estalló en *pedazos*.",
+        "bild": "a crystal cup shattering against the head of a giant, sparks of glass"
+      },
+      {
+        "text": "Thor se puso el caldero en la cabeza y se fue, con las asas sonando en los *talones*.",
+        "bild": "Thor walking away carrying a huge cauldron upside down over his head"
+      },
+      {
+        "text": "Los gigantes lo persiguieron, pero Thor los derrotó y llevó el caldero al *banquete*.",
+        "bild": "Thor fighting giants in the snow, a cauldron on the ground beside him"
+      }
     ],
     "frage": "¿Fue más fuerte Thor o la cabeza de Hymir?",
-    "hashtags": ["#thor", "#hymir"]
+    "hashtags": [
+      "#thor",
+      "#hymir"
+    ]
   },
   "geirrod": {
     "titulo": "Thor en la casa del gigante Geirröd",
-    "hook": {"text": "Loki entregó a Thor sin martillo a un gigante que quería matarlo.", "bild": "a dark stone hall of giants in a snowy land, firelight glowing from the doors"},
+    "hook": {
+      "text": "Loki entregó a Thor sin martillo a un gigante que quería matarlo.",
+      "bild": "a dark stone hall of giants in a snowy land, firelight glowing from the doors"
+    },
     "szenen": [
-      {"text": "Loki voló como halcón hasta la casa del gigante Geirröd y lo atraparon *espiando*.", "bild": "a falcon caught by a giant's hand in a dark stone hall"},
-      {"text": "Geirröd lo encerró tres meses en un baúl sin comida, hasta que Loki hizo una *promesa*.", "bild": "a wooden chest in a dark hall, a giant guarding it"},
-      {"text": "Le juró que iba a traer a *Thor*, sin su martillo ni su cinturón de fuerza.", "bild": "Loki kneeling before a giant, swearing, in a dark hall"},
-      {"text": "En el camino, una giganta amiga, Grid, le prestó a Thor un cinturón, guantes de hierro y un *bastón*.", "bild": "a kind giantess handing iron gloves, a belt and a staff to Thor in her hut"},
-      {"text": "Al cruzar un río, el agua empezó a subir con furia. La hija de Geirröd lo estaba *provocando*.", "bild": "Thor wading through a raging river, a giantess standing upstream"},
-      {"text": "Thor le tiró una piedra, y se salvó agarrándose de un árbol de *serbal*.", "bild": "Thor pulling himself out of a river by grabbing a rowan tree"},
-      {"text": "En la casa del gigante, lo sentaron en una silla que empezó a subir hacia el *techo*.", "bild": "Thor on a chair being lifted towards the roof of a giant's hall"},
-      {"text": "Thor empujó el techo con el bastón, y aplastó a las dos hijas del gigante que estaban *debajo*.", "bild": "Thor pushing a staff against a roof beam, a chair crashing down"},
-      {"text": "Geirröd le tiró un pedazo de hierro al *rojo*, pero Thor lo atajó con los guantes.", "bild": "Thor catching a glowing red-hot piece of iron with iron gloves"},
-      {"text": "Se lo devolvió con tanta fuerza que atravesó una columna, al gigante y la *pared*.", "bild": "a glowing iron bolt flying through a pillar and a giant in a dark hall"}
+      {
+        "text": "Loki voló como halcón hasta la casa del gigante Geirröd y lo atraparon *espiando*.",
+        "bild": "a falcon caught by a giant's hand in a dark stone hall"
+      },
+      {
+        "text": "Geirröd lo encerró tres meses en un baúl sin comida, hasta que Loki hizo una *promesa*.",
+        "bild": "a wooden chest in a dark hall, a giant guarding it"
+      },
+      {
+        "text": "Le juró que iba a traer a *Thor*, sin su martillo ni su cinturón de fuerza.",
+        "bild": "Loki kneeling before a giant, swearing, in a dark hall"
+      },
+      {
+        "text": "En el camino, una giganta amiga, Grid, le prestó a Thor un cinturón, guantes de hierro y un *bastón*.",
+        "bild": "a kind giantess handing iron gloves, a belt and a staff to Thor in her hut"
+      },
+      {
+        "text": "Al cruzar un río, el agua empezó a subir con furia. La hija de Geirröd lo estaba *provocando*.",
+        "bild": "Thor wading through a raging river, a giantess standing upstream"
+      },
+      {
+        "text": "Thor le tiró una piedra, y se salvó agarrándose de un árbol de *serbal*.",
+        "bild": "Thor pulling himself out of a river by grabbing a rowan tree"
+      },
+      {
+        "text": "En la casa del gigante, lo sentaron en una silla que empezó a subir hacia el *techo*.",
+        "bild": "Thor on a chair being lifted towards the roof of a giant's hall"
+      },
+      {
+        "text": "Thor empujó el techo con el bastón, y aplastó a las dos hijas del gigante que estaban *debajo*.",
+        "bild": "Thor pushing a staff against a roof beam, a chair crashing down"
+      },
+      {
+        "text": "Geirröd le tiró un pedazo de hierro al *rojo*, pero Thor lo atajó con los guantes.",
+        "bild": "Thor catching a glowing red-hot piece of iron with iron gloves"
+      },
+      {
+        "text": "Se lo devolvió con tanta fuerza que atravesó una columna, al gigante y la *pared*.",
+        "bild": "a glowing iron bolt flying through a pillar and a giant in a dark hall"
+      }
     ],
     "frage": "¿Loki traicionó a Thor o lo salvó?",
-    "hashtags": ["#thor", "#geirrod"]
+    "hashtags": [
+      "#thor",
+      "#geirrod"
+    ]
   },
   "andvari": {
     "titulo": "El oro maldito de Andvari",
-    "hook": {"text": "Un anillo de oro maldito empezó con la muerte de una nutria.", "bild": "a golden ring glowing on a wet stone beside a waterfall"},
+    "hook": {
+      "text": "Un anillo de oro maldito empezó con la muerte de una nutria.",
+      "bild": "a golden ring glowing on a wet stone beside a waterfall"
+    },
     "szenen": [
-      {"text": "Odín, Loki y Hœnir viajaban junto a un río y vieron una *nutria* comiendo un salmón.", "bild": "an otter eating a salmon on a rock by a waterfall, three travellers watching"},
-      {"text": "Loki la mató de una pedrada, y esa noche se quedaron en la casa de *Hreidmar*.", "bild": "three travellers arriving at a farmhouse at dusk carrying an otter skin"},
-      {"text": "Cuando Hreidmar vio la piel, gritó: la nutria era su *hijo*, Otr, transformado.", "bild": "an old man shouting in horror at an otter skin in a dim house"},
-      {"text": "Como castigo, los dioses tenían que llenar la piel de oro y cubrirla *entera*.", "bild": "an otter skin stretched on the floor, gods looking worried"},
-      {"text": "Loki fue a buscar al enano *Andvari*, que vivía en una cascada transformado en pez.", "bild": "a pike swimming in a waterfall, Loki with a net on the rocks"},
-      {"text": "Lo atrapó con una red y le quitó todo su oro, incluso un pequeño *anillo*.", "bild": "a dwarf handing over a pile of gold to Loki in a cave by a waterfall"},
-      {"text": "Andvari le rogó que le dejara el anillo, y como no quiso, lo *maldijo*.", "bild": "an angry dwarf cursing, pointing at a golden ring, dark cave"},
-      {"text": "Dijo que ese anillo traería la muerte a todo el que lo *tuviera*.", "bild": "a golden ring glowing ominously in darkness"},
-      {"text": "Cubrieron la piel con el oro, pero quedaba un pelo a la vista, y Odín tuvo que poner el *anillo*.", "bild": "a pile of gold covering an otter skin, a golden ring placed on top"},
-      {"text": "Y la maldición se cumplió: su propio hijo, Fáfnir, lo *mató* para quedarse con el oro.", "bild": "a dark hall with a pile of gold and a fallen old man, shadows of two sons"}
+      {
+        "text": "Odín, Loki y Hœnir viajaban junto a un río y vieron una *nutria* comiendo un salmón.",
+        "bild": "an otter eating a salmon on a rock by a waterfall, three travellers watching"
+      },
+      {
+        "text": "Loki la mató de una pedrada, y esa noche se quedaron en la casa de *Hreidmar*.",
+        "bild": "three travellers arriving at a farmhouse at dusk carrying an otter skin"
+      },
+      {
+        "text": "Cuando Hreidmar vio la piel, gritó: la nutria era su *hijo*, Otr, transformado.",
+        "bild": "an old man shouting in horror at an otter skin in a dim house"
+      },
+      {
+        "text": "Como castigo, los dioses tenían que llenar la piel de oro y cubrirla *entera*.",
+        "bild": "an otter skin stretched on the floor, gods looking worried"
+      },
+      {
+        "text": "Loki fue a buscar al enano *Andvari*, que vivía en una cascada transformado en pez.",
+        "bild": "a pike swimming in a waterfall, Loki with a net on the rocks"
+      },
+      {
+        "text": "Lo atrapó con una red y le quitó todo su oro, incluso un pequeño *anillo*.",
+        "bild": "a dwarf handing over a pile of gold to Loki in a cave by a waterfall"
+      },
+      {
+        "text": "Andvari le rogó que le dejara el anillo, y como no quiso, lo *maldijo*.",
+        "bild": "an angry dwarf cursing, pointing at a golden ring, dark cave"
+      },
+      {
+        "text": "Dijo que ese anillo traería la muerte a todo el que lo *tuviera*.",
+        "bild": "a golden ring glowing ominously in darkness"
+      },
+      {
+        "text": "Cubrieron la piel con el oro, pero quedaba un pelo a la vista, y Odín tuvo que poner el *anillo*.",
+        "bild": "a pile of gold covering an otter skin, a golden ring placed on top"
+      },
+      {
+        "text": "Y la maldición se cumplió: su propio hijo, Fáfnir, lo *mató* para quedarse con el oro.",
+        "bild": "a dark hall with a pile of gold and a fallen old man, shadows of two sons"
+      }
     ],
     "frage": "¿Te quedarías con un anillo maldito?",
-    "hashtags": ["#andvari", "#loki"]
+    "hashtags": [
+      "#andvari",
+      "#loki"
+    ]
   },
   "grotti": {
     "titulo": "El molino mágico Grotti",
-    "hook": {"text": "El mar es salado por culpa de un molino mágico.", "bild": "a huge stone millstone lying on the bottom of the sea, dark water"},
+    "hook": {
+      "text": "El mar es salado por culpa de un molino mágico.",
+      "bild": "a huge stone millstone lying on the bottom of the sea, dark water"
+    },
     "szenen": [
-      {"text": "El rey Fródi tenía un molino mágico llamado *Grotti*, que molía todo lo que le pedían.", "bild": "a huge magical stone mill in a Viking king's hall"},
-      {"text": "Pero era tan pesado que nadie podía moverlo, así que compró a dos gigantas, Fenja y *Menja*.", "bild": "two strong giantesses standing beside a huge stone mill"},
-      {"text": "Las puso a moler oro, paz y *riqueza* para su reino.", "bild": "two giantesses turning a huge mill, gold pouring out"},
-      {"text": "Pero Fródi era tan codicioso que no las dejaba *descansar* nunca.", "bild": "a greedy king watching two exhausted giantesses at a mill at night"},
-      {"text": "Cansadas, las gigantas molieron un *ejército* que atacó esa misma noche.", "bild": "an army of warriors appearing in the dark around a king's hall"},
-      {"text": "Un rey del mar, Mýsing, mató a Fródi y se llevó el molino y a las gigantas en su *barco*.", "bild": "a Viking longship sailing away at night with a huge mill on board"},
-      {"text": "En el mar, Mýsing les ordenó moler *sal*.", "bild": "two giantesses grinding a mill on a ship, white salt pouring out"},
-      {"text": "A medianoche le preguntaron si ya alcanzaba, y él les dijo que *siguieran*.", "bild": "a sea king on a ship at midnight ordering two giantesses"},
-      {"text": "Molieron tanta sal que el barco se *hundió* con todos a bordo.", "bild": "a longship sinking into the sea under the weight of salt, storm"},
-      {"text": "El molino sigue en el fondo, moliendo, y por eso el mar es *salado*.", "bild": "a stone mill turning on the dark seabed, a whirlpool above"}
+      {
+        "text": "El rey Fródi tenía un molino mágico llamado *Grotti*, que molía todo lo que le pedían.",
+        "bild": "a huge magical stone mill in a Viking king's hall"
+      },
+      {
+        "text": "Pero era tan pesado que nadie podía moverlo, así que compró a dos gigantas, Fenja y *Menja*.",
+        "bild": "two strong giantesses standing beside a huge stone mill"
+      },
+      {
+        "text": "Las puso a moler oro, paz y *riqueza* para su reino.",
+        "bild": "two giantesses turning a huge mill, gold pouring out"
+      },
+      {
+        "text": "Pero Fródi era tan codicioso que no las dejaba *descansar* nunca.",
+        "bild": "a greedy king watching two exhausted giantesses at a mill at night"
+      },
+      {
+        "text": "Cansadas, las gigantas molieron un *ejército* que atacó esa misma noche.",
+        "bild": "an army of warriors appearing in the dark around a king's hall"
+      },
+      {
+        "text": "Un rey del mar, Mýsing, mató a Fródi y se llevó el molino y a las gigantas en su *barco*.",
+        "bild": "a Viking longship sailing away at night with a huge mill on board"
+      },
+      {
+        "text": "En el mar, Mýsing les ordenó moler *sal*.",
+        "bild": "two giantesses grinding a mill on a ship, white salt pouring out"
+      },
+      {
+        "text": "A medianoche le preguntaron si ya alcanzaba, y él les dijo que *siguieran*.",
+        "bild": "a sea king on a ship at midnight ordering two giantesses"
+      },
+      {
+        "text": "Molieron tanta sal que el barco se *hundió* con todos a bordo.",
+        "bild": "a longship sinking into the sea under the weight of salt, storm"
+      },
+      {
+        "text": "El molino sigue en el fondo, moliendo, y por eso el mar es *salado*.",
+        "bild": "a stone mill turning on the dark seabed, a whirlpool above"
+      }
     ],
     "frage": "¿Fródi fue codicioso o tonto?",
-    "hashtags": ["#grotti", "#mitologianordica"]
+    "hashtags": [
+      "#grotti",
+      "#mitologianordica"
+    ]
   },
   "baldrs-draumar": {
     "titulo": "Los sueños de Baldr",
-    "hook": {"text": "Odín despertó a una muerta para conocer el futuro de su hijo.", "bild": "a misty grave at the eastern gate of the underworld, an eerie blue glow"},
+    "hook": {
+      "text": "Odín despertó a una muerta para conocer el futuro de su hijo.",
+      "bild": "a misty grave at the eastern gate of the underworld, an eerie blue glow"
+    },
     "szenen": [
-      {"text": "Baldr empezó a tener pesadillas, y los dioses se *preocuparon*.", "bild": "Baldr, a young fair-haired god, sleeping uneasily, dark shapes around him"},
-      {"text": "Odín ensilló a Sleipnir y cabalgó hasta el mundo de los *muertos*.", "bild": "Odin riding an eight-legged grey horse down a dark road into the underworld"},
-      {"text": "En la puerta este de Hel había una tumba, la de una *vidente*.", "bild": "an old grave covered with frost at a dark gate"},
-      {"text": "Odín cantó palabras mágicas, y la muerta se levantó *furiosa*.", "bild": "a ghostly seeress rising from a grave in blue light, Odin standing before her"},
-      {"text": "Odín, disfrazado, le preguntó para quién preparaban ese banquete en el reino de *Hel*.", "bild": "a dark hall with a feast table set and empty benches"},
-      {"text": "Ella le dijo: para Baldr. Y que lo mataría su propio hermano, *Höd*.", "bild": "a blind god standing alone in a dark mist, holding a small dart"},
-      {"text": "Le preguntó quién lo iba a vengar, y ella nombró a *Váli*, un hijo de Odín que aún no había nacido.", "bild": "the ghostly seeress speaking, a vision of a young warrior in the mist"},
-      {"text": "Al final, la vidente se dio cuenta de *quién* le hacía las preguntas.", "bild": "a ghostly seeress pointing at Odin with surprise"},
-      {"text": "Le dijo que se fuera, y que nadie la despertaría hasta el *Ragnarök*.", "bild": "Odin riding away into the darkness on an eight-legged horse"}
+      {
+        "text": "Baldr empezó a tener pesadillas, y los dioses se *preocuparon*.",
+        "bild": "Baldr, a young fair-haired god, sleeping uneasily, dark shapes around him"
+      },
+      {
+        "text": "Odín ensilló a Sleipnir y cabalgó hasta el mundo de los *muertos*.",
+        "bild": "Odin riding an eight-legged grey horse down a dark road into the underworld",
+        "pruefen": "Odin has only one eye (eye patch or closed empty socket) and a wide-brimmed European traveller's hat, not a conical hat"
+      },
+      {
+        "text": "En la puerta este de Hel había una tumba, la de una *vidente*.",
+        "bild": "an old grave covered with frost at a dark gate"
+      },
+      {
+        "text": "Odín cantó palabras mágicas, y la muerta se levantó *furiosa*.",
+        "bild": "a ghostly seeress rising from a grave in blue light, Odin standing before her",
+        "pruefen": "Odin has only one eye (eye patch or closed empty socket) and a wide-brimmed European traveller's hat, not a conical hat"
+      },
+      {
+        "text": "Odín, disfrazado, le preguntó para quién preparaban ese banquete en el reino de *Hel*.",
+        "bild": "a dark hall with a feast table set and empty benches"
+      },
+      {
+        "text": "Ella le dijo: para Baldr. Y que lo mataría su propio hermano, *Höd*.",
+        "bild": "a blind god standing alone in a dark mist, holding a small dart"
+      },
+      {
+        "text": "Le preguntó quién lo iba a vengar, y ella nombró a *Váli*, un hijo de Odín que aún no había nacido.",
+        "bild": "the ghostly seeress speaking, a vision of a young warrior in the mist"
+      },
+      {
+        "text": "Al final, la vidente se dio cuenta de *quién* le hacía las preguntas.",
+        "bild": "a ghostly seeress pointing at Odin with surprise",
+        "pruefen": "Odin has only one eye (eye patch or closed empty socket) and a wide-brimmed European traveller's hat, not a conical hat"
+      },
+      {
+        "text": "Le dijo que se fuera, y que nadie la despertaría hasta el *Ragnarök*.",
+        "bild": "Odin riding away into the darkness on an eight-legged horse",
+        "pruefen": "Odin has only one eye (eye patch or closed empty socket) and a wide-brimmed European traveller's hat, not a conical hat"
+      }
     ],
     "frage": "¿Vos querrías saber tu futuro?",
-    "hashtags": ["#baldr", "#odin"]
+    "hashtags": [
+      "#baldr",
+      "#odin"
+    ]
   },
   "skirnir": {
     "titulo": "Frey, Gerd y la espada perdida",
-    "hook": {"text": "Por amor, Frey entregó la espada que lo podía salvar.", "bild": "a shining sword that fights by itself, glowing in a dark hall"},
+    "hook": {
+      "text": "Por amor, Frey entregó la espada que lo podía salvar.",
+      "bild": "a shining sword that fights by itself, glowing in a dark hall"
+    },
     "szenen": [
-      {"text": "Frey se sentó en el trono de Odín, desde donde se ven todos los *mundos*.", "bild": "Frey, a handsome Norse god with blond hair in a green cloak, on a high throne looking over the worlds"},
-      {"text": "A lo lejos, en la tierra de los gigantes, vio a una mujer *hermosa*: Gerd.", "bild": "a beautiful giantess with light shining from her arms in a giant's courtyard"},
-      {"text": "Cuando ella levantó los brazos, brilló el cielo y el *mar*.", "bild": "the sky and sea lighting up with a golden glow over a land of giants"},
-      {"text": "Frey se enamoró tanto que dejó de comer, de dormir y de *hablar*.", "bild": "a sad god sitting alone in a dark hall, untouched food on the table"},
-      {"text": "Su sirviente Skírnir aceptó ir a buscarla, pero pidió algo a cambio: la *espada* de Frey.", "bild": "a servant asking for a shining sword from a lovesick god"},
-      {"text": "Era una espada que peleaba *sola*, y Frey se la dio sin dudar.", "bild": "a god handing over a glowing sword to his servant"},
-      {"text": "Skírnir viajó hasta Gerd, le ofreció manzanas de oro y un anillo, pero ella se *negó*.", "bild": "a messenger offering golden apples to a proud giantess in her hall"},
-      {"text": "Entonces la *amenazó* con la espada y con una maldición, hasta que aceptó.", "bild": "a messenger raising a sword before a giantess, dark mood"},
-      {"text": "Gerd prometió encontrarse con Frey en un bosque nueve noches después, y se *casaron*.", "bild": "a god and a giantess meeting in a misty grove"},
-      {"text": "Pero sin su espada, en el Ragnarök Frey va a pelear contra Surt solo con un *cuerno* de ciervo.", "bild": "a god with an antler facing a colossal fire giant with a flaming sword"}
+      {
+        "text": "Frey se sentó en el trono de Odín, desde donde se ven todos los *mundos*.",
+        "bild": "Frey, a handsome Norse god with blond hair in a green cloak, on a high throne looking over the worlds"
+      },
+      {
+        "text": "A lo lejos, en la tierra de los gigantes, vio a una mujer *hermosa*: Gerd.",
+        "bild": "a beautiful giantess with light shining from her arms in a giant's courtyard"
+      },
+      {
+        "text": "Cuando ella levantó los brazos, brilló el cielo y el *mar*.",
+        "bild": "the sky and sea lighting up with a golden glow over a land of giants"
+      },
+      {
+        "text": "Frey se enamoró tanto que dejó de comer, de dormir y de *hablar*.",
+        "bild": "a sad god sitting alone in a dark hall, untouched food on the table"
+      },
+      {
+        "text": "Su sirviente Skírnir aceptó ir a buscarla, pero pidió algo a cambio: la *espada* de Frey.",
+        "bild": "a servant asking for a shining sword from a lovesick god"
+      },
+      {
+        "text": "Era una espada que peleaba *sola*, y Frey se la dio sin dudar.",
+        "bild": "a god handing over a glowing sword to his servant"
+      },
+      {
+        "text": "Skírnir viajó hasta Gerd, le ofreció manzanas de oro y un anillo, pero ella se *negó*.",
+        "bild": "a messenger offering golden apples to a proud giantess in her hall"
+      },
+      {
+        "text": "Entonces la *amenazó* con la espada y con una maldición, hasta que aceptó.",
+        "bild": "a messenger raising a sword before a giantess, dark mood"
+      },
+      {
+        "text": "Gerd prometió encontrarse con Frey en un bosque nueve noches después, y se *casaron*.",
+        "bild": "a god and a giantess meeting in a misty grove"
+      },
+      {
+        "text": "Pero sin su espada, en el Ragnarök Frey va a pelear contra Surt solo con un *cuerno* de ciervo.",
+        "bild": "a god with an antler facing a colossal fire giant with a flaming sword"
+      }
     ],
     "frage": "¿Valió la pena dar la espada por amor?",
-    "hashtags": ["#frey", "#gerd"]
+    "hashtags": [
+      "#frey",
+      "#gerd"
+    ]
   },
   "renacer": {
     "titulo": "El mundo después del Ragnarök",
-    "hook": {"text": "Después del fin del mundo, la tierra volvió a nacer del mar.", "bild": "a fresh green land rising out of a calm sea at sunrise"},
+    "hook": {
+      "text": "Después del fin del mundo, la tierra volvió a nacer del mar.",
+      "bild": "a fresh green land rising out of a calm sea at sunrise"
+    },
     "szenen": [
-      {"text": "Cuando terminó el Ragnarök, el fuego de Surt se apagó y todo quedó en *silencio*.", "bild": "smoke over a quiet sea after a great fire, dim light"},
-      {"text": "Entonces, del mar, empezó a subir una tierra nueva, verde y *hermosa*.", "bild": "a green land emerging from the sea, waterfalls and mountains"},
-      {"text": "Los campos daban trigo sin que nadie los *sembrara*.", "bild": "golden fields of wheat growing on their own under a gentle sun"},
-      {"text": "Algunos dioses sobrevivieron: Vidar y Váli, y los hijos de Thor, Módi y Magni, con el *martillo*.", "bild": "young gods standing in a green field, one holding a short-handled hammer"},
-      {"text": "Baldr y Höd volvieron del reino de los muertos y se *reconciliaron*.", "bild": "two gods embracing in a bright meadow, one fair-haired"},
-      {"text": "En el pasto encontraron unas piezas de ajedrez de oro, las mismas que usaban los dioses *antes*.", "bild": "golden game pieces lying in green grass, morning light"},
-      {"text": "Y dos humanos, *Líf* y Lífthrasir, habían sobrevivido escondidos en un bosque.", "bild": "a man and a woman stepping out of a forest at dawn"},
-      {"text": "Se alimentaron solo con el rocío de la mañana, y de ellos nació una nueva *humanidad*.", "bild": "a man and a woman in a dewy meadow at sunrise, peaceful"},
-      {"text": "Y en el cielo apareció un sol nuevo: la hija del sol que el lobo se había *tragado*.", "bild": "a bright new sun rising over a reborn green world"}
+      {
+        "text": "Cuando terminó el Ragnarök, el fuego de Surt se apagó y todo quedó en *silencio*.",
+        "bild": "smoke over a quiet sea after a great fire, dim light"
+      },
+      {
+        "text": "Entonces, del mar, empezó a subir una tierra nueva, verde y *hermosa*.",
+        "bild": "a green land emerging from the sea, waterfalls and mountains"
+      },
+      {
+        "text": "Los campos daban trigo sin que nadie los *sembrara*.",
+        "bild": "golden fields of wheat growing on their own under a gentle sun"
+      },
+      {
+        "text": "Algunos dioses sobrevivieron: Vidar y Váli, y los hijos de Thor, Módi y Magni, con el *martillo*.",
+        "bild": "young gods standing in a green field, one holding a short-handled hammer"
+      },
+      {
+        "text": "Baldr y Höd volvieron del reino de los muertos y se *reconciliaron*.",
+        "bild": "two gods embracing in a bright meadow, one fair-haired"
+      },
+      {
+        "text": "En el pasto encontraron unas piezas de ajedrez de oro, las mismas que usaban los dioses *antes*.",
+        "bild": "golden game pieces lying in green grass, morning light"
+      },
+      {
+        "text": "Y dos humanos, *Líf* y Lífthrasir, habían sobrevivido escondidos en un bosque.",
+        "bild": "a man and a woman stepping out of a forest at dawn"
+      },
+      {
+        "text": "Se alimentaron solo con el rocío de la mañana, y de ellos nació una nueva *humanidad*.",
+        "bild": "a man and a woman in a dewy meadow at sunrise, peaceful"
+      },
+      {
+        "text": "Y en el cielo apareció un sol nuevo: la hija del sol que el lobo se había *tragado*.",
+        "bild": "a bright new sun rising over a reborn green world"
+      }
     ],
     "frage": "¿El Ragnarök fue un final o un comienzo?",
-    "hashtags": ["#ragnarok", "#mitologianordica"]
+    "hashtags": [
+      "#ragnarok",
+      "#mitologianordica"
+    ]
   },
   "sif-mjolnir": {
     "titulo": "El cabello de Sif y la forja de Mjölnir",
-    "hook": {"text": "Mjölnir existe porque Loki le cortó el pelo a una diosa.", "bild": "a short-handled iron war hammer with a heavy square head glowing on an anvil"},
+    "hook": {
+      "text": "Mjölnir existe porque Loki le cortó el pelo a una diosa.",
+      "bild": "a short-handled iron war hammer with a heavy square head glowing on an anvil"
+    },
     "szenen": [
-      {"text": "Una noche, Loki le cortó el pelo a *Sif*, la esposa de Thor, mientras dormía.", "bild": "Loki sneaking away with scissors in a dark bedroom, a sleeping goddess with long golden hair"},
-      {"text": "Thor quería romperle todos los huesos, y Loki juró que los enanos le harían un pelo de *oro*.", "bild": "an enraged Thor holding Loki by the collar in a Viking hall"},
-      {"text": "Los enanos hicieron el pelo, que crecía como uno de verdad, y además dos *tesoros*: un barco y una lanza.", "bild": "dwarves in a forge presenting golden hair, a small ship and a spear"},
-      {"text": "Pero Loki apostó su cabeza a que nadie podía hacer algo mejor. El enano *Brokk* aceptó.", "bild": "Loki and a dwarf shaking hands over a bet in a dark forge"},
-      {"text": "Su hermano Sindri empezó a forjar, y Brokk tenía que soplar el fuelle sin *parar*.", "bild": "a dwarf pumping a bellows while another dwarf forges in a glowing underground forge"},
-      {"text": "Loki, convertido en *mosca*, le picó la mano, el cuello y el ojo para que se detuviera.", "bild": "a big fly biting a dwarf's hand as he works a bellows at a forge"},
-      {"text": "Así salieron un jabalí de oro, un anillo que se multiplica y un martillo con el mango *corto*.", "bild": "a golden boar, a golden ring and a short-handled hammer on a forge table"},
-      {"text": "Ese martillo era *Mjölnir*: nunca fallaba, y siempre volvía a la mano de Thor.", "bild": "Thor holding a short-handled iron war hammer high, lightning around it"},
-      {"text": "Los dioses dijeron que era el mejor tesoro, así que Loki *perdió* la apuesta.", "bild": "gods gathered around a hammer, a dwarf pointing triumphantly at Loki"},
-      {"text": "Para no perder la cabeza, Loki dijo que el cuello no entraba en el trato. Y el enano le *cosió* la boca.", "bild": "a dwarf sewing shut the lips of a red-haired trickster in a dark hall"}
+      {
+        "text": "Una noche, Loki le cortó el pelo a *Sif*, la esposa de Thor, mientras dormía.",
+        "bild": "Loki sneaking away with scissors in a dark bedroom, a sleeping goddess with long golden hair"
+      },
+      {
+        "text": "Thor quería romperle todos los huesos, y Loki juró que los enanos le harían un pelo de *oro*.",
+        "bild": "an enraged Thor holding Loki by the collar in a Viking hall"
+      },
+      {
+        "text": "Los enanos hicieron el pelo, que crecía como uno de verdad, y además dos *tesoros*: un barco y una lanza.",
+        "bild": "dwarves in a forge presenting golden hair, a small ship and a spear"
+      },
+      {
+        "text": "Pero Loki apostó su cabeza a que nadie podía hacer algo mejor. El enano *Brokk* aceptó.",
+        "bild": "Loki and a dwarf shaking hands over a bet in a dark forge"
+      },
+      {
+        "text": "Su hermano Sindri empezó a forjar, y Brokk tenía que soplar el fuelle sin *parar*.",
+        "bild": "a dwarf pumping a bellows while another dwarf forges in a glowing underground forge"
+      },
+      {
+        "text": "Loki, convertido en *mosca*, le picó la mano, el cuello y el ojo para que se detuviera.",
+        "bild": "a big fly biting a dwarf's hand as he works a bellows at a forge"
+      },
+      {
+        "text": "Así salieron un jabalí de oro, un anillo que se multiplica y un martillo con el mango *corto*.",
+        "bild": "a golden boar, a golden ring and a short-handled hammer on a forge table"
+      },
+      {
+        "text": "Ese martillo era *Mjölnir*: nunca fallaba, y siempre volvía a la mano de Thor.",
+        "bild": "Thor holding a short-handled iron war hammer high, lightning around it"
+      },
+      {
+        "text": "Los dioses dijeron que era el mejor tesoro, así que Loki *perdió* la apuesta.",
+        "bild": "gods gathered around a hammer, a dwarf pointing triumphantly at Loki"
+      },
+      {
+        "text": "Para no perder la cabeza, Loki dijo que el cuello no entraba en el trato. Y el enano le *cosió* la boca.",
+        "bild": "a dwarf sewing shut the lips of a red-haired trickster in a dark hall"
+      }
     ],
     "frage": "¿Loki ganó o perdió con esa apuesta?",
-    "hashtags": ["#mjolnir", "#loki"]
+    "hashtags": [
+      "#mjolnir",
+      "#loki"
+    ]
   }
 }

@@ -324,8 +324,10 @@ FIGUREN = [
                   "iron war hammer"),
     (r"\bgods\b|\baesir\b|\bæsir\b", "the Norse gods: dignified warriors and nobles in Viking Age clothes, cloaks "
                                       "and tunics, human-sized with noble human faces"),
-    (r"\bodin\b|\bodín\b", "Odin: old Norse god with a grey beard, only one eye, a wide-brimmed hat and a long "
-                           "dark blue cloak, holding a spear"),
+    (r"\bodin\b|\bodín\b", "Odin: old Norse god with a long grey beard, a black leather eye patch over his left "
+                           "eye (he has only one eye), a battered grey wide-brimmed wanderer's felt hat with a "
+                           "rounded crown and soft drooping brim (European traveller's hat, not conical, not a "
+                           "straw hat), a long dark blue cloak, holding a spear"),
     (r"\bloki\b", "Loki: slender, clean-shaven trickster god with dark red hair and a sly smile"),
     (r"\bfreyja\b|\bfreya\b", "Freyja: Norse goddess with long golden hair, a cloak of falcon feathers and a "
                               "golden necklace"),
@@ -333,7 +335,9 @@ FIGUREN = [
     (r"\btyr\b|\btýr\b", "Tyr: stern Norse war god with a sword, his right hand missing"),
     (r"\bbaldr\b|\bbalder\b", "Baldr: young fair-haired god surrounded by soft light"),
     (r"\bheimdall", "Heimdall: armoured watchman god holding a long curved horn, standing at a rainbow bridge"),
-    (r"\bfenrir\b|\bfenris\b", "Fenrir: an enormous grey wolf with glowing yellow eyes"),
+    (r"\bfenrir\b|\bfenris\b|\bwolf\b|\bwolves\b", "the wolf: an enormous grey wolf with glowing yellow eyes, "
+                                                    "a real wolf on four legs with paws, never standing upright, "
+                                                    "never holding anything"),
     (r"midgard serpent|world serpent|j[öo]rmungand", "the Midgard Serpent: a colossal sea serpent rising out of a "
                                                     "stormy sea"),
     (r"\bsleipnir\b", "Sleipnir: Odin's grey horse with eight legs, seen from the side at a distance"),
