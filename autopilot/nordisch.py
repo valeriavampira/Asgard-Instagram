@@ -322,6 +322,8 @@ def farblook(bild):
 FIGUREN = [
     (r"\bthor\b", "Thor: muscular red-bearded Norse god in a simple tunic and iron belt, holding a short-handled "
                   "iron war hammer"),
+    (r"\bgods\b|\baesir\b|\bæsir\b", "the Norse gods: dignified warriors and nobles in Viking Age clothes, cloaks "
+                                      "and tunics, human-sized with noble human faces"),
     (r"\bodin\b|\bodín\b", "Odin: old Norse god with a grey beard, only one eye, a wide-brimmed hat and a long "
                            "dark blue cloak, holding a spear"),
     (r"\bloki\b", "Loki: slender, clean-shaven trickster god with dark red hair and a sly smile"),
@@ -357,7 +359,7 @@ FIGUREN = [
     (r"thjazi|[þt]jazi", "Thjazi: a giant in the shape of an enormous eagle"),
     (r"hrungnir", "Hrungnir: a giant whose head and heart are made of stone"),
     (r"surtr?\b", "Surtr: a colossal fire giant with a flaming sword"),
-    (r"\bgiants?\b|j[öo]tun", "a jötunn: a huge, rough frost giant with a long beard, in furs"),
+    (r"\bgiants?\b(?!\s+(wolf|serpent|snake|eagle|ash|tree|cat|horse|hammer))|j[öo]tun", "a jötunn: a huge, rough frost giant with a long beard, in furs"),
     (r"\bdwarf|\bdwarves|\bdwarfs|andvari|alv[íi]ss", "a dwarf: short, stocky bearded smith in a leather apron "
                                                    "in an underground forge"),
     (r"mj[öo]lnir|\bhammer\b", "Mjölnir: a short-handled iron war hammer with a heavy square head"),

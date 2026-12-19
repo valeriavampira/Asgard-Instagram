@@ -26,8 +26,9 @@ Set "ok": false ONLY for clear, clearly visible defects:
 - deformed bodies: extra or missing arms, legs, hands or heads, merged figures, distorted or melted faces,
   wrong number of eyes (a god with one eye is correct only for Odin)
 - modern objects (cars, phones, power lines, modern buildings or clothes)
-- the main subject of the scene is clearly missing (e.g. no wolf in a scene about a wolf)
-Artistic style, darkness, small imperfections and missing side details are fine."""
+- the main subject of the scene is completely missing (e.g. no wolf at all in a scene about a wolf)
+Do NOT judge mythological accuracy, size, colours, clothing details, number of side figures or whether a
+figure "looks like" a specific god. Artistic style, darkness and small imperfections are fine."""
 
 _tot = set()  # Modelle, die in diesem Lauf nicht antworten
 
