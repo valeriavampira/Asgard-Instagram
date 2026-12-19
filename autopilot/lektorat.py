@@ -90,12 +90,37 @@ def frage_probleme(frage):
     if len(f.split()) > 9:
         p.append("frage has more than 8 words")
     if not re.search(r"\so\s|\su\s", f):
-        p.append('frage must be an either/or question with "o" (e.g. "¿Castigo justo o venganza cruel?")')
+        p.append('frage must be an either/or question with "o"')
+    if _normal(f) in {_normal(b) for b in BEISPIELFRAGEN}:
+        p.append("frage copies an example. Write a NEW either/or question about what happens in THIS story")
     return p
+
+
+BEISPIELFRAGEN = ["¿Castigo justo o venganza cruel?", "¿Loki era genio o traidor?", "¿Vos le habrías abierto la puerta?"]
+
+
+ERKLAEREN = re.compile(r"es una leyenda|es una tradici[oó]n|son una leyenda|se remonta|nombre descriptivo|"
+                       r"tiene un nombre|seg[uú]n la tradici[oó]n|la leyenda (de|dice)", re.I)
+BILD_SCHRIFT = re.compile(r"\b(sign|signs|signpost|book|books|scroll|letter|letters|runes?|inscription|map|"
+                          r"banner|plaque|name ?tag|label|text|writing|written)\b", re.I)
 
 
 def probleme(skript, eintrag, namen=()):
     p = []
+    for i, s in enumerate(skript["szenen"], 1):
+        if ERKLAEREN.search(s["text"]):
+            p.append(f"Scene {i} explains the legend from outside instead of telling what happens. Rewrite it "
+                     "as an event in the story")
+    bilder = [("hook", skript["hook"]["bild"])] + [(f"scene {i}", x["bild"]) for i, x in enumerate(skript["szenen"], 1)]
+    for wo, b in bilder:
+        if BILD_SCHRIFT.search(b):
+            p.append(f'The "bild" of {wo} contains something with writing ({BILD_SCHRIFT.search(b).group(0)}). '
+                     "Rewrite that bild as a different moment of the scene without any signs, books or writing")
+    texte = " ".join(x for _, x in _teile(skript)).replace("*", "")
+    if re.search(r"\blos yule\b", texte, re.I):
+        p.append('Do not write "los Yule": say "los muchachos de Navidad"')
+    if re.search(r"\bsiglo\s+\d", texte, re.I):
+        p.append("Write centuries in Roman numerals (siglo XVII, not siglo 17)")
     falsch = falsche_woerter(skript, namen)
     if falsch:
         p.append("These words are not correct Spanish (typos, invented words or anglicisms): "
@@ -104,6 +129,9 @@ def probleme(skript, eintrag, namen=()):
         p.append("The hook must be about the MAIN character of this story and name them: "
                  + " or ".join(figuren(eintrag)) + ". Do not open with a side character or another story")
     p += frage_probleme(skript.get("frage", ""))
+    inhalt = {w for w in re.findall(r"\w{4,}", _normal(" ".join(x["text"] for x in skript["szenen"])))}
+    if not set(re.findall(r"\w{4,}", _normal(skript.get("frage", "")))) & inhalt:
+        p.append("frage must mention a character, object or event from the scenes (e.g. a name)")
     return p
 
 
@@ -118,14 +146,17 @@ You get a Reel script (JSON) that retells a Norse myth. Improve it and answer ON
    facts, no summaries like "Esta es la historia de...". Every scene ONE vivid sentence of 12 to 18 words.
 3. hook.text: ONE sentence of 6 to 14 words about the MAIN character ({figuren}) that makes people curious:
    a concrete, surprising detail from THIS story, not a summary and not a question.
-   Good examples: "Thor se despertó y su martillo ya no estaba." /
-   "Grýla bajaba de la montaña con una bolsa vacía... y hambre."
+   (Style only, do not copy: "Thor se despertó y su martillo ya no estaba.")
 4. "frage": a short either/or question (max 8 words) about a decision, a character or the moral of THIS
-   story, that anyone can answer after watching. Examples: "¿Castigo justo o venganza cruel?",
-   "¿Loki era genio o traidor?", "¿Vos le habrías abierto la puerta?". Never a question that makes no sense
-   or needs knowledge the Reel did not give.
+   story, that anyone can answer after watching. It names a character or thing from the story. Style only,
+   never copy: "¿Loki era genio o traidor?". It must fit what actually happens (no "venganza" if nobody
+   takes revenge). Never a question that makes no sense or needs knowledge the Reel did not give.
+6. Tell EVENTS, never explain from outside ("es una leyenda", "es una tradición", "se remonta al siglo",
+   "cada uno tiene un nombre" are forbidden). Groups by their Spanish name ("los muchachos de Navidad",
+   never "los Yule"). Centuries in Roman numerals.
 5. Do NOT add facts, names, numbers or events that are not already in the script. Keep exactly one *keyword*
-   in asterisks per scene, keep the number of scenes, and do not change any "bild" value.
+   in asterisks per scene, keep the number of scenes, and do not change any "bild" value unless a problem
+   below asks you to.
 {probleme}"""
 
 
@@ -154,9 +185,10 @@ def lektorieren(skript, eintrag, quelltext, chat, modelle, faktencheck=None, nam
             if len(neu["szenen"]) != soll:
                 offen = [f"Keep exactly {soll} scenes"] + offen
                 continue
-            for alt, n in zip(bestes["szenen"], neu["szenen"]):  # Bilder bleiben wie geprüft
-                n["bild"] = alt["bild"]
-            neu["hook"]["bild"] = bestes["hook"]["bild"]
+            # Bilder bleiben wie geprüft, außer eine Beschreibung mit Schrift wurde ersetzt
+            for alt, n in zip([bestes["hook"]] + bestes["szenen"], [neu["hook"]] + neu["szenen"]):
+                if not (BILD_SCHRIFT.search(alt["bild"]) and n.get("bild") and not BILD_SCHRIFT.search(n["bild"])):
+                    n["bild"] = alt["bild"]
             if faktencheck and quelltext:
                 falsch = faktencheck(neu, quelltext, chat, modell)
                 nummern = {int(m) for m in re.findall(r"^Szene (\d+):", "\n".join(falsch), re.MULTILINE)}

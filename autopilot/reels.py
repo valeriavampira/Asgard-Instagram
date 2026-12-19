@@ -110,9 +110,15 @@ def _gepruefter_versuch(bild_quelle, voll, szene, nr, budget):
     sonst das Bild mit den wenigsten Fehlern."""
     from . import bildpruefung
 
-    bestes, bestes_n = None, 99
+    bestes, bestes_n, fehler = None, 99, []
     for versuch in range(3):
-        bild = bild_quelle(voll if versuch == 0 else voll + ", anatomically correct, clean, simple composition")
+        if versuch == 0:
+            prompt = voll
+        else:  # beim neuen Versuch genau das vermeiden, was bemängelt wurde
+            prompt = voll + ", anatomically correct, clean, simple composition"
+            if any(re.search(r"text|letter|sign|writ|book|watermark|signature", f, re.I) for f in fehler):
+                prompt += ", absolutely no signs, no books, no writing, no letters anywhere"
+        bild = bild_quelle(prompt)
         if bild is None:
             return bestes
         ok, fehler = bildpruefung.pruefen(bild, szene)

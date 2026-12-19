@@ -21,7 +21,8 @@ FRAGE = """You check an AI-generated image for an Instagram Reel about Norse myt
 Intended scene: {szene}
 Look closely. Answer ONLY with JSON: {{"ok": true or false, "fehler": ["short description per defect"]}}
 Set "ok": false ONLY for clear, clearly visible defects:
-- readable text, letters, numbers, signatures or watermarks
+- ANY text, letters, scribbles that look like writing, signs or boards with words, open books with writing,
+  numbers, signatures or watermarks (also small ones in a corner)
 - deformed bodies: extra or missing arms, legs, hands or heads, merged figures, distorted or melted faces,
   wrong number of eyes (a god with one eye is correct only for Odin)
 - modern objects (cars, phones, power lines, modern buildings or clothes)

@@ -184,8 +184,14 @@ ERZAEHLEN = """How to tell it:
 - The MAIN character is {figur}. The hook names them and shows a concrete, surprising detail from this story.
   Side characters from other stories (e.g. the Yule Cat in a story about Grýla) do not go in the hook.
 - "frage": a short either/or question (max 8 words) about a decision, a character or the moral of THIS story,
-  e.g. "¿Castigo justo o venganza cruel?" - it must make sense to anyone who just watched the Reel.
-- "bild": every image description names the setting and era ("Viking Age Iceland", "Asgard, Norse myth"),
+  naming a character or thing from it. It must fit what really happens and make sense to anyone who just
+  watched the Reel.
+- Write the story as EVENTS that happen, with the characters acting (who does what, then what happens).
+  Never explain the legend from outside: no sentences like "es una leyenda", "es una tradición",
+  "se remonta al siglo...", "cada uno tiene un nombre". Use the usual Spanish names for groups
+  ("los muchachos de Navidad", never "los Yule"). Centuries in Roman numerals (siglo XVII).
+- "bild": NEVER signs, books, scrolls, letters, runes, maps or anything with writing in the image.
+  Every image description names the setting and era ("Viking Age Iceland", "Asgard, Norse myth"),
   describes each figure fully (age, hair, clothes) the same way in every scene, and shows ONE clear moment
   of the scene. Creatures and gods look as the myth describes them.
 """
@@ -218,7 +224,9 @@ def _herkunft_text(skript):
 # Erstes Bild des Reels: das Titelbild des englischen Wikipedia-Artikels, wenn es frei lizenziert auf
 # Wikimedia Commons liegt (meist Gemälde und Buchillustrationen aus dem 19. Jahrhundert, gemeinfrei).
 # Ein echtes Kunstwerk hat keine KI-Fehler; die Quelle kommt in die Caption.
-FREI = re.compile(r"public domain|\bpd\b|cc0|cc[ -]by", re.I)
+# Nur gemeinfreie Werke (alte Gemälde und Buchillustrationen). CC-BY-Dateien sind fast immer moderne Fotos
+# (z.B. eine Grýla-Figur am Flughafen), die nicht zum gemalten Look passen.
+FREI = re.compile(r"public domain|\bpd\b|cc0", re.I)
 NICHT_FREI = re.compile(r"fair use|non-free|copyrighted", re.I)
 BILDBREITE = 1600
 
