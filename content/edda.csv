@@ -5,38 +5,39 @@
 # capitulos = capítulos en números romanos (p. ej. XLV-XLVII) | foco = qué parte contar (en inglés, para la IA)
 # wikipedia = artículo de Wikipedia en inglés si la fuente original no se puede leer
 # meses = solo en estos meses (12 = diciembre) | clave = palabra que tiene que estar en el texto (control)
-id;titulo;fuente;url;capitulos;foco;wikipedia;meses;clave
-yule-lads;Los 13 muchachos de Navidad de Islandia;el folclore islandés;;;the thirteen Yule Lads of Iceland, their mother Grýla and the pranks each one plays in the nights before Christmas;Yule Lads;12;Gryla/Yule
-yule-cat;El gato de Navidad de Islandia;el folclore islandés;;;the Icelandic Yule Cat and why people got new clothes before Christmas;Yule Cat;12;cat
-yule;El origen nórdico de Yule;la tradición germánica y nórdica;;;the pre-Christian Germanic midwinter feast Yule, its link to Odin and the Wild Hunt, and the customs that survive today;Yule;12,1;Yule
-fenrir;Cómo los dioses encadenaron a Fenrir;la Edda prosaica (Gylfaginning XXXIV);gylfaginning;XXXIV;how the gods raised the wolf Fenrir, the fetters Leyding, Dromi and Gleipnir, and how Tyr lost his hand;Fenrir;;Fenri
-thrym;Thor vestido de novia;la Edda poética (Þrymskviða);poema:thrymskvitha;;;Þrymskviða;;Thrym
-cabras-thor;Las cabras mágicas de Thor;la Edda prosaica (Gylfaginning XXI y XLIV);gylfaginning;XXI,XLIV;Thor's two goats and his chariot, how he slaughtered and ate them and brought them back to life with his hammer, and the farmer's son who broke a leg bone;Tanngrisnir and Tanngnjóstr;;goat
-utgarda;Thor en el castillo de Útgarda-Loki;la Edda prosaica (Gylfaginning XLV-XLVII);gylfaginning;XLV-XLVII;Thor's journey to Utgarda-Loki, the contests in his hall and the truth Utgarda-Loki reveals at the end;Útgarða-Loki;;Loki
-sleipnir;El gigante constructor y el nacimiento de Sleipnir;la Edda prosaica (Gylfaginning XLII);gylfaginning;XLII;;Sleipnir;;Sleipnir
-skoll-hati;Los lobos que persiguen al sol y a la luna;la Edda prosaica (Gylfaginning XII);gylfaginning;XII;the wolves that chase the sun and the moon and what will happen when they catch them;Sköll;;wolf
-baldr;La muerte de Baldr;la Edda prosaica (Gylfaginning XLIX);gylfaginning;XLIX;Baldr's dreams, Frigg's oaths, the mistletoe, Höd's throw, the funeral ship and Hermód's ride to Hel;Baldr;;Baldr
-gatos-freya;Freya y su carro tirado por gatos;la Edda prosaica (Gylfaginning XXIV);gylfaginning;XXIV;Freyja, her hall, her chariot drawn by two cats and her tears of gold;Freyja;;cat
-cuervos;Huginn y Muninn, los cuervos de Odín;la Edda prosaica (Gylfaginning XXXVIII);gylfaginning;XXXVIII;Odin's two ravens Huginn and Muninn and his two wolves;Huginn and Muninn;;Hugin
-ojo-odin;Por qué Odín tiene un solo ojo;la Edda prosaica (Gylfaginning XV);gylfaginning;XV;Mímir's well under the root of Yggdrasil and the eye Odin gave as a pledge to drink from it;Mímir;;Mim
-pesca;Thor sale a pescar a la Serpiente de Midgard;la Edda prosaica (Gylfaginning XLVIII);gylfaginning;XLVIII;;Hymiskviða;;Serpent
-idunn;Idunn y las manzanas de la juventud;la Edda prosaica (Skáldskaparmál I);skaldskaparmal;I;only the story of Idunn and her apples: the giant Thjazi, Loki's deal, the gods growing old and how Loki brought Idunn back;Iðunn;;Idun
-castigo-loki;El castigo de Loki;la Edda prosaica (Gylfaginning L);gylfaginning;L;;Loki;;Loki
-hrungnir;Thor contra el gigante Hrungnir;la Edda prosaica (Skáldskaparmál XVII);skaldskaparmal;XVII;;Hrungnir;;Hrungn
-yggdrasil;Yggdrasil, el árbol del mundo;la Edda prosaica (Gylfaginning XV-XVI);gylfaginning;XV-XVI;the world tree Yggdrasil, its three roots and wells, the Norns and the animals that live in it;Yggdrasil;;Yggdrasil
-creacion;Ymir y el nacimiento del mundo;la Edda prosaica (Gylfaginning V-VIII);gylfaginning;V-VIII;Ginnungagap, the giant Ymir, the cow Audhumla and how Odin and his brothers made the world from Ymir's body;Ymir;;Ymir
-ragnarok;El Ragnarök, el destino de los dioses;la Edda prosaica (Gylfaginning LI);gylfaginning;LI;;Ragnarök;;Surt
-hidromiel;El hidromiel de la poesía;la Edda prosaica (Skáldskaparmál I);skaldskaparmal;I;only the story of the mead of poetry: Kvasir, the dwarves, the giant Suttung and how Odin won the mead;Poetic mead;;Kvasir
-skadi;Skadi elige marido por los pies;la Edda prosaica (Skáldskaparmál I);skaldskaparmal;I;only the story of Skadi: her father Thjazi's death, how she chose a husband by his feet and how Loki made her laugh;Skaði;;Skad
-heimdall;Heimdall, el guardián del puente del arcoíris;la Edda prosaica (Gylfaginning XXVII);gylfaginning;XXVII;;Heimdallr;;Heimdal
-alviss;Thor y el enano Alvíss;la Edda poética (Alvíssmál);poema:alvissmol;;how Thor kept the dwarf Alvíss talking all night until the sunrise turned him to stone;Alvíssmál;;Alvis
-hijos-loki;Los tres hijos monstruosos de Loki;la Edda prosaica (Gylfaginning XXXIV);gylfaginning;XXXIV;only Loki's three children: Fenrir, the Midgard Serpent and Hel, and what Odin did with each of them;Hel (mythological being);;Hel
-askr-embla;Askr y Embla, los primeros humanos;la Edda prosaica (Gylfaginning IX);gylfaginning;IX;;Ask and Embla;;Embla
-hymir;Thor y el caldero del gigante Hymir;la Edda poética (Hymiskviða);poema:hymiskvitha;;;Hymiskviða;;Hymir
-geirrod;Thor en la casa del gigante Geirröd;la Edda prosaica (Skáldskaparmál XVIII);skaldskaparmal;XVIII;;Geirröðr;;Geirr
-andvari;El oro maldito de Andvari;la Edda prosaica (Skáldskaparmál XXXIX);skaldskaparmal;XXXIX;the otter's ransom: Loki catches the dwarf Andvari, takes his gold and the ring, and Andvari's curse;Andvari;;Andvar
-grotti;El molino mágico Grotti;la Edda prosaica (Skáldskaparmál XLII);skaldskaparmal;XLII;the mill Grotti, the giantesses Fenja and Menja and how the sea became salty;Grottasöngr;;Fenja
-baldrs-draumar;Los sueños de Baldr;la Edda poética (Baldrs draumar);poema:baldrs-draumar;;;Baldrs draumar;;Baldr
-skirnir;Frey, Gerd y la espada perdida;la Edda poética (Skírnismál);poema:skirnismol;;how Frey fell in love with Gerd and gave away his sword to win her;Skírnismál;;Frey
-renacer;El mundo después del Ragnarök;la Edda prosaica (Gylfaginning LII-LIII);gylfaginning;LII-LIII;;Ragnarök;;Baldr
-sif-mjolnir;El cabello de Sif y la forja de Mjölnir;la Edda prosaica (Skáldskaparmál XXXV);skaldskaparmal;XXXV;how Loki cut off Sif's hair and the dwarves forged the gods' treasures, among them Mjölnir;Sif;;Sif
+# figura = personaje principal: el gancho (hook) tiene que nombrar a uno de ellos (separados con /)
+id;titulo;fuente;url;capitulos;foco;wikipedia;meses;clave;figura
+yule-lads;Los 13 muchachos de Navidad de Islandia;el folclore islandés;;;one story about Grýla: the troll woman who comes down from the mountains before Christmas with her sack looking for naughty children, her lazy husband and her thirteen sons the Yule Lads and some of their pranks;Yule Lads;12;Gryla/Yule;Grýla/muchachos/Yule
+yule-cat;El gato de Navidad de Islandia;el folclore islandés;;;the Icelandic Yule Cat and why people got new clothes before Christmas;Yule Cat;12;cat;gato
+yule;El origen nórdico de Yule;la tradición germánica y nórdica;;;the pre-Christian Germanic midwinter feast Yule, its link to Odin and the Wild Hunt, and the customs that survive today;Yule;12,1;Yule;Yule/Odín
+fenrir;Cómo los dioses encadenaron a Fenrir;la Edda prosaica (Gylfaginning XXXIV);gylfaginning;XXXIV;how the gods raised the wolf Fenrir, the fetters Leyding, Dromi and Gleipnir, and how Tyr lost his hand;Fenrir;;Fenri;Fenrir
+thrym;Thor vestido de novia;la Edda poética (Þrymskviða);poema:thrymskvitha;;;Þrymskviða;;Thrym;Thor/Thrym
+cabras-thor;Las cabras mágicas de Thor;la Edda prosaica (Gylfaginning XXI y XLIV);gylfaginning;XXI,XLIV;Thor's two goats and his chariot, how he slaughtered and ate them and brought them back to life with his hammer, and the farmer's son who broke a leg bone;Tanngrisnir and Tanngnjóstr;;goat;Thor/cabras
+utgarda;Thor en el castillo de Útgarda-Loki;la Edda prosaica (Gylfaginning XLV-XLVII);gylfaginning;XLV-XLVII;Thor's journey to Utgarda-Loki, the contests in his hall and the truth Utgarda-Loki reveals at the end;Útgarða-Loki;;Loki;Thor/Útgarda
+sleipnir;El gigante constructor y el nacimiento de Sleipnir;la Edda prosaica (Gylfaginning XLII);gylfaginning;XLII;;Sleipnir;;Sleipnir;Sleipnir/gigante/Loki
+skoll-hati;Los lobos que persiguen al sol y a la luna;la Edda prosaica (Gylfaginning XII);gylfaginning;XII;the wolves that chase the sun and the moon and what will happen when they catch them;Sköll;;wolf;lobos/Sköll/Hati
+baldr;La muerte de Baldr;la Edda prosaica (Gylfaginning XLIX);gylfaginning;XLIX;Baldr's dreams, Frigg's oaths, the mistletoe, Höd's throw, the funeral ship and Hermód's ride to Hel;Baldr;;Baldr;Baldr
+gatos-freya;Freya y su carro tirado por gatos;la Edda prosaica (Gylfaginning XXIV);gylfaginning;XXIV;Freyja, her hall, her chariot drawn by two cats and her tears of gold;Freyja;;cat;Freya
+cuervos;Huginn y Muninn, los cuervos de Odín;la Edda prosaica (Gylfaginning XXXVIII);gylfaginning;XXXVIII;Odin's two ravens Huginn and Muninn and his two wolves;Huginn and Muninn;;Hugin;Huginn/Muninn/cuervos
+ojo-odin;Por qué Odín tiene un solo ojo;la Edda prosaica (Gylfaginning XV);gylfaginning;XV;Mímir's well under the root of Yggdrasil and the eye Odin gave as a pledge to drink from it;Mímir;;Mim;Odín
+pesca;Thor sale a pescar a la Serpiente de Midgard;la Edda prosaica (Gylfaginning XLVIII);gylfaginning;XLVIII;;Hymiskviða;;Serpent;Thor/Serpiente
+idunn;Idunn y las manzanas de la juventud;la Edda prosaica (Skáldskaparmál I);skaldskaparmal;I;only the story of Idunn and her apples: the giant Thjazi, Loki's deal, the gods growing old and how Loki brought Idunn back;Iðunn;;Idun;Idunn/manzanas
+castigo-loki;El castigo de Loki;la Edda prosaica (Gylfaginning L);gylfaginning;L;;Loki;;Loki;Loki
+hrungnir;Thor contra el gigante Hrungnir;la Edda prosaica (Skáldskaparmál XVII);skaldskaparmal;XVII;;Hrungnir;;Hrungn;Thor/Hrungnir
+yggdrasil;Yggdrasil, el árbol del mundo;la Edda prosaica (Gylfaginning XV-XVI);gylfaginning;XV-XVI;the world tree Yggdrasil, its three roots and wells, the Norns and the animals that live in it;Yggdrasil;;Yggdrasil;Yggdrasil
+creacion;Ymir y el nacimiento del mundo;la Edda prosaica (Gylfaginning V-VIII);gylfaginning;V-VIII;Ginnungagap, the giant Ymir, the cow Audhumla and how Odin and his brothers made the world from Ymir's body;Ymir;;Ymir;Ymir
+ragnarok;El Ragnarök, el destino de los dioses;la Edda prosaica (Gylfaginning LI);gylfaginning;LI;;Ragnarök;;Surt;Ragnarök/dioses
+hidromiel;El hidromiel de la poesía;la Edda prosaica (Skáldskaparmál I);skaldskaparmal;I;only the story of the mead of poetry: Kvasir, the dwarves, the giant Suttung and how Odin won the mead;Poetic mead;;Kvasir;hidromiel/Kvasir/Odín
+skadi;Skadi elige marido por los pies;la Edda prosaica (Skáldskaparmál I);skaldskaparmal;I;only the story of Skadi: her father Thjazi's death, how she chose a husband by his feet and how Loki made her laugh;Skaði;;Skad;Skadi
+heimdall;Heimdall, el guardián del puente del arcoíris;la Edda prosaica (Gylfaginning XXVII);gylfaginning;XXVII;;Heimdallr;;Heimdal;Heimdall
+alviss;Thor y el enano Alvíss;la Edda poética (Alvíssmál);poema:alvissmol;;how Thor kept the dwarf Alvíss talking all night until the sunrise turned him to stone;Alvíssmál;;Alvis;Alvíss/Thor
+hijos-loki;Los tres hijos monstruosos de Loki;la Edda prosaica (Gylfaginning XXXIV);gylfaginning;XXXIV;only Loki's three children: Fenrir, the Midgard Serpent and Hel, and what Odin did with each of them;Hel (mythological being);;Hel;Loki/hijos
+askr-embla;Askr y Embla, los primeros humanos;la Edda prosaica (Gylfaginning IX);gylfaginning;IX;;Ask and Embla;;Embla;Askr/Embla
+hymir;Thor y el caldero del gigante Hymir;la Edda poética (Hymiskviða);poema:hymiskvitha;;;Hymiskviða;;Hymir;Thor/Hymir
+geirrod;Thor en la casa del gigante Geirröd;la Edda prosaica (Skáldskaparmál XVIII);skaldskaparmal;XVIII;;Geirröðr;;Geirr;Thor/Geirröd
+andvari;El oro maldito de Andvari;la Edda prosaica (Skáldskaparmál XXXIX);skaldskaparmal;XXXIX;the otter's ransom: Loki catches the dwarf Andvari, takes his gold and the ring, and Andvari's curse;Andvari;;Andvar;Andvari/oro/anillo
+grotti;El molino mágico Grotti;la Edda prosaica (Skáldskaparmál XLII);skaldskaparmal;XLII;the mill Grotti, the giantesses Fenja and Menja and how the sea became salty;Grottasöngr;;Fenja;Grotti/molino/Fenja/Menja
+baldrs-draumar;Los sueños de Baldr;la Edda poética (Baldrs draumar);poema:baldrs-draumar;;;Baldrs draumar;;Baldr;Baldr/Odín
+skirnir;Frey, Gerd y la espada perdida;la Edda poética (Skírnismál);poema:skirnismol;;how Frey fell in love with Gerd and gave away his sword to win her;Skírnismál;;Frey;Frey/Gerd
+renacer;El mundo después del Ragnarök;la Edda prosaica (Gylfaginning LII-LIII);gylfaginning;LII-LIII;;Ragnarök;;Baldr;Ragnarök/mundo/Baldr
+sif-mjolnir;El cabello de Sif y la forja de Mjölnir;la Edda prosaica (Skáldskaparmál XXXV);skaldskaparmal;XXXV;how Loki cut off Sif's hair and the dwarves forged the gods' treasures, among them Mjölnir;Sif;;Sif;Sif/Loki/Mjölnir

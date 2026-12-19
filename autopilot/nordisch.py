@@ -171,7 +171,28 @@ def auftrag(eintrag, art="edda"):
     if art == "edda":
         kopf += ("The source is an old English translation with footnotes and verse. Ignore footnotes, page "
                  "numbers and scholarly remarks; tell only the story itself.\n")
+    figur = " / ".join(w for w in (eintrag.get("figura") or "").split("/") if w.strip())
+    kopf += ERZAEHLEN.replace("{figur}", figur or "the main character")
     return kopf
+
+
+# Wie bei den Grusel-Reels: Mini-Geschichte statt Faktenliste, Hook mit konkretem Detail, Entweder-oder-Frage.
+ERZAEHLEN = """How to tell it:
+- A gripping MINI STORY, not a list of facts: start in the middle of the action, every scene follows from the
+  one before and raises the tension, the last scene brings the outcome or the twist. Never open with
+  "Esta es la historia de..." or a summary.
+- The MAIN character is {figur}. The hook names them and shows a concrete, surprising detail from this story.
+  Side characters from other stories (e.g. the Yule Cat in a story about Grýla) do not go in the hook.
+- "frage": a short either/or question (max 8 words) about a decision, a character or the moral of THIS story,
+  e.g. "¿Castigo justo o venganza cruel?" - it must make sense to anyone who just watched the Reel.
+- "bild": every image description names the setting and era ("Viking Age Iceland", "Asgard, Norse myth"),
+  describes each figure fully (age, hair, clothes) the same way in every scene, and shows ONE clear moment
+  of the scene. Creatures and gods look as the myth describes them.
+"""
+
+# Namen, die die Rechtschreibprüfung nicht als Fehler melden soll (auch klein geschrieben)
+NAMEN = ["jotun", "jötunn", "mjölnir", "mjolnir", "gungnir", "gleipnir", "draupnir", "bifröst", "bifrost",
+         "seiðr", "seidr", "jól", "jól", "yule", "ragnarök", "ragnarok"]
 
 
 def herkunft(skript):
@@ -314,18 +335,39 @@ FIGUREN = [
     (r"\bvalkyries?\b", "a valkyrie: woman warrior in a mail shirt and helmet, riding through the clouds"),
     (r"\bymir\b", "Ymir: a primeval giant made of ice and frost"),
     (r"\bhel\b", "Hel: pale stern goddess of the underworld, one half of her face in deep shadow"),
-    (r"yule lads?|j[óo]lasvein", "the Yule Lads: mischievous, scruffy Icelandic troll-like men in old wool clothes"),
+    (r"gr[ýy]la", "Grýla: a huge, ugly old troll woman with wild grey hair, hooked nose and ragged dark clothes, "
+                  "carrying an empty sack, in a snowy Icelandic mountain landscape"),
+    (r"lepp?al[úu]ð|leppaludi", "Leppalúði: Grýla's lazy, scruffy troll husband sitting in a dark cave"),
+    (r"yule lads?|j[óo]lasvein", "the Yule Lads: mischievous, scruffy Icelandic troll-like men in old wool clothes, "
+                                 "long beards, sneaking around turf farmhouses at night"),
+    (r"\bsif\b", "Sif: Norse goddess with very long shining golden hair"),
+    (r"\bfreyr?\b|\bfrey\b", "Frey: handsome Norse god with blond hair in a green cloak"),
+    (r"i[ðd]unn|idun", "Idunn: young Norse goddess with long brown hair carrying a basket of golden apples"),
+    (r"ska[ðd]i", "Skadi: Norse giantess huntress in furs with a bow, on skis in snowy mountains"),
+    (r"thjazi|[þt]jazi", "Thjazi: a giant in the shape of an enormous eagle"),
+    (r"hrungnir", "Hrungnir: a giant whose head and heart are made of stone"),
+    (r"surtr?\b", "Surtr: a colossal fire giant with a flaming sword"),
+    (r"\bgiants?\b|j[öo]tun", "a jötunn: a huge, rough frost giant with a long beard, in furs"),
+    (r"\bdwarf|\bdwarves|\bdwarfs|andvari|alv[íi]ss", "a dwarf: short, stocky bearded smith in a leather apron "
+                                                   "in an underground forge"),
+    (r"mj[öo]lnir|\bhammer\b", "Mjölnir: a short-handled iron war hammer with a heavy square head"),
+    (r"gleipnir", "Gleipnir: a thin, silky ribbon that shines softly"),
+    (r"sk[öo]ll|\bhati\b", "two huge grey wolves chasing the sun and the moon across the sky"),
+    (r"\bhymir\b", "Hymir: a grim frost giant with a frozen beard"),
+    (r"\bmistletoe\b", "a small sprig of mistletoe"),
     (r"yule cat|j[óo]lak[öo]tt", "the Yule Cat: a huge black cat with glowing eyes prowling through snowy "
                                  "Icelandic farmland"),
 ]
 # Bildaufbau, bei dem die Bild-KI am wenigsten Fehler macht (Hände, Gesichter, Menschenmengen)
 AUFBAU = ("wide cinematic composition, figures small or seen from behind, coherent anatomy, "
-          "natural proportions, sharp focus")
+          "natural proportions, correct number of arms, legs and eyes, sharp focus")
+EPOCHE = "Norse mythology, Viking Age Scandinavia"
 
 
 def bild_prompt(prompt, stil):
     """Ergänzt die Bildbeschreibung um die Merkmale der genannten Figuren (höchstens 3) und den Bildaufbau."""
     klein = _normal(prompt)
     zusatz = [text for muster, text in FIGUREN if re.search(_normal(muster), klein)][:3]
-    teile = [prompt.rstrip(". ")] + zusatz + [stil, AUFBAU, "vertical 9:16, no text"]
+    epoche = [] if re.search(r"viking|norse|iceland|asgard|scandinavi", klein + _normal(" ".join(zusatz))) else [EPOCHE]
+    teile = [prompt.rstrip(". ")] + zusatz + epoche + [stil, AUFBAU, "vertical 9:16, no text, no letters"]
     return ", ".join(x for x in teile if x)

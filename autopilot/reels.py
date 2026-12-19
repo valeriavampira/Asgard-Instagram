@@ -105,6 +105,30 @@ def sprechen_mit_ersatz(teile, sprecher, arbeit):
         return _sprechen(teile, sprecher_modul.ersatz(sprecher.tempo, sprecher.stimmung), arbeit)
 
 
+def _gepruefter_versuch(bild_quelle, voll, szene, nr, budget):
+    """Bild erzeugen und prüfen (bildpruefung.py). Bei deutlichen Fehlern neu erzeugen, höchstens 3 Versuche;
+    sonst das Bild mit den wenigsten Fehlern."""
+    from . import bildpruefung
+
+    bestes, bestes_n = None, 99
+    for versuch in range(3):
+        bild = bild_quelle(voll if versuch == 0 else voll + ", anatomically correct, clean, simple composition")
+        if bild is None:
+            return bestes
+        ok, fehler = bildpruefung.pruefen(bild, szene)
+        if ok:
+            if versuch:
+                print(t(f"  Bild {nr + 1}: Versuch {versuch + 1} ok", f"  Image {nr + 1}: attempt {versuch + 1} ok"))
+            return bild
+        print(t(f"  Bild {nr + 1} verworfen: ", f"  Image {nr + 1} rejected: ") + "; ".join(fehler)[:200])
+        if len(fehler) < bestes_n:
+            bestes, bestes_n = bild, len(fehler)
+        if budget["neu"] <= 0:
+            break
+        budget["neu"] -= 1
+    return bestes
+
+
 def geschichten_reel(cfg, skript, ziel, musik=None, sprecher=None, bild_quelle=None, zufall=random):
     """Baut das Reel. Gibt (dauer, titelbild_jpg, bildquellen) zurück."""
     g = cfg["geschichten"]
@@ -115,6 +139,7 @@ def geschichten_reel(cfg, skript, ziel, musik=None, sprecher=None, bild_quelle=N
         prompts = [skript["hook"]["bild"]] + [s["bild"] for s in skript["szenen"]]
         bilder, quellen = [], []
         edda = skript.get("quelle_art") == "edda"
+        budget = {"neu": 8}  # höchstens 8 zusätzliche Bilder pro Reel, wenn die Prüfung Fehler findet
         if edda:
             from . import nordisch
         for i, prompt in enumerate(prompts):
@@ -132,8 +157,8 @@ def geschichten_reel(cfg, skript, ziel, musik=None, sprecher=None, bild_quelle=N
                 except Exception as exc:
                     print(t(f"Echtes Titelbild nicht ladbar ({type(exc).__name__}), nehme KI-Bild.",
                             f"Real cover image not loadable ({type(exc).__name__}), using an AI image."))
-            if edda:  # Figuren so malen, wie die Edda sie beschreibt
-                bild = bild_quelle(nordisch.bild_prompt(prompt, stil))
+            if edda:  # Figuren so malen, wie die Edda sie beschreibt, und jedes Bild prüfen
+                bild = _gepruefter_versuch(bild_quelle, nordisch.bild_prompt(prompt, stil), prompt, i, budget)
             else:
                 bild = bild_quelle(f"{prompt}, {stil}, vertical 9:16, no text")
             if bild is None:

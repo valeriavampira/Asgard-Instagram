@@ -963,6 +963,26 @@ def _eigene_quellen(g, verlauf, chat=None):
                       "No Reel could be written from your own sources right now. The next run tries again."))
 
 
+def _edda_lektorat(g, skript, eintrag, quelltext, chat=None):
+    """Spanisches Lektorat (Rechtschreibung, Hook zur Hauptfigur, Entweder-oder-Frage), siehe lektorat.py."""
+    from . import lektorat, nordisch
+
+    if chat is None:
+        if g["text_ki"] == "claude":
+            modelle, chat = ["claude"], lambda n, _m: _claude_chat(n)
+        else:
+            modelle, chat = textmodelle(), _cf_oder_pollinations
+    else:
+        modelle = ["test"]
+    try:
+        return lektorat.lektorieren(skript, eintrag, quelltext, chat, modelle, faktencheck, nordisch.NAMEN)
+    except KitFehler:
+        raise
+    except Exception as exc:  # noqa: BLE001 - Lektorat ist eine Verbesserung, kein Muss
+        print(f"  Lektorat: {type(exc).__name__}: {exc}"[:200])
+        return skript, lektorat.probleme(skript, eintrag, nordisch.NAMEN)
+
+
 def _edda(g, verlauf, chat=None):
     """Feste Geschichtenliste aus content/edda.csv mit Originaltext (siehe nordisch.py)."""
     from . import nordisch
@@ -978,6 +998,11 @@ def _edda(g, verlauf, chat=None):
         skript, grund = skript_schreiben(g, eintrag["titulo"], nordisch.auftrag(eintrag, art) + "\n" + text, chat,
                                          quelle="nacherzaehlung_text")
         if skript:
+            skript, offen = _edda_lektorat(g, skript, eintrag, text)
+            if any("not correct Spanish" in x or "MAIN character" in x for x in offen):
+                print(f"- {eintrag['titulo']}: " + t("Lektorat nicht bestanden", "proofreading failed")
+                      + f" ({'; '.join(offen)[:200]})")
+                continue
             skript.update(quelle_art="edda", quelle=eintrag.get("fuente", ""), titel=skript.get("titel") or
                           eintrag["titulo"], merken=[f"edda:{eintrag['id']}"], quelle_projekt=art,
                           quelle_artikel=eintrag.get("wikipedia_titel", ""),
