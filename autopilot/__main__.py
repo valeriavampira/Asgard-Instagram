@@ -671,8 +671,19 @@ def lauf(aktion, bereitstellen=None):
     jetzt = _jetzt(cfg)
     haupt = haupt_heute(cfg, jetzt)
     nur_story = aktion == "jetzt-story-posten"
+    freigabe_fehler = 0
     if aktion == "automatisch":
+        from . import freigabe
+
+        if freigabe.eingerichtet() and cfg["plan"]["reel"]["aktiv"]:
+            # Reel und Story laufen über die Freigabe per Telegram
+            try:
+                freigabe_fehler = freigabe_lauf(cfg, bereitstellen)
+            finally:
+                verlauf = inhalte.verlauf_laden()
         typen = inhalte.faellig(cfg, verlauf, _jetzt(cfg))
+        if freigabe.eingerichtet() and cfg["plan"]["reel"]["aktiv"]:
+            typen = [x for x in typen if x not in ("reel", "story")]
         token = (not instagram.ist_systemnutzer_token(os.environ.get("IG_ACCESS_TOKEN", "").strip())
                  and inhalte.token_faellig(verlauf, _jetzt(cfg).date()))
         inhalte.verlauf_speichern(verlauf)
@@ -687,7 +698,7 @@ def lauf(aktion, bereitstellen=None):
         print(t("Gerade ist nichts dran. Der nächste Lauf prüft in einer Stunde wieder.",
                 "Nothing is due right now. The next run checks again in an hour."))
         verlauf_sichern()
-        return 0
+        return freigabe_fehler
 
     fehler = 0
     try:
@@ -720,7 +731,124 @@ def lauf(aktion, bereitstellen=None):
             token_erneuern(cfg)
     finally:
         verlauf_sichern()
-    return fehler
+    return fehler or freigabe_fehler
+
+
+def freigabe_lauf(cfg, bereitstellen):
+    """Reel per Telegram freigeben lassen (siehe freigabe.py). Gibt 1 bei Fehler zurück, sonst 0."""
+    import secrets
+
+    from . import freigabe as fg
+
+    tg = fg.Telegram()
+    verlauf = inhalte.verlauf_laden()
+    jetzt = _jetzt(cfg)
+    zeit = fg.postzeit(cfg, jetzt)
+    heute = jetzt.date().isoformat()
+    if zeit is None or verlauf.get("zuletzt", {}).get("reel") == heute or jetzt < zeit - fg.VORLAUF:
+        return 0
+    st = verlauf.get("freigabe") if (verlauf.get("freigabe") or {}).get("datum") == heute else {}
+
+    def speichern():
+        verlauf["freigabe"] = st
+        inhalte.verlauf_speichern(verlauf)
+
+    def vorbereiten():
+        nonlocal st
+        for datei in os.listdir(AUSGABE) if os.path.isdir(AUSGABE) else []:
+            os.remove(os.path.join(AUSGABE, datei))
+        mit_profil(cfg, verlauf)
+        posts = {"reel": erstellen(cfg, "reel", verlauf)}
+        if cfg["plan"]["story"]["aktiv"]:
+            posts["story"] = erstellen(cfg, "story", verlauf)
+        bereitstellen()
+        schluessel = secrets.token_hex(4)
+        nachricht = tg.video(os.path.join(ROOT, posts["reel"]["datei"]), fg.beschriftung(posts["reel"], zeit),
+                             schluessel)
+        st = {"datum": heute, "status": "wartet", "schluessel": schluessel, "nachricht": nachricht["message_id"],
+              "posts": posts}
+        speichern()
+        print(t("Reel per Telegram zur Freigabe geschickt.", "Reel sent via Telegram for approval."))
+
+    def veroeffentlichen():
+        for typ in ("reel", "story"):
+            if typ in st["posts"]:
+                _schreiben(st["posts"][typ])
+        speichern()
+        posten(cfg, "reel")
+        if "story" in st["posts"]:
+            posten(cfg, "story")
+        frisch = inhalte.verlauf_laden()
+        verlauf.clear()
+        verlauf.update(frisch)
+        st["status"] = "gepostet"
+        speichern()
+        tg.text(t("✅ Das Reel ist online.", "✅ The Reel is live."))
+
+    try:
+        if not st and jetzt < zeit:
+            vorbereiten()
+        while st:
+            jetzt = _jetzt(cfg)
+            rest = fg.WARTEN_BIS - (time.time() - fg.START)
+            if st["status"] == "frei" and jetzt >= zeit:
+                veroeffentlichen()
+                break
+            if st["status"] != "wartet" and st["status"] != "frei":
+                break
+            if st["status"] == "wartet" and jetzt >= zeit:
+                st["status"] = "verpasst"
+                speichern()
+                tg.knoepfe_weg(st["nachricht"])
+                tg.text(t("⏰ Keine Freigabe bis zur Postzeit: heute wird nichts gepostet.",
+                          "⏰ No approval by posting time: nothing is posted today."))
+                break
+            if rest <= 0:
+                break
+            if st["status"] == "frei":
+                bis = (zeit - jetzt).total_seconds()
+                if bis > rest:
+                    break  # ein späterer Lauf postet
+                time.sleep(max(1, bis + 5))
+                continue
+            for update_id, daten, cb in tg.klicks(verlauf.get("telegram_offset"), warten=int(min(50, max(1, rest)))):
+                verlauf["telegram_offset"] = update_id + 1
+                aktion, _, schluessel = daten.partition(":")
+                if schluessel != st.get("schluessel") or st["status"] != "wartet":
+                    if cb:
+                        tg.antworten(cb, t("Dieses Reel ist nicht mehr aktuell.", "This Reel is no longer current."))
+                    continue
+                tg.knoepfe_weg(st["nachricht"])
+                if aktion == fg.POSTEN:
+                    st["status"] = "frei"
+                    tg.antworten(cb, t(f"Wird um {zeit:%H:%M} gepostet ✅", f"Will be posted at {zeit:%H:%M} ✅"))
+                    tg.text(t(f"✅ Freigegeben. Das Reel geht um {zeit:%H:%M} online.",
+                              f"✅ Approved. The Reel goes live at {zeit:%H:%M}."))
+                elif aktion == fg.SKIP:
+                    st["status"] = "skip"
+                    tg.antworten(cb, t("Übersprungen ⏭", "Skipped ⏭"))
+                    tg.text(t("⏭ Heute wird nichts gepostet. Die Geschichte kommt später dran.",
+                              "⏭ Nothing is posted today. The story comes up later."))
+                elif aktion == fg.NEU:
+                    tg.antworten(cb, t("Neues Reel wird erstellt 🔄", "Creating a new Reel 🔄"))
+                    tg.text(t("🔄 Ich erstelle ein neues Reel mit einer anderen Geschichte, das dauert ein paar "
+                              "Minuten.", "🔄 Creating a new Reel with another story, this takes a few minutes."))
+                    alte = (st.get("posts", {}).get("reel") or {}).get("merken") or []
+                    verlauf["wiki_abgelehnt"] = (verlauf.get("wiki_abgelehnt", []) + alte)[-500:]
+                    if _jetzt(cfg) < zeit:
+                        vorbereiten()
+                        continue
+                speichern()
+            speichern()
+    except Exception as exc:  # noqa: BLE001 - Fehler melden, nichts posten
+        print(f"::error::{exc}")
+        _zusammenfassung(f"❌ Telegram: {exc}")
+        try:
+            tg.text(t(f"❌ Fehler bei der Freigabe: {exc}", f"❌ Approval error: {exc}")[:500])
+        except Exception:  # noqa: BLE001
+            pass
+        return 1
+    return 0
 
 
 def main(argv=None):
