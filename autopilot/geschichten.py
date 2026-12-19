@@ -991,6 +991,14 @@ def _edda(g, verlauf, chat=None):
     benutzt = set(verlauf.get("wiki_benutzt", []))
     abgelehnt = set(verlauf.get("wiki_abgelehnt", []))
     for eintrag in nordisch.reihenfolge(eintraege, benutzt, abgelehnt)[:3]:
+        fertig = nordisch.guion(eintrag)
+        if fertig:  # von Hand nach der Edda geschrieben: wird genau so verwendet
+            skript = aufraeumen(fertig)
+            skript.update(quelle_art="edda", quelle=eintrag.get("fuente", ""), titel=skript["titel"],
+                          merken=[f"edda:{eintrag['id']}"], quelle_projekt="edda", quelle_artikel="",
+                          wiki_bild=eintrag.get("wikipedia", ""))
+            print(f"+ {eintrag['titulo']} ({eintrag.get('fuente', '')}): " + t("fertiges Skript", "hand-written script"))
+            return skript
         text, art = nordisch.originaltext(eintrag)
         if not text:
             print(f"- {eintrag['titulo']}: " + t("kein Quelltext erreichbar", "no source text reachable"))

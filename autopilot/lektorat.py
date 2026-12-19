@@ -24,7 +24,7 @@ _dict = None
 ERLAUBT = {"ogresa", "ogro", "ogros", "jotun", "jotnar", "ases", "vanir", "aesir", "valquiria", "valquirias",
            "hidromiel", "einherjar", "berserker", "berserkers", "vikingo", "vikingos", "runa", "runas",
            "skald", "skalds", "escaldo", "escaldos", "contámelo", "contámela", "seguinos", "mirá", "fijate", "troll", "trolls", "trol",
-           "troles"}
+           "troles", "potrillo", "potrillos", "tirándole", "tirándoles"}
 
 
 def _normal(text):
@@ -58,7 +58,7 @@ def falsche_woerter(skript, namen=()):
     namen = {_normal(n) for n in namen}
     falsch = []
     for _, text in _teile(skript):
-        for wort in re.findall(r"[A-Za-zÁÉÍÓÚÜÑáéíóúüñÞþÐðÆæÖöÝý]+", text.replace("*", "")):
+        for wort in re.findall(r"[A-Za-zÁÉÍÓÚÜÑáéíóúüñÞþÐðÆæÖöÝýŒœØø]+", text.replace("*", "")):
             if wort[0].isupper() or len(wort) < 3:
                 continue
             n = _normal(wort)

@@ -383,3 +383,53 @@ def bild_prompt(prompt, stil):
     epoche = [] if re.search(r"viking|norse|iceland|asgard|scandinavi", klein + _normal(" ".join(zusatz))) else [EPOCHE]
     teile = [prompt.rstrip(". ")] + zusatz + epoche + [stil, AUFBAU, "vertical 9:16, no text, no letters"]
     return ", ".join(x for x in teile if x)
+
+
+# ---------------------------------------------------------------- Aussprache (spanische Stimme)
+
+# Die spanische Stimme liest nordische Namen sonst falsch (z.B. "Tyr" Buchstabe für Buchstabe,
+# "Thor" mit englischem th, "Hel" wie "el"). Nur der gesprochene Text wird angepasst, nicht der im Bild.
+AUSSPRACHE = {
+    "Tyr": "Tir", "Týr": "Tir", "Thor": "Tor", "Thrym": "Trim", "Thjazi": "Tiasi", "Thjálfi": "Tiálfi",
+    "Mjölnir": "Miólnir", "Jörmungandr": "Iórmungand", "Yggdrasil": "Ígdrasil", "Heimdall": "Jéimdal",
+    "Hel": "Jel", "Höd": "Jod", "Hœnir": "Jénir", "Hymir": "Jímir", "Hrungnir": "Rúngnir",
+    "Hreidmar": "Réidmar", "Huginn": "Júguin", "Muninn": "Múnin", "Hlidskjalf": "Lídskialf", "Hati": "Jati",
+    "Sköll": "Skol", "Gleipnir": "Gléipnir", "Sleipnir": "Sléipnir", "Ragnarök": "Ragnarok", "Ymir": "Ímir",
+    "Skadi": "Scadi", "Skírnir": "Squírnir", "Skrýmir": "Scrímir", "Freya": "Fréia", "Freyja": "Fréia",
+    "Frey": "Frei", "Sigyn": "Síguin", "Njord": "Niord", "Idunn": "Ídun", "Röskva": "Róskva",
+    "Gjallarhorn": "Iálarjorn", "Himinbjörg": "Íminbiorg", "Bifröst": "Bífrost", "Jötunheim": "Iótunjeim",
+    "Niflheim": "Nífljeim", "Muspelheim": "Múspeljeim", "Hermod": "Jérmod", "Hringhorni": "Ringjorni",
+    "Ginnungagap": "Guínungagap", "Grýla": "Grila", "Gunnlöd": "Gúnlod", "Gullfaxi": "Gúlfaxi",
+    "Geirröd": "Guéirrod", "Mýsing": "Mísing", "Menja": "Menia", "Lífthrasir": "Líftrasir",
+    "Leyding": "Léiding", "Nídhögg": "Nídjog", "Ratatösk": "Ratatosk", "Hugi": "Júgui", "Logi": "Lógui",
+    "Geri": "Gueri", "Tanngrisnir": "Tangrísnir", "Tanngnjóstr": "Tangniostr", "Fródi": "Fródi",
+    "Útgarda-Loki": "Útgarda Loki", "Alvíss": "Álvis", "Angrboda": "Ángrboda", "Svadilfari": "Svádilfari",
+}
+_AUSSPRACHE_RE = re.compile(r"(?<![\wÀ-ÿ])(" + "|".join(sorted(map(re.escape, AUSSPRACHE), key=len, reverse=True))
+                            + r")(?![\wÀ-ÿ])")
+
+
+def aussprechen(text):
+    return _AUSSPRACHE_RE.sub(lambda m: AUSSPRACHE[m.group(1)], text)
+
+
+# ---------------------------------------------------------------- Handgeschriebene Skripte
+
+GUIONES = os.path.join(INHALTE, "edda_guiones.json")
+
+
+def guion(eintrag):
+    """Fertiges, von Hand nach der Edda geschriebenes Skript (content/edda_guiones.json) oder None."""
+    import json
+
+    try:
+        with open(GUIONES, encoding="utf-8") as f:
+            alle = json.load(f)
+    except (OSError, ValueError):
+        return None
+    g = alle.get(eintrag["id"])
+    if not g:
+        return None
+    return {"geeignet": True, "titel": g.get("titulo") or eintrag["titulo"],
+            "hook": dict(g["hook"]), "szenen": [dict(s) for s in g["szenen"]], "frage": g["frage"],
+            "hashtags": list(g.get("hashtags") or [])}

@@ -82,7 +82,12 @@ def _sprechen(teile, sprecher, arbeit):
     for i, teil in enumerate(teile):
         if sprecher:
             wav = os.path.join(arbeit, f"stimme_{i}.wav")
-            d = sprecher.sprechen(teil.get("sprechen", teil["text"]), wav) + PAUSE
+            gesagt = teil.get("sprechen", teil["text"])
+            if ES:  # nordische Namen richtig aussprechen (z.B. "Tyr" -> "Tir")
+                from . import nordisch
+
+                gesagt = nordisch.aussprechen(gesagt)
+            d = sprecher.sprechen(gesagt, wav) + PAUSE
             stimmen.append(wav)
         else:
             d = lesezeit(teil["text"])
