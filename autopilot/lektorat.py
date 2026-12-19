@@ -129,7 +129,7 @@ def probleme(skript, eintrag, namen=()):
         p.append("The hook must be about the MAIN character of this story and name them: "
                  + " or ".join(figuren(eintrag)) + ". Do not open with a side character or another story")
     p += frage_probleme(skript.get("frage", ""))
-    inhalt = {w for w in re.findall(r"\w{4,}", _normal(" ".join(x["text"] for x in skript["szenen"])))}
+    inhalt = {w for w in re.findall(r"\w{4,}", _normal(" ".join([skript["hook"]["text"]] + [x["text"] for x in skript["szenen"]])))}
     if not set(re.findall(r"\w{4,}", _normal(skript.get("frage", "")))) & inhalt:
         p.append("frage must mention a character, object or event from the scenes (e.g. a name)")
     return p
