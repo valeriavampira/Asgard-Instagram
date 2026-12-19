@@ -338,8 +338,10 @@ FIGUREN = [
     (r"\bravens?\b|huginn|muninn", "two black ravens"),
     (r"yggdrasil", "Yggdrasil: a colossal ash tree whose branches reach into the sky and whose roots go deep "
                    "into the earth"),
-    (r"\bgoats?\b", "goats: two large grey billy goats with curved horns"),
-    (r"\bcats?\b", "cats: two large grey Norwegian forest cats"),
+    (r"(thor|chariot|tanngrisnir|tanngnjostr).*\bgoats?\b|\bgoats?\b.*(thor|chariot)",
+     "Thor's goats: two large grey billy goats with curved horns"),
+    (r"(freyj?a|chariot).*\bcats?\b|\bcats?\b.*(freyj?a|chariot)",
+     "Freyja's cats: two large grey Norwegian forest cats pulling a chariot"),
     (r"\bvalkyries?\b", "a valkyrie: woman warrior in a mail shirt and helmet, riding through the clouds"),
     (r"\bymir\b", "Ymir: a primeval giant made of ice and frost"),
     (r"\bhel\b", "Hel: pale stern goddess of the underworld, one half of her face in deep shadow"),

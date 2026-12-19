@@ -23,7 +23,8 @@ _dict = None
 # Wörter, die im Wörterbuch fehlen, aber hier richtig sind (Kleinschreibung, ohne Akzente verglichen)
 ERLAUBT = {"ogresa", "ogro", "ogros", "jotun", "jotnar", "ases", "vanir", "aesir", "valquiria", "valquirias",
            "hidromiel", "einherjar", "berserker", "berserkers", "vikingo", "vikingos", "runa", "runas",
-           "skald", "skalds", "escaldo", "escaldos", "contámelo", "contámela", "seguinos", "mirá", "fijate"}
+           "skald", "skalds", "escaldo", "escaldos", "contámelo", "contámela", "seguinos", "mirá", "fijate", "troll", "trolls", "trol",
+           "troles"}
 
 
 def _normal(text):
@@ -100,7 +101,8 @@ BEISPIELFRAGEN = ["¿Castigo justo o venganza cruel?", "¿Loki era genio o traid
 
 
 ERKLAEREN = re.compile(r"es una leyenda|es una tradici[oó]n|son una leyenda|se remonta|nombre descriptivo|"
-                       r"tiene un nombre|seg[uú]n la tradici[oó]n|la leyenda (de|dice)", re.I)
+                       r"tiene un nombre|seg[uú]n la tradici[oó]n|la leyenda (de|dice)|escribi[oó] sobre|se convirti[oó] en parte|"
+                       r"es una parte importante|hoy en d[ií]a|en la actualidad", re.I)
 BILD_SCHRIFT = re.compile(r"\b(sign|signs|signpost|book|books|scroll|letter|letters|runes?|inscription|map|"
                           r"banner|plaque|name ?tag|label|text|writing|written)\b", re.I)
 
