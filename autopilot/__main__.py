@@ -535,6 +535,14 @@ def vorschau(cfg, sprecher_fabrik=None):
                            "  ⚠️ Some AI images were missing and were replaced by colour gradients."))
     _zusammenfassung("\n".join(teile))
     print("\n".join(teile))
+    if os.environ.get("GITHUB_ACTIONS"):
+        try:  # zusätzlich im Branch "vorschau" ablegen: dort ansehen, ohne die ZIP herunterzuladen
+            medien_bereitstellen("vorschau", "\n".join(teile) + "\n")
+            repo = os.environ.get("GITHUB_REPOSITORY", "")
+            print(t(f"Auch hier: https://github.com/{repo}/tree/vorschau", f"Also here: https://github.com/{repo}/tree/vorschau"))
+        except Exception as exc:  # noqa: BLE001 - die Vorschau gibt es trotzdem unter Artifacts
+            print(t(f"Branch vorschau nicht aktualisiert ({type(exc).__name__})",
+                    f"Branch vorschau not updated ({type(exc).__name__})"))
 
 
 # ---------------------------------------------------------------- git
@@ -543,9 +551,10 @@ def _git(*args, cwd=ROOT, check=True):
     return subprocess.run(["git", *args], cwd=cwd, check=check, capture_output=True, text=True)
 
 
-def medien_bereitstellen():
+def medien_bereitstellen(zweig="media", text=None):
     """Legt die fertigen Dateien in den Branch "media", den Instagram öffentlich abrufen kann.
-    Der Branch wird jedes Mal ersetzt, damit das Repository klein bleibt."""
+    Der Branch wird jedes Mal ersetzt, damit das Repository klein bleibt.
+    zweig="vorschau": die Vorschau zum Ansehen im Repository (ohne Artifacts herunterzuladen)."""
     repo, token = os.environ.get("GITHUB_REPOSITORY"), os.environ.get("GITHUB_TOKEN")
     if not repo or not token:
         raise KitFehler(t("GITHUB_REPOSITORY/GITHUB_TOKEN fehlen (läuft das außerhalb von GitHub?).",
@@ -554,12 +563,16 @@ def medien_bereitstellen():
     for datei in os.listdir(AUSGABE):
         if datei.lower().endswith((".jpg", ".mp4", ".m4a")):
             shutil.copy(os.path.join(AUSGABE, datei), ordner)
+    if text:
+        with open(os.path.join(ordner, "README.md"), "w", encoding="utf-8") as f:
+            f.write(text)
     wer = ["-c", "user.name=autopilot", "-c", "user.email=autopilot@users.noreply.github.com"]
-    _git("init", "-q", "-b", "media", cwd=ordner)
+    _git("init", "-q", "-b", zweig, cwd=ordner)
     _git(*wer, "add", "-A", cwd=ordner)
-    _git(*wer, "commit", "-qm", "Medien", cwd=ordner)
-    _git("push", "-qf", f"https://x-access-token:{token}@github.com/{repo}.git", "media", cwd=ordner)
-    time.sleep(20)  # bis die Dateien öffentlich abrufbar sind
+    _git(*wer, "commit", "-qm", "Vorschau" if zweig == "vorschau" else "Medien", cwd=ordner)
+    _git("push", "-qf", f"https://x-access-token:{token}@github.com/{repo}.git", zweig, cwd=ordner)
+    if zweig == "media":
+        time.sleep(20)  # bis die Dateien öffentlich abrufbar sind
 
 
 def verlauf_sichern():
