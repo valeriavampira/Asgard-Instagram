@@ -359,8 +359,11 @@ FIGUREN = [
     (r"thjazi|[þt]jazi", "Thjazi: a giant in the shape of an enormous eagle"),
     (r"hrungnir", "Hrungnir: a giant whose head and heart are made of stone"),
     (r"surtr?\b", "Surtr: a colossal fire giant with a flaming sword"),
-    (r"\bgiants?\b(?!\s+(wolf|serpent|snake|eagle|ash|tree|cat|horse|hammer))|j[öo]tun", "a jötunn: a huge, rough frost giant with a long beard, in furs"),
-    (r"\bdwarf|\bdwarves|\bdwarfs|andvari|alv[íi]ss", "a dwarf: short, stocky bearded smith in a leather apron "
+    # "giant" nur als Wesen ("a frost giant", "the giant laughs"), nicht als Adjektiv ("a giant chain")
+    (r"\bgiants\b|\bgiant\b(?=\s*(?:[,.;]|$|\s(?:with|in|on|at|who|is|was|named|called|standing|sitting|"
+     r"walking|holding|from|and|laughing|shouting|towering|falling)\b))|j[öo]tun", "a jötunn: a huge, rough frost giant with a long beard, in furs"),
+    (r"\bdwarf|\bdwarves|\bdwarfs|andvari|alv[íi]ss", "a dwarf: a very short, stocky bearded smith, only half "
+                                                   "the height of a man, in a leather apron, face visible, "
                                                    "in an underground forge"),
     (r"mj[öo]lnir|\bhammer\b", "Mjölnir: a short-handled iron war hammer with a heavy square head"),
     (r"gleipnir", "Gleipnir: a thin, silky ribbon that shines softly"),
