@@ -630,6 +630,16 @@ def lauf(aktion, bereitstellen=None):
         return kit_aktualisieren()
     if aktion == "setup-pruefen":
         ergebnis = pruefen()
+        from . import freigabe
+
+        if freigabe.eingerichtet():  # Telegram-Bot testen
+            try:
+                freigabe.Telegram().text(t("✅ Der Bot ist verbunden. Vor jedem Reel kommt hier die Freigabe.",
+                                           "✅ The bot is connected. Before each Reel the approval arrives here."))
+                print(t("✅ Telegram: Testnachricht gesendet", "✅ Telegram: test message sent"))
+            except Exception as exc:  # noqa: BLE001
+                print(f"::error::Telegram: {exc}"[:300])
+                ergebnis = False
         verlauf_sichern()
         return 0 if ergebnis else 1
     cfg = laden()
