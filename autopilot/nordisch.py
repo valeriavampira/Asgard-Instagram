@@ -381,6 +381,9 @@ def bild_prompt(prompt, stil):
     klein = _normal(prompt)
     zusatz = [text for muster, text in FIGUREN if re.search(_normal(muster), klein)][:3]
     epoche = [] if re.search(r"viking|norse|iceland|asgard|scandinavi", klein + _normal(" ".join(zusatz))) else [EPOCHE]
+    if re.search(r"\bhalls?\b|throne|asgard|valhalla|palace|castle|tower", klein):
+        # sonst malt die Bild-KI gotische Kathedralen mit Spitzbogenfenstern
+        epoche.append("Viking Age wooden longhouse architecture with carved beams, no gothic arches")
     teile = [prompt.rstrip(". ")] + zusatz + epoche + [stil, AUFBAU, "vertical 9:16, no text, no letters"]
     return ", ".join(x for x in teile if x)
 
