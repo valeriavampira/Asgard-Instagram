@@ -110,14 +110,16 @@ def sprechen_mit_ersatz(teile, sprecher, arbeit):
         return _sprechen(teile, sprecher_modul.ersatz(sprecher.tempo, sprecher.stimmung), arbeit)
 
 
-def _gepruefter_versuch(bild_quelle, voll, szene, nr, budget, pflicht=""):
+def _gepruefter_versuch(bild_quelle, voll, szene, nr, budget, pflicht="", einfach=None):
     """Bild erzeugen und prüfen (bildpruefung.py). Bei deutlichen Fehlern neu erzeugen, höchstens 3 Versuche;
     sonst das Bild mit den wenigsten Fehlern."""
     from . import bildpruefung
 
     bestes, bestes_n, fehler = None, 99, []
     for versuch in range(3):
-        if versuch == 0:
+        if versuch == 2 and einfach:  # letzter Versuch: einfachere Szene, die die Bild-KI sicher kann
+            voll, szene, pflicht = einfach, einfach, ""
+        if versuch == 0 or (versuch == 2 and einfach):
             prompt = voll
         else:  # beim neuen Versuch genau das vermeiden, was bemängelt wurde
             prompt = voll + ", anatomically correct, clean, simple composition"
@@ -170,8 +172,10 @@ def geschichten_reel(cfg, skript, ziel, musik=None, sprecher=None, bild_quelle=N
                             f"Real cover image not loadable ({type(exc).__name__}), using an AI image."))
             if edda:  # Figuren so malen, wie die Edda sie beschreibt, und jedes Bild prüfen
                 teil = skript["hook"] if i == 0 else skript["szenen"][i - 1]
+                einfach = teil.get("bild_einfach")
                 bild = _gepruefter_versuch(bild_quelle, nordisch.bild_prompt(prompt, stil), prompt, i, budget,
-                                           teil.get("pruefen", ""))
+                                           teil.get("pruefen", ""),
+                                           nordisch.bild_prompt(einfach, stil) if einfach else None)
             else:
                 bild = bild_quelle(f"{prompt}, {stil}, vertical 9:16, no text")
             if bild is None:

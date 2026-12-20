@@ -990,7 +990,11 @@ def _edda(g, verlauf, chat=None):
     eintraege = nordisch.laden()
     benutzt = set(verlauf.get("wiki_benutzt", []))
     abgelehnt = set(verlauf.get("wiki_abgelehnt", []))
-    for eintrag in nordisch.reihenfolge(eintraege, benutzt, abgelehnt)[:3]:
+    reihe = nordisch.reihenfolge(eintraege, benutzt, abgelehnt)[:3]
+    wunsch = os.environ.get("KIT_GESCHICHTE", "").strip()
+    if wunsch and os.environ.get("KIT_VORSCHAU"):  # Vorschau einer bestimmten Geschichte
+        reihe = [e for e in eintraege if e["id"] == wunsch] or reihe
+    for eintrag in reihe:
         fertig = nordisch.guion(eintrag)
         if fertig:  # von Hand nach der Edda geschrieben: wird genau so verwendet
             skript = aufraeumen(fertig)

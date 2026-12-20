@@ -512,6 +512,7 @@ def pruefen():
 # ---------------------------------------------------------------- vorschau
 
 def vorschau(cfg, sprecher_fabrik=None):
+    os.environ["KIT_VORSCHAU"] = "1"
     verlauf = inhalte.verlauf_laden()  # wird NICHT gespeichert
     mit_profil(cfg, verlauf)
     typen = [x for x in ("bild", "reel") if cfg["plan"][x]["aktiv"]] + ["story"]

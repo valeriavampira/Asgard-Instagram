@@ -17,25 +17,29 @@ MODELLE = [
     "@cf/mistralai/mistral-small-3.1-24b-instruct",
     "@cf/google/gemma-3-12b-it",
 ]
-FRAGE = """You check an AI-generated image for an Instagram Reel about Norse mythology.
+FRAGE = """You are a strict quality inspector for AI-generated images in an Instagram Reel about Norse myths.
 Intended scene: {szene}
-Look closely. Answer ONLY with JSON: {{"ok": true or false, "fehler": ["short description per defect"]}}
-Set "ok": false ONLY for clear, clearly visible defects:
-- ANY text, letters, scribbles that look like writing, signs or boards with words, open books with writing,
-  numbers, signatures or watermarks (also small ones in a corner)
-- deformed bodies: count the legs of every animal (a wolf has exactly 4) and the arms and legs of every
-  person; extra or missing arms, legs, paws, hands or heads, merged figures or animals, people or creatures
-  whose face is missing, blank or melted, extra fingers, wrong number of eyes (one eye is correct only for
-  Odin, one hand only for Tyr after he lost it)
-- modern objects (cars, phones, power lines, modern buildings or clothes)
-- the main subject of the scene is completely missing (e.g. no wolf at all in a scene about a wolf)
-- an important detail is clearly wrong: an animal standing upright like a human or holding an object with
-  its paws, Odin with two visible eyes, an object in a clearly different place than described
 {pflicht}
-Apart from the points above (and anything under "THIS MUST BE VISIBLE"), do NOT judge mythological
-accuracy, setting (wooden or golden hall, island or shore), age or size of a figure, colours, clothing,
-missing side details, number of side figures or whether a figure "looks like" a god. Simple Viking Age tools,
-anvils, pots and buckles are NOT modern. Artistic style, darkness and small imperfections are fine."""
+Inspect the image slowly, figure by figure. Then answer ONLY with this JSON:
+{{"tiere": [{{"art": "wolf", "beine": 4}}],
+  "personen": [{{"gesicht_ok": true, "arme": 2, "beine": 2}}],
+  "schrift": false,
+  "modern": false,
+  "pflicht_erfuellt": true,
+  "fehler": ["short description per defect"]}}
+Rules for the fields:
+- "tiere": every animal you see with the number of legs you can COUNT (count each visible leg and paw;
+  if two animals overlap, count carefully which legs belong to which). Birds have 2 legs.
+- "personen": every person or creature with a human-like body: is the face well-formed (not missing, blank,
+  melted or monstrous unless the scene asks for a monster), and how many arms and legs are attached.
+- "schrift": true if there is ANY text, letters, writing-like scribbles, signature or watermark.
+- "modern": true only for clearly modern things (cars, phones, power lines, modern buildings or clothes).
+- "pflicht_erfuellt": false if the MUST point above is not clearly visible exactly as described
+  (true if there is no MUST point).
+- "fehler": also list anything that clearly contradicts the scene: an animal standing upright like a human
+  or holding something in its paws, a wolf with a man's body, a figure that should be a person shown as a
+  monster, Odin with two visible eyes, an object in a clearly different place or position than described.
+Do NOT complain about setting details, age or size of a figure, colours, clothing or artistic style."""
 
 _tot = set()  # Modelle, die in diesem Lauf nicht antworten
 
@@ -67,7 +71,7 @@ def pruefen(bild, szene, http=requests, pflicht=""):
     if not konto or not token:
         return True, []
     inhalt = [{"type": "text", "text": FRAGE.format(szene=szene[:400], pflicht=(
-        "- THIS MUST BE VISIBLE EXACTLY LIKE THIS, otherwise ok=false: " + pflicht) if pflicht else "")},
+        "MUST point (has to be visible exactly like this): " + pflicht) if pflicht else "")},
               {"type": "image_url", "image_url": {"url": "data:image/jpeg;base64," + _jpeg_base64(bild)}}]
     for modell in MODELLE:
         if modell in _tot:
@@ -82,12 +86,45 @@ def pruefen(bild, szene, http=requests, pflicht=""):
                 _tot.add(modell)
                 continue
             daten = _antwort(resp.json())
-            if not isinstance(daten, dict) or "ok" not in daten:
+            if not isinstance(daten, dict) or not ({"tiere", "fehler", "pflicht_erfuellt"} & set(daten)):
                 _tot.add(modell)
                 continue
-            fehler = [str(x) for x in daten.get("fehler") or []][:4]
-            return bool(daten["ok"]) or not fehler, fehler
+            return auswerten(daten)
         except Exception as exc:  # noqa: BLE001 - nächstes Prüfmodell
             print(f"  Bildprüfung {modell.split('/')[-1]}: {type(exc).__name__}")
             _tot.add(modell)
     return True, []
+
+
+def auswerten(daten):
+    """(ok, fehler) aus der strukturierten Antwort: Beine zählen, Gesichter, Schrift, Pflichtpunkt."""
+    fehler = [str(x) for x in daten.get("fehler") or [] if str(x).strip()][:4]
+    for tier in daten.get("tiere") or []:
+        art = str(tier.get("art", "")).lower()
+        try:
+            beine = int(tier.get("beine"))
+        except (TypeError, ValueError):
+            continue
+        soll = 2 if any(w in art for w in ("bird", "raven", "eagle", "falcon", "pájaro", "cuervo")) else 4
+        if art.startswith(("serpent", "snake", "fish", "sleipnir")) or "eight" in art:
+            continue
+        if beine and beine != soll:
+            fehler.insert(0, f"{art or 'animal'} with {beine} legs")
+    for p in daten.get("personen") or []:
+        if p.get("gesicht_ok") is False:
+            fehler.insert(0, "a face is missing or deformed")
+        for teil, soll in (("arme", 2), ("beine", 2)):
+            try:
+                n = int(p.get(teil))
+            except (TypeError, ValueError):
+                continue
+            if n > soll:
+                fehler.insert(0, f"a person with {n} {'arms' if teil == 'arme' else 'legs'}")
+    if daten.get("schrift"):
+        fehler.insert(0, "text or writing in the image")
+    if daten.get("modern"):
+        fehler.insert(0, "modern objects")
+    if daten.get("pflicht_erfuellt") is False:
+        fehler.insert(0, "the MUST point is not visible as described")
+    fehler = list(dict.fromkeys(fehler))
+    return not fehler, fehler[:5]

@@ -380,7 +380,8 @@ FIGUREN = [
                                  "Icelandic farmland"),
 ]
 # Bildaufbau, bei dem die Bild-KI am wenigsten Fehler macht (Hände, Gesichter, Menschenmengen)
-AUFBAU = ("cinematic composition, figures at medium distance with clearly visible, well-formed faces, "
+AUFBAU = ("cinematic composition, at most two main figures, clearly separated from each other, "
+          "figures at medium distance with clearly visible, well-formed faces, "
           "coherent anatomy, natural proportions, every person with two arms and two legs, every animal with "
           "four legs, sharp focus")
 EPOCHE = "Norse mythology, Viking Age Scandinavia"

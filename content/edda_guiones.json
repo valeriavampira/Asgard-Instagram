@@ -10,8 +10,9 @@
     "szenen": [
       {
         "text": "Loki tuvo tres hijos con la giganta Angrboda: la serpiente Jörmungandr, Hel y un lobo llamado *Fenrir*.",
-        "bild": "the giantess Angrboda in a dark iron forest at night with a wolf pup, a small serpent and a pale girl beside her",
-        "pruefen": "every wolf stands or lies on four legs like a real wolf, never upright like a human, never holding anything"
+        "bild": "Loki, a slender man with red hair, a sly smile and a dark green cloak, standing next to the giantess Angrboda, a tall woman with long black hair and a dark fur cloak, in a dark forest of iron-grey trees at night, both seen from the front",
+        "pruefen": "a red-haired man and a tall black-haired woman, both with normal human faces and bodies; no monsters, no animals",
+        "bild_einfach": "Loki, a slender red-haired man in a dark green cloak with a sly smile, standing alone in a dark forest at night"
       },
       {
         "text": "Las profecías avisaban que esos tres hijos traerían la ruina de los dioses, así que Odín decidió *separarlos*.",
@@ -72,12 +73,14 @@
       {
         "text": "Nadie se animó, hasta que Tyr dio un paso al frente y metió su mano derecha entre los *colmillos*.",
         "bild": "the god Tyr bravely placing his right hand between the jaws of an enormous grey wolf, seen from the side",
-        "pruefen": "a man puts his hand into the open mouth of a wolf; the wolf is on four legs"
+        "pruefen": "a man puts his hand into the open mouth of a wolf; the wolf is on four legs",
+        "bild_einfach": "close-up of a warrior's right hand reaching towards the open jaws of a huge grey wolf, dramatic light"
       },
       {
         "text": "Cuanto más tiraba Fenrir, más se apretaba la cinta. Los dioses se rieron, todos menos Tyr: el lobo le arrancó la *mano*.",
         "bild": "the huge wolf bound by a shining ribbon struggling on the ground, the god Tyr turning away holding his arm, gods in the background",
-        "pruefen": "every wolf stands or lies on four legs like a real wolf, never upright like a human, never holding anything"
+        "pruefen": "every wolf stands or lies on four legs like a real wolf, never upright like a human, never holding anything",
+        "bild_einfach": "a huge grey wolf on four legs struggling against a thin glowing ribbon wrapped around its body, on a rocky island"
       },
       {
         "text": "Ataron la cinta a una roca enorme y la hundieron en lo profundo de la tierra. Fenrir mordía y aullaba con *furia*.",
@@ -87,7 +90,8 @@
       {
         "text": "Para que no mordiera más, le clavaron una espada entre las *mandíbulas*: la punta hacia arriba, la empuñadura abajo.",
         "bild": "side view of an enormous grey wolf lying bound on dark rocks, a long sword standing vertically INSIDE his wide open mouth like a prop, the hilt resting on his lower jaw and the point pushing up against the roof of his mouth, his front paws flat on the ground, stormy sky",
-        "pruefen": "a sword is stuck vertically inside the wolf's open mouth (between the jaws); the wolf lies on all four legs and does not hold the sword with a paw"
+        "pruefen": "a sword is stuck vertically inside the wolf's open mouth (between the jaws); the wolf lies on all four legs and does not hold the sword with a paw",
+        "bild_einfach": "a huge grey wolf lying bound with a thin glowing ribbon on dark rocks, his jaws wide open, howling in pain under a stormy sky"
       },
       {
         "text": "De su boca cae tanta baba que forma un río, el *Ván*. Y ahí sigue Fenrir, atado, esperando el Ragnarök.",
@@ -114,7 +118,8 @@
       },
       {
         "text": "Loki pidió prestado el manto de plumas de Freya y voló hasta el mundo de los *gigantes*.",
-        "bild": "Loki flying in a cloak of falcon feathers over snowy mountains towards the land of the giants"
+        "bild": "Loki flying in a cloak of falcon feathers over snowy mountains towards the land of the giants",
+        "bild_einfach": "a falcon flying over snowy mountains at dusk"
       },
       {
         "text": "Ahí lo encontró al gigante Thrym, que confesó todo: había escondido el martillo ocho leguas bajo *tierra*.",
@@ -130,7 +135,9 @@
       },
       {
         "text": "Entonces Heimdall tuvo una idea: que Thor fuera disfrazado de novia, con velo, joyas y el collar de *Freya*.",
-        "bild": "the gods dressing Thor in a bridal gown and veil in a Viking hall, Thor looking deeply annoyed"
+        "bild": "the gods dressing Thor in a bridal gown and veil in a Viking hall, Thor looking deeply annoyed",
+        "bild_einfach": "Thor, a muscular red-bearded god, wearing a white bridal veil and a golden necklace, looking annoyed, in a Viking hall",
+        "pruefen": "a red-bearded muscular man wearing a bridal veil"
       },
       {
         "text": "Thor se negó, pero Loki le recordó que sin el martillo los gigantes iban a conquistar *Asgard*.",
@@ -138,7 +145,8 @@
       },
       {
         "text": "En el banquete de bodas, la novia se comió un buey entero, ocho salmones y tres barriles de *hidromiel*.",
-        "bild": "a giant wedding feast in a stone hall, a veiled bride with huge hands eating an entire roast ox, giants staring"
+        "bild": "a giant wedding feast in a stone hall, a veiled bride with huge hands eating an entire roast ox, giants staring",
+        "bild_einfach": "a veiled bride with very broad shoulders sitting at a long wooden feast table with a whole roast ox in front of her, candlelight"
       },
       {
         "text": "Thrym se asustó, pero Loki, disfrazado de doncella, le explicó que Freya llevaba ocho noches sin comer de los *nervios*.",
@@ -150,7 +158,8 @@
       },
       {
         "text": "Thor sonrió bajo el velo, agarró a Mjölnir y no dejó a un solo gigante en pie en esa *boda*.",
-        "bild": "Thor throwing off his bridal veil and raising his hammer in a giant's hall, lightning flashing"
+        "bild": "Thor throwing off his bridal veil and raising his hammer in a giant's hall, lightning flashing",
+        "bild_einfach": "Thor, a muscular red-bearded god, raising a short-handled iron war hammer in a dark hall, lightning flashing"
       }
     ],
     "frage": "¿El plan de Loki fue genial o absurdo?",

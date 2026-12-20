@@ -12,6 +12,10 @@ on:
         type: choice
         default: check-setup
         options: [check-setup, preview, voice-samples, image-styles, kit-update, post-now, post-story-now, renew-token, automatic]
+      story:
+        description: "Optional, for preview: story id from content/edda.csv (e.g. thrym)"
+        required: false
+        default: ""
 
 permissions:
   contents: write
@@ -24,6 +28,7 @@ jobs:
     timeout-minutes: 45
     env:
       KIT_SPRACHE: en
+      KIT_GESCHICHTE: ${{ inputs.story }}
       IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
       GH_TOKEN: ${{ secrets.SECRETS_WRITE_TOKEN }}
       GITHUB_TOKEN: ${{ github.token }}
