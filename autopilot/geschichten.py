@@ -990,7 +990,17 @@ def _edda(g, verlauf, chat=None):
     eintraege = nordisch.laden()
     benutzt = set(verlauf.get("wiki_benutzt", []))
     abgelehnt = set(verlauf.get("wiki_abgelehnt", []))
-    reihe = nordisch.reihenfolge(eintraege, benutzt, abgelehnt)[:3]
+    # Geschichten, die als fertiges Reel für einen späteren Tag bereitliegen (content/fertig/), nicht vorher nehmen
+    reserviert = set()
+    fertig_ordner = os.path.join(nordisch.INHALTE, "fertig")
+    for tag in os.listdir(fertig_ordner) if os.path.isdir(fertig_ordner) else []:
+        try:
+            with open(os.path.join(fertig_ordner, tag, "posts.json"), encoding="utf-8") as f:
+                reserviert |= {m.split(":", 1)[1] for m in json.load(f)["reel"].get("merken", []) if ":" in m}
+        except (OSError, ValueError, KeyError):
+            continue
+    eintraege_frei = [e for e in eintraege if e["id"] not in reserviert] or eintraege
+    reihe = nordisch.reihenfolge(eintraege_frei, benutzt, abgelehnt)[:3]
     wunsch = os.environ.get("KIT_GESCHICHTE", "").strip()
     if wunsch and os.environ.get("KIT_VORSCHAU"):  # Vorschau einer bestimmten Geschichte
         reihe = [e for e in eintraege if e["id"] == wunsch] or reihe

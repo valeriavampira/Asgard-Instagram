@@ -17,7 +17,7 @@ import time
 from datetime import datetime
 
 from . import design, inhalte, instagram, profil, reel, reels, sprueche
-from .einstellungen import AUSGABE, MEDIEN, ROOT, VERLAUF, KitFehler, laden
+from .einstellungen import AUSGABE, INHALTE, MEDIEN, ROOT, VERLAUF, KitFehler, laden
 from .sprache import EN, t
 
 AKTIONEN = ("automatisch", "setup-pruefen", "vorschau", "stimmproben", "bildstile", "kit-update", "jetzt-posten",
@@ -764,14 +764,25 @@ def freigabe_lauf(cfg, bereitstellen):
         verlauf["freigabe"] = st
         inhalte.verlauf_speichern(verlauf)
 
-    def vorbereiten():
+    def vorbereiten(fertig_erlaubt=True):
         nonlocal st
         for datei in os.listdir(AUSGABE) if os.path.isdir(AUSGABE) else []:
             os.remove(os.path.join(AUSGABE, datei))
-        mit_profil(cfg, verlauf)
-        posts = {"reel": erstellen(cfg, "reel", verlauf)}
-        if cfg["plan"]["story"]["aktiv"]:
-            posts["story"] = erstellen(cfg, "story", verlauf)
+        os.makedirs(AUSGABE, exist_ok=True)
+        # Für diesen Tag schon fertig erstelltes Reel (content/fertig/JJJJ-MM-TT/), z.B. ein Fest-Reel
+        fertig = os.path.join(INHALTE, "fertig", heute)
+        if fertig_erlaubt and os.path.isfile(os.path.join(fertig, "posts.json")):
+            with open(os.path.join(fertig, "posts.json"), encoding="utf-8") as f:
+                posts = json.load(f)
+            for datei in os.listdir(fertig):
+                if datei.lower().endswith((".mp4", ".jpg")):
+                    shutil.copy(os.path.join(fertig, datei), AUSGABE)
+            print(t(f"Fertiges Reel für heute: {posts['reel']['text'][:60]}", f"Ready-made Reel for today"))
+        else:
+            mit_profil(cfg, verlauf)
+            posts = {"reel": erstellen(cfg, "reel", verlauf)}
+            if cfg["plan"]["story"]["aktiv"]:
+                posts["story"] = erstellen(cfg, "story", verlauf)
         bereitstellen()
         schluessel = secrets.token_hex(4)
         nachricht = tg.video(os.path.join(ROOT, posts["reel"]["datei"]), fg.beschriftung(posts["reel"], zeit),
@@ -847,7 +858,7 @@ def freigabe_lauf(cfg, bereitstellen):
                     alte = (st.get("posts", {}).get("reel") or {}).get("merken") or []
                     verlauf["wiki_abgelehnt"] = (verlauf.get("wiki_abgelehnt", []) + alte)[-500:]
                     if _jetzt(cfg) < zeit:
-                        vorbereiten()
+                        vorbereiten(fertig_erlaubt=False)
                         continue
                 speichern()
             speichern()

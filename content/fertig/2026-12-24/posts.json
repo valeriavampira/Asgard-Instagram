@@ -1,0 +1,20 @@
+{
+  "reel": {
+    "typ": "reel",
+    "datei": "ausgabe/reel_20261224_yule.mp4",
+    "titelbild": "ausgabe/reel_20261224_yule_titel.jpg",
+    "text": "Mucho antes de la Navidad, los vikingos ya tenían su fiesta de invierno: el Yule.",
+    "merken": [
+      "edda:yule"
+    ],
+    "caption": "Mucho antes de la Navidad, los vikingos ya tenían su fiesta de invierno: el Yule.\n\n¿Vos brindarías por Odín o por Frey? 👇\n\nBasado en las sagas nórdicas (Heimskringla). Imágenes generadas con IA.\n\n#yule #navidad #mitologianordica #vikingos #asgard #santelmo #buenosaires",
+    "hintergrund": null
+  },
+  "story": {
+    "typ": "story",
+    "datei": "ausgabe/story_20261224_yule.jpg",
+    "caption": "",
+    "text": "Mucho antes de la Navidad, los vikingos ya tenían su fiesta de invierno: el Yule.",
+    "hintergrund": null
+  }
+}

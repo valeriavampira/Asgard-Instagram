@@ -387,10 +387,27 @@ AUFBAU = ("cinematic composition, at most two main figures, clearly separated fr
 EPOCHE = "Norse mythology, Viking Age Scandinavia"
 
 
+PERSONAJES = os.path.join(INHALTE, "personajes.json")
+
+
+def figuren():
+    """Feste Figurenblätter aus content/personajes.json (wie eine Serie: jede Figur sieht immer gleich aus).
+    Fehlt die Datei, gilt die eingebaute Liste FIGUREN."""
+    import json
+
+    try:
+        with open(PERSONAJES, encoding="utf-8") as f:
+            daten = json.load(f)
+        liste = [("|".join(p["buscar"]), p["aspecto"]) for p in daten.get("personajes", []) if p.get("aspecto")]
+        return liste or FIGUREN
+    except (OSError, ValueError, KeyError):
+        return FIGUREN
+
+
 def bild_prompt(prompt, stil):
     """Ergänzt die Bildbeschreibung um die Merkmale der genannten Figuren (höchstens 3) und den Bildaufbau."""
     klein = _normal(prompt)
-    zusatz = [text for muster, text in FIGUREN if re.search(_normal(muster), klein)][:3]
+    zusatz = [text for muster, text in figuren() if re.search(_normal(muster), klein)][:3]
     epoche = [] if re.search(r"viking|norse|iceland|asgard|scandinavi", klein + _normal(" ".join(zusatz))) else [EPOCHE]
     if re.search(r"\bhalls?\b|throne|asgard|valhalla|palace|castle|tower", klein):
         # sonst malt die Bild-KI gotische Kathedralen mit Spitzbogenfenstern
