@@ -351,6 +351,8 @@ FIGUREN = [
     (r"\bvalkyries?\b", "a valkyrie: woman warrior in a mail shirt and helmet, riding through the clouds"),
     (r"\bymir\b", "Ymir: a primeval giant made of ice and frost"),
     (r"\bhel\b", "Hel: pale stern goddess of the underworld, one half of her face in deep shadow"),
+    (r"angrbo[ðd]a", "Angrboda: a tall, gaunt giantess with long black hair, pale skin and a dark ragged fur "
+                     "cloak, a human woman's face and body (not a monster, not a werewolf)"),
     (r"gr[ýy]la", "Grýla: a huge, ugly old troll woman with wild grey hair, hooked nose and ragged dark clothes, "
                   "carrying an empty sack, in a snowy Icelandic mountain landscape"),
     (r"lepp?al[úu]ð|leppaludi", "Leppalúði: Grýla's lazy, scruffy troll husband sitting in a dark cave"),

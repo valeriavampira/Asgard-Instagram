@@ -33,7 +33,9 @@ Set "ok": false ONLY for clear, clearly visible defects:
   its paws, Odin with two visible eyes, an object in a clearly different place than described
 {pflicht}
 Apart from the points above (and anything under "THIS MUST BE VISIBLE"), do NOT judge mythological
-accuracy, size, colours, clothing details, number of side figures or whether a figure "looks like" a god. Artistic style, darkness and small imperfections are fine."""
+accuracy, setting (wooden or golden hall, island or shore), age or size of a figure, colours, clothing,
+missing side details, number of side figures or whether a figure "looks like" a god. Simple Viking Age tools,
+anvils, pots and buckles are NOT modern. Artistic style, darkness and small imperfections are fine."""
 
 _tot = set()  # Modelle, die in diesem Lauf nicht antworten
 
