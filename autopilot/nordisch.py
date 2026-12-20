@@ -390,18 +390,47 @@ EPOCHE = "Norse mythology, Viking Age Scandinavia"
 PERSONAJES = os.path.join(INHALTE, "personajes.json")
 
 
+REF_ORDNER = os.path.join(INHALTE, "personajes")
+
+
+def personajes():
+    import json
+
+    try:
+        with open(PERSONAJES, encoding="utf-8") as f:
+            return [p for p in json.load(f).get("personajes", []) if p.get("aspecto")]
+    except (OSError, ValueError):
+        return []
+
+
+def referenzen(prompt):
+    """Figuren im Bild, für die ein Referenzbild existiert (content/personajes/<id>.jpg): [(name, pfad)], max. 3."""
+    klein = _normal(prompt)
+    treffer = []
+    for p in personajes():
+        pfad = os.path.join(REF_ORDNER, f"{p['id']}.jpg")
+        if p.get("referencia") and os.path.isfile(pfad) and re.search(_normal("|".join(p["buscar"])), klein):
+            treffer.append((klein.find(_normal(p["nombre"]).split()[0]), p["nombre"], pfad))
+    treffer.sort(key=lambda x: x[0] if x[0] >= 0 else 9999)
+    return [(n, pf) for _, n, pf in treffer][:3]
+
+
+def mit_referenzen(prompt, refs):
+    if not refs:
+        return prompt
+    ordnung = ["first", "second", "third"]
+    teile = [f"the {ordnung[i]} reference image shows {name}" for i, (name, _) in enumerate(refs)]
+    return (prompt + ". Reference images: " + "; ".join(teile) + ". Paint these characters with exactly the same "
+            "face, hair, beard, body and clothing as in their reference image, in the new pose and scene")
+
+
 def figuren():
     """Feste Figurenblätter aus content/personajes.json (wie eine Serie: jede Figur sieht immer gleich aus).
     Fehlt die Datei, gilt die eingebaute Liste FIGUREN."""
     import json
 
-    try:
-        with open(PERSONAJES, encoding="utf-8") as f:
-            daten = json.load(f)
-        liste = [("|".join(p["buscar"]), p["aspecto"]) for p in daten.get("personajes", []) if p.get("aspecto")]
-        return liste or FIGUREN
-    except (OSError, ValueError, KeyError):
-        return FIGUREN
+    liste = [("|".join(p["buscar"]), p["aspecto"]) for p in personajes()]
+    return liste or FIGUREN
 
 
 def bild_prompt(prompt, stil):

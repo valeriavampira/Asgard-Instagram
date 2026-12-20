@@ -70,6 +70,11 @@ def _bild_aus(resp):
     return base64.b64decode(bild)
 
 
+# Referenzbilder (JPEG-Bytes, höchstens 4, kleiner als 512x512) für FLUX.2: gleiche Figuren in jedem Bild.
+# Wird von reels.py pro Bild gesetzt und danach geleert.
+REFERENZEN = []
+
+
 def _erzeugen_cloudflare(prompt, http=requests, schlafen=time.sleep):
     """Gibt ein PIL-Bild zurück oder None, wenn kein Modell geliefert hat."""
     konto = os.environ.get("CLOUDFLARE_ACCOUNT_ID", "").strip()
@@ -84,8 +89,10 @@ def _erzeugen_cloudflare(prompt, http=requests, schlafen=time.sleep):
             try:
                 if "flux-2" in modell:
                     form = {"prompt": prompt, "width": str(BREITE), "height": str(HOEHE)}
-                    resp = http.post(url, headers={"Authorization": f"Bearer {token}"},
-                                     files={k: (None, v) for k, v in form.items()}, timeout=180)
+                    teile = {k: (None, v) for k, v in form.items()}
+                    for nr, daten in enumerate(REFERENZEN[:4]):
+                        teile[f"input_image_{nr}"] = (f"ref{nr}.jpg", daten, "image/jpeg")
+                    resp = http.post(url, headers={"Authorization": f"Bearer {token}"}, files=teile, timeout=180)
                 else:
                     resp = http.post(url, headers={"Authorization": f"Bearer {token}"},
                                      json={"prompt": prompt, "steps": 8}, timeout=180)

@@ -173,9 +173,19 @@ def geschichten_reel(cfg, skript, ziel, musik=None, sprecher=None, bild_quelle=N
             if edda:  # Figuren so malen, wie die Edda sie beschreibt, und jedes Bild prüfen
                 teil = skript["hook"] if i == 0 else skript["szenen"][i - 1]
                 einfach = teil.get("bild_einfach")
-                bild = _gepruefter_versuch(bild_quelle, nordisch.bild_prompt(prompt, stil), prompt, i, budget,
-                                           teil.get("pruefen", ""),
-                                           nordisch.bild_prompt(einfach, stil) if einfach else None)
+                from . import ki_bilder
+
+                refs = nordisch.referenzen(prompt)  # Referenzbilder der Figuren: gleiches Aussehen in jedem Reel
+                ki_bilder.REFERENZEN[:] = [open(pf, "rb").read() for _, pf in refs]
+                if refs:
+                    print(t(f"  Bild {i + 1}: Referenz ", f"  Image {i + 1}: reference ") + ", ".join(n for n, _ in refs))
+                try:
+                    bild = _gepruefter_versuch(
+                        bild_quelle, nordisch.mit_referenzen(nordisch.bild_prompt(prompt, stil), refs), prompt, i,
+                        budget, teil.get("pruefen", ""),
+                        nordisch.mit_referenzen(nordisch.bild_prompt(einfach, stil), refs) if einfach else None)
+                finally:
+                    ki_bilder.REFERENZEN[:] = []
             else:
                 bild = bild_quelle(f"{prompt}, {stil}, vertical 9:16, no text")
             if bild is None:

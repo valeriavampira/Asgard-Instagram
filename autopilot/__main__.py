@@ -21,11 +21,12 @@ from .einstellungen import AUSGABE, INHALTE, MEDIEN, ROOT, VERLAUF, KitFehler, l
 from .sprache import EN, t
 
 AKTIONEN = ("automatisch", "setup-pruefen", "vorschau", "stimmproben", "bildstile", "kit-update", "jetzt-posten",
-            "jetzt-story-posten", "token-erneuern")
+            "jetzt-story-posten", "token-erneuern", "figurenbilder")
 # Englische Namen der Aktionen (Auswahl im GitHub-Workflow des englischen Kits)
 AKTIONEN_EN = {"automatic": "automatisch", "check-setup": "setup-pruefen", "preview": "vorschau",
                "voice-samples": "stimmproben", "image-styles": "bildstile", "post-now": "jetzt-posten",
-               "post-story-now": "jetzt-story-posten", "renew-token": "token-erneuern"}
+               "post-story-now": "jetzt-story-posten", "renew-token": "token-erneuern",
+               "character-images": "figurenbilder"}
 TYP_NAME = {"bild": t("Bild", "Image"), "reel": "Reel", "story": "Story"}
 
 
@@ -664,6 +665,8 @@ def lauf(aktion, bereitstellen=None):
             print(t(f"Ansehen: https://github.com/{repo}/tree/media (Bilder antippen) oder unten bei Artifacts.",
                     f"View: https://github.com/{repo}/tree/media (tap the images) or below under Artifacts."))
         return 0 if ok else 1
+    if aktion == "figurenbilder":
+        return figurenbilder(cfg)
     if aktion == "stimmproben":
         from . import sprecher
 
@@ -871,6 +874,86 @@ def freigabe_lauf(cfg, bereitstellen):
             pass
         return 1
     return 0
+
+
+def figurenbilder(cfg):
+    """Erstellt für jede Figur mit "referencia": true ein Referenzbild (content/personajes/<id>.jpg), damit sie in
+    jedem Reel gleich aussieht. Vorhandene Bilder bleiben; zum Neu-Erstellen das Bild im Repository löschen.
+    Die Übersicht kommt in den Branch "vorschau"."""
+    from PIL import Image, ImageDraw
+
+    from . import bildpruefung, design, ki_bilder, nordisch
+
+    stil = cfg["geschichten"].get("bildstil") or "cinematic painting, dramatic light"
+    os.makedirs(nordisch.REF_ORDNER, exist_ok=True)
+    os.makedirs(AUSGABE, exist_ok=True)
+    neu, alle = [], []
+    for p in nordisch.personajes():
+        if not p.get("referencia"):
+            continue
+        pfad = os.path.join(nordisch.REF_ORDNER, f"{p['id']}.jpg")
+        alle.append((p["nombre"], pfad))
+        if os.path.isfile(pfad):
+            continue
+        tier = any(w in p["aspecto"].lower() for w in ("wolf", "serpent", "horse", "raven", "eagle"))
+        prompt = (f"character reference portrait of {p['aspecto']}, "
+                  + ("the whole animal clearly visible, " if tier else
+                     "full body from head to feet, standing upright in a relaxed pose, front view, face clearly visible, ")
+                  + f"alone, plain dark grey background, {stil}, sharp focus, no text")
+        bild, bestes_n = None, 99
+        for versuch in range(3):
+            kandidat = ki_bilder.erzeugen(prompt)
+            if kandidat is None:
+                break
+            ok, fehler = bildpruefung.pruefen(kandidat, p["aspecto"], pflicht=f"exactly ONE figure: {p['nombre']}, "
+                                                                        "matching the description")
+            if ok:
+                bild = kandidat
+                break
+            print(f"  {p['nombre']}: " + "; ".join(fehler)[:160])
+            if len(fehler) < bestes_n:
+                bild, bestes_n = kandidat, len(fehler)
+        if bild is None:
+            print(t(f"{p['nombre']}: kein Bild (Kontingent?)", f"{p['nombre']}: no image (allowance?)"))
+            continue
+        bild.thumbnail((500, 500))  # FLUX.2 nimmt Referenzbilder bis 512x512
+        bild.save(pfad, quality=90)
+        neu.append(p["nombre"])
+        print(t(f"✅ Referenzbild: {p['nombre']}", f"✅ Reference image: {p['nombre']}"))
+    # Übersicht mit Namen
+    vorhanden = [(n, pf) for n, pf in alle if os.path.isfile(pf)]
+    if vorhanden:
+        spalten, w, h = 5, 300, 450
+        blatt = Image.new("RGB", (spalten * w, ((len(vorhanden) + spalten - 1) // spalten) * (h + 40)), (20, 20, 24))
+        zeichnen = ImageDraw.Draw(blatt)
+        font = design._schrift("Poppins-Bold", 26)
+        for i, (name, pf) in enumerate(vorhanden):
+            b = Image.open(pf).convert("RGB")
+            b.thumbnail((w, h))
+            x, y = (i % spalten) * w, (i // spalten) * (h + 40)
+            blatt.paste(b, (x + (w - b.width) // 2, y))
+            zeichnen.text((x + 10, y + h + 4), name, fill=(240, 240, 240), font=font)
+        blatt.save(os.path.join(AUSGABE, "personajes.jpg"), quality=85)
+    if os.environ.get("GITHUB_ACTIONS"):
+        if neu:
+            _git("config", "user.name", "autopilot")
+            _git("config", "user.email", "autopilot@users.noreply.github.com")
+            _git("add", os.path.relpath(nordisch.REF_ORDNER, ROOT))
+            _git("commit", "-qm", "Referenzbilder der Figuren")
+            for _ in range(3):
+                if _git("pull", "-q", "--rebase", check=False).returncode == 0 and \
+                        _git("push", "-q", check=False).returncode == 0:
+                    break
+                time.sleep(5)
+        if vorhanden:
+            medien_bereitstellen("vorschau", t("Referenzbilder der Figuren: personajes.jpg\n",
+                                               "Character reference images: personajes.jpg\n"))
+            repo = os.environ.get("GITHUB_REPOSITORY", "")
+            print(t(f"Übersicht: https://github.com/{repo}/blob/vorschau/personajes.jpg",
+                    f"Overview: https://github.com/{repo}/blob/vorschau/personajes.jpg"))
+    print(t(f"{len(neu)} neue Referenzbilder, {len(vorhanden)} insgesamt.",
+            f"{len(neu)} new reference images, {len(vorhanden)} in total."))
+    return 0 if vorhanden else 1
 
 
 def main(argv=None):

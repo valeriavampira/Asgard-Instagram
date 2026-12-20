@@ -11,7 +11,7 @@ on:
         description: "What should happen?"
         type: choice
         default: check-setup
-        options: [check-setup, preview, voice-samples, image-styles, kit-update, post-now, post-story-now, renew-token, automatic]
+        options: [check-setup, preview, character-images, voice-samples, image-styles, kit-update, post-now, post-story-now, renew-token, automatic]
       story:
         description: "Optional, for preview: story id from content/edda.csv (e.g. thrym)"
         required: false
