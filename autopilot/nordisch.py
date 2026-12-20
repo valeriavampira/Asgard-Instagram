@@ -417,6 +417,7 @@ AUSSPRACHE = {
     "Geirröd": "Guéirrod", "Mýsing": "Mísing", "Menja": "Menia", "Lífthrasir": "Líftrasir",
     "Leyding": "Léiding", "Nídhögg": "Nídjog", "Ratatösk": "Ratatosk", "Hugi": "Júgui", "Logi": "Lógui",
     "Geri": "Gueri", "Tanngrisnir": "Tangrísnir", "Tanngnjóstr": "Tangniostr", "Fródi": "Fródi",
+    "Yule": "Iul", "Yuletide": "Iúltaid", "Jólnir": "Iólnir", "Jul": "Iul", "Haakon": "Jákon",
     "Útgarda-Loki": "Útgarda Loki", "Alvíss": "Álvis", "Angrboda": "Ángrboda", "Svadilfari": "Svádilfari",
 }
 _AUSSPRACHE_RE = re.compile(r"(?<![\wÀ-ÿ])(" + "|".join(sorted(map(re.escape, AUSSPRACHE), key=len, reverse=True))
