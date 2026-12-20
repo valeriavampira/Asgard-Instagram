@@ -36,9 +36,10 @@ Rules for the fields:
 - "modern": true only for clearly modern things (cars, phones, power lines, modern buildings or clothes).
 - "pflicht_erfuellt": false if the MUST point above is not clearly visible exactly as described
   (true if there is no MUST point).
-- "fehler": also list anything that clearly contradicts the scene: an animal standing upright like a human
+- "fehler": list ONLY clear defects and clear contradictions, not missing details. Clear contradictions are: an animal standing upright like a human
   or holding something in its paws, a wolf with a man's body, a figure that should be a person shown as a
-  monster, Odin with two visible eyes, an object in a clearly different place or position than described.
+  monster, Odin with two visible eyes, a person holding two of an object that exists only once (two hammers),
+  an object shown that the scene says is missing or stolen, an object in a clearly different position.
 Do NOT complain about setting details, age or size of a figure, colours, clothing or artistic style."""
 
 _tot = set()  # Modelle, die in diesem Lauf nicht antworten
@@ -89,14 +90,14 @@ def pruefen(bild, szene, http=requests, pflicht=""):
             if not isinstance(daten, dict) or not ({"tiere", "fehler", "pflicht_erfuellt"} & set(daten)):
                 _tot.add(modell)
                 continue
-            return auswerten(daten)
+            return auswerten(daten, pflicht)
         except Exception as exc:  # noqa: BLE001 - nächstes Prüfmodell
             print(f"  Bildprüfung {modell.split('/')[-1]}: {type(exc).__name__}")
             _tot.add(modell)
     return True, []
 
 
-def auswerten(daten):
+def auswerten(daten, pflicht=""):
     """(ok, fehler) aus der strukturierten Antwort: Beine zählen, Gesichter, Schrift, Pflichtpunkt."""
     fehler = [str(x) for x in daten.get("fehler") or [] if str(x).strip()][:4]
     for tier in daten.get("tiere") or []:
@@ -105,7 +106,8 @@ def auswerten(daten):
             beine = int(tier.get("beine"))
         except (TypeError, ValueError):
             continue
-        soll = 2 if any(w in art for w in ("bird", "raven", "eagle", "falcon", "pájaro", "cuervo")) else 4
+        soll = 2 if any(w in art for w in ("bird", "raven", "eagle", "falcon", "hawk", "crow", "owl", "vogel", "rabe",
+                                          "adler", "falke", "pájaro", "cuervo", "águila", "halcón")) else 4
         if art.startswith(("serpent", "snake", "fish", "sleipnir")) or "eight" in art:
             continue
         if beine and beine != soll:
@@ -124,7 +126,7 @@ def auswerten(daten):
         fehler.insert(0, "text or writing in the image")
     if daten.get("modern"):
         fehler.insert(0, "modern objects")
-    if daten.get("pflicht_erfuellt") is False:
+    if pflicht and daten.get("pflicht_erfuellt") is False:
         fehler.insert(0, "the MUST point is not visible as described")
     fehler = list(dict.fromkeys(fehler))
     return not fehler, fehler[:5]

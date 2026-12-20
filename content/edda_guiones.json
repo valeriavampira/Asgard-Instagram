@@ -109,7 +109,8 @@
     "titulo": "Thor vestido de novia",
     "hook": {
       "text": "Thor se despertó una mañana y su martillo ya no estaba.",
-      "bild": "Thor, a muscular red-bearded god, waking up angry in a wooden Viking hall, searching around his bed"
+      "bild": "Thor, a muscular red-bearded god, sitting up in bed in a wooden Viking hall at dawn, looking around in shock, his hands empty",
+      "pruefen": "the red-bearded man has empty hands and there is NO hammer anywhere in the image"
     },
     "szenen": [
       {
@@ -145,8 +146,9 @@
       },
       {
         "text": "En el banquete de bodas, la novia se comió un buey entero, ocho salmones y tres barriles de *hidromiel*.",
-        "bild": "a giant wedding feast in a stone hall, a veiled bride with huge hands eating an entire roast ox, giants staring",
-        "bild_einfach": "a veiled bride with very broad shoulders sitting at a long wooden feast table with a whole roast ox in front of her, candlelight"
+        "bild": "Thor in disguise as a bride, a huge muscular man with a big red beard visible under a white bridal veil, eating a whole roast ox at a long feast table in a giant's stone hall",
+        "bild_einfach": "a veiled bride with very broad shoulders sitting at a long wooden feast table with a whole roast ox in front of her, candlelight",
+        "pruefen": "the veiled bride has a big red beard visible under the veil (it is Thor in disguise)"
       },
       {
         "text": "Thrym se asustó, pero Loki, disfrazado de doncella, le explicó que Freya llevaba ocho noches sin comer de los *nervios*.",
@@ -154,12 +156,14 @@
       },
       {
         "text": "Al final Thrym mandó traer el martillo para bendecir a la novia y lo apoyó en su *regazo*.",
-        "bild": "giants bringing a short-handled iron war hammer and placing it in the lap of a veiled bride"
+        "bild": "giants placing a short-handled iron war hammer on the lap of a veiled bride with a big red beard visible under the veil",
+        "pruefen": "the veiled bride has a red beard and a hammer lies on her lap"
       },
       {
         "text": "Thor sonrió bajo el velo, agarró a Mjölnir y no dejó a un solo gigante en pie en esa *boda*.",
         "bild": "Thor throwing off his bridal veil and raising his hammer in a giant's hall, lightning flashing",
-        "bild_einfach": "Thor, a muscular red-bearded god, raising a short-handled iron war hammer in a dark hall, lightning flashing"
+        "bild_einfach": "Thor, a muscular red-bearded god, raising a short-handled iron war hammer in a dark hall, lightning flashing",
+        "pruefen": "the man holds exactly ONE hammer; no letters on the hammer"
       }
     ],
     "frage": "¿El plan de Loki fue genial o absurdo?",
