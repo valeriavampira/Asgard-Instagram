@@ -899,7 +899,7 @@ def figurenbilder(cfg):
         prompt = (f"character reference portrait of {p['aspecto']}, "
                   + ("the whole animal clearly visible, " if tier else
                      "full body from head to feet, standing upright in a relaxed pose, front view, face clearly visible, ")
-                  + f"alone, plain dark grey background, {stil}, sharp focus, no text")
+                  + f"alone, plain dark grey background, {stil}, sharp focus")
         bild, bestes_n = None, 99
         for versuch in range(3):
             kandidat = ki_bilder.erzeugen(prompt)
@@ -916,6 +916,8 @@ def figurenbilder(cfg):
         if bild is None:
             print(t(f"{p['nombre']}: kein Bild (Kontingent?)", f"{p['nombre']}: no image (allowance?)"))
             continue
+        w, h = bild.size  # Ränder abschneiden: dort setzen Bild-KIs gern kleine Signaturen
+        bild = bild.crop((int(w * 0.06), int(h * 0.04), int(w * 0.94), int(h * 0.94)))
         bild.thumbnail((500, 500))  # FLUX.2 nimmt Referenzbilder bis 512x512
         bild.save(pfad, quality=90)
         neu.append(p["nombre"])

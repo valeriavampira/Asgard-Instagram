@@ -16,7 +16,7 @@
       "buscar": [
         "\\bthor\\b"
       ],
-      "aspecto": "Thor: tall, broad, very strong man in his late thirties with long red hair and a thick red beard (as in the sagas), fierce eyes, plain Viking Age clothes: knee-length brown wool tunic, short simple mail shirt, the wide iron belt of strength (Megingjord), iron gloves (Jarngreipr), a dark wool cloak; no helmet, no superhero costume",
+      "aspecto": "Thor: tall, broad, very strong man in his late thirties with long red hair and a thick red beard (as in the sagas), fierce eyes, plain Viking Age clothes: knee-length brown wool tunic, short simple mail shirt, the wide iron belt of strength (Megingjord), iron gloves (Jarngreipr), a dark wool cloak, bareheaded with his hair visible",
       "referencia": true
     },
     {
@@ -25,7 +25,7 @@
       "buscar": [
         "\\bloki\\b"
       ],
-      "aspecto": "Loki: handsome, fair-skinned man in his thirties (the Edda calls him fair and handsome), shoulder-length light brown hair, a short neat beard, clever narrow eyes and a sly smile, plain Viking Age clothes in muted grey and brown wool with a silver cloak pin; no horns, no helmet, no green costume",
+      "aspecto": "Loki: handsome, fair-skinned man in his thirties (the Edda calls him fair and handsome), shoulder-length light brown hair, a short neat beard, clever narrow eyes and a sly smile, plain Viking Age clothes in muted grey and brown wool with a silver cloak pin, bareheaded with his hair visible",
       "referencia": true
     },
     {
@@ -34,7 +34,7 @@
       "buscar": [
         "\\bfreyja\\b|\\bfreya\\b"
       ],
-      "aspecto": "Freyja: beautiful Norse goddess in her twenties with very long wavy golden hair, a simple white linen dress, a cloak of brown falcon feathers, the golden necklace Brisingamen of the dwarves around her neck",
+      "aspecto": "Freyja: beautiful Norse goddess in her twenties with very long wavy golden hair, a simple white linen dress, a cloak of brown falcon feathers, the golden necklace Brisingamen of the dwarves around her neck, bareheaded with her hair visible",
       "referencia": true
     },
     {
@@ -52,7 +52,7 @@
       "buscar": [
         "\\btyr\\b|\\btýr\\b"
       ],
-      "aspecto": "Tyr: stern Norse war god in his forties with short dark-brown hair and a short dark beard, a plain round iron helmet without horns, a simple mail shirt over a brown wool tunic, a dark red wool cloak, a sword at his belt",
+      "aspecto": "Tyr: stern Norse war god in his forties with short dark-brown hair and a short dark beard, a simple mail shirt over a brown wool tunic, a dark red wool cloak, a sword at his belt, bareheaded with his hair visible",
       "referencia": true
     },
     {
@@ -61,7 +61,7 @@
       "buscar": [
         "\\bbaldr\\b|\\bbalder\\b"
       ],
-      "aspecto": "Baldr: young Norse god in his twenties, so fair and bright that light seems to shine from him (as in the Edda), short fair blond hair, very pale eyebrows, no beard, a gentle face, a white wool tunic with simple woven bands",
+      "aspecto": "Baldr: young Norse god in his twenties, so fair and bright that light seems to shine from him (as in the Edda), short fair blond hair, very pale eyebrows, no beard, a gentle face, a white wool tunic with simple woven bands, bareheaded with his hair visible",
       "referencia": true
     },
     {
@@ -70,7 +70,7 @@
       "buscar": [
         "\\bh[öo]d\\b|\\bh[öo]dr\\b|blind god"
       ],
-      "aspecto": "Höd: blind Norse god in his twenties, short dark hair, closed eyes, a simple grey tunic, holding a walking stick",
+      "aspecto": "Höd: blind Norse god in his twenties, short dark hair, closed eyes, a simple grey tunic, holding a walking stick, bareheaded with his hair visible",
       "referencia": true
     },
     {
@@ -79,7 +79,7 @@
       "buscar": [
         "\\bheimdall"
       ],
-      "aspecto": "Heimdall: tall watchman god in his thirties, the white god of the Edda, white-blond hair, a short blond beard, golden teeth visible when he smiles, a white wool cloak over a simple mail shirt, the long curved horn Gjallarhorn at his side; no golden armour",
+      "aspecto": "Heimdall: tall young watchman god in his early thirties with a youthful face, the white god of the Edda, white-blond hair, a short blond beard, golden teeth visible when he smiles, a white wool cloak over a simple mail shirt, the long curved horn Gjallarhorn at his side, bareheaded with his hair visible",
       "referencia": true
     },
     {
@@ -88,7 +88,7 @@
       "buscar": [
         "\\bfreyr?\\b|\\bfrey\\b"
       ],
-      "aspecto": "Frey: handsome Norse god in his twenties with shoulder-length golden-blond hair and a short blond beard, a green cloak over a brown tunic",
+      "aspecto": "Frey: handsome Norse god in his twenties with shoulder-length golden-blond hair and a short blond beard, a green cloak over a brown tunic, bareheaded with his hair visible",
       "referencia": true
     },
     {
@@ -97,7 +97,7 @@
       "buscar": [
         "\\bnjord\\b|\\bnj[öo]r[ðd]r?\\b"
       ],
-      "aspecto": "Njord: Norse sea god in his fifties with a grey beard and grey hair tied back, a sea-blue cloak, standing by the shore",
+      "aspecto": "Njord: Norse sea god in his fifties with a grey beard and grey hair tied back, a sea-blue cloak, standing by the shore, bareheaded with his hair visible",
       "referencia": true
     },
     {
@@ -106,7 +106,7 @@
       "buscar": [
         "\\bsif\\b"
       ],
-      "aspecto": "Sif: Norse goddess in her twenties with extremely long, shining golden hair down to her knees, a pale yellow dress",
+      "aspecto": "Sif: Norse goddess in her twenties with extremely long, shining golden hair down to her knees, a pale yellow dress, bareheaded with her hair visible",
       "referencia": true
     },
     {
@@ -115,7 +115,7 @@
       "buscar": [
         "i[ðd]unn|idun"
       ],
-      "aspecto": "Idunn: young Norse goddess with long brown hair crowned with small white flowers, a light green dress, carrying a wicker basket of golden apples",
+      "aspecto": "Idunn: young Norse goddess with long brown hair crowned with small white flowers, a light green dress, carrying a wicker basket of golden apples, bareheaded with her hair visible",
       "referencia": true
     },
     {
@@ -124,7 +124,7 @@
       "buscar": [
         "ska[ðd]i"
       ],
-      "aspecto": "Skadi: tall giantess huntress in her twenties with long black braided hair, white furs, a bow on her back, skis",
+      "aspecto": "Skadi: tall giantess huntress in her twenties with long black braided hair, white furs, a bow on her back, skis, bareheaded with her hair visible",
       "referencia": true
     },
     {
@@ -133,7 +133,7 @@
       "buscar": [
         "\\bhel\\b"
       ],
-      "aspecto": "Hel: pale stern young woman, the left half of her face and body pale white, the right half dark blue-black like a corpse, long black hair, a black hooded robe",
+      "aspecto": "Hel: pale stern young woman whose face and body are split down the middle: the left half normal pale skin, the right half dark blue-black like a corpse, long black hair, a black hooded robe",
       "referencia": true
     },
     {
@@ -142,7 +142,7 @@
       "buscar": [
         "angrbo[ðd]a"
       ],
-      "aspecto": "Angrboda: a tall, gaunt giantess with long black hair, pale skin and a dark ragged fur cloak, a human woman's face and body (not a monster, not a werewolf)",
+      "aspecto": "Angrboda: a tall, gaunt giantess with long black hair, pale skin and a dark ragged fur cloak, a human woman's face and body , bareheaded with her hair visible",
       "referencia": true
     },
     {
@@ -151,7 +151,7 @@
       "buscar": [
         "\\bsigyn\\b"
       ],
-      "aspecto": "Sigyn: gentle Norse woman in her thirties with long light-brown braided hair and a simple grey dress, holding a bowl",
+      "aspecto": "Sigyn: gentle Norse woman in her thirties with long light-brown braided hair and a simple grey dress, holding a bowl, bareheaded with her hair visible",
       "referencia": true
     },
     {
@@ -160,7 +160,7 @@
       "buscar": [
         "\\bfenrir\\b|\\bfenris\\b|\\bwolf\\b|\\bwolves\\b"
       ],
-      "aspecto": "the wolf: an enormous grey wolf with dark grey back fur, light grey chest, glowing yellow eyes, a real wolf on four legs with paws, never standing upright, never holding anything",
+      "aspecto": "the wolf: an enormous grey wolf with dark grey back fur, light grey chest, glowing yellow eyes, a real wolf on four legs with paws, standing on four legs, wild and bare like a real wolf",
       "referencia": true
     },
     {
@@ -169,7 +169,7 @@
       "buscar": [
         "midgard serpent|world serpent|j[öo]rmungand"
       ],
-      "aspecto": "the Midgard Serpent: a colossal dark green sea serpent with black scales and glowing yellow eyes rising out of a stormy sea",
+      "aspecto": "the Midgard Serpent: a colossal dark green sea serpent with black scales and glowing yellow eyes rising out of a stormy sea, the serpent alone in the sea, empty sea around it",
       "referencia": true
     },
     {
@@ -194,7 +194,7 @@
       "buscar": [
         "thj[áa]lfi|r[öo]skva|farm boy"
       ],
-      "aspecto": "Thjálfi: a fast, lean farm boy of about 14 with messy blond hair and a brown wool tunic",
+      "aspecto": "Thjálfi: a fast, lean farm boy of about 14 with messy blond hair and a brown wool tunic, bareheaded with his hair visible",
       "referencia": true
     },
     {
@@ -211,7 +211,7 @@
       "buscar": [
         "\\bthrym\\b"
       ],
-      "aspecto": "Thrym: a huge, coarse giant (jotunn) with weathered skin, a long white beard and grey furs, a broad grinning face; a giant of the old myths, not blue-skinned",
+      "aspecto": "Thrym: a huge, coarse giant (jotunn) with weathered skin, a long white beard and grey furs, a broad grinning face, a giant of the old myths, bareheaded with his hair visible",
       "referencia": true
     },
     {
@@ -220,7 +220,7 @@
       "buscar": [
         "\\bhymir\\b"
       ],
-      "aspecto": "Hymir: a grim frost giant with a frozen white beard and icy eyebrows, dark furs",
+      "aspecto": "Hymir: a grim frost giant with a frozen white beard and icy eyebrows, dark furs, bareheaded with his hair visible",
       "referencia": true
     },
     {
@@ -261,7 +261,7 @@
       "buscar": [
         "\\bm[íi]mir\\b"
       ],
-      "aspecto": "Mimir: an ancient wise giant with a long white beard and deep calm eyes",
+      "aspecto": "Mimir: an ancient wise giant with a long white beard and deep calm eyes, bareheaded with his hair visible",
       "referencia": true
     },
     {
@@ -286,7 +286,7 @@
       "buscar": [
         "\\bgiants\\b|\\bgiant\\b(?=\\s*(?:[,.;]|$|\\s(?:with|in|on|at|who|is|was|named|called|standing|sitting|walking|holding|from|and|laughing|shouting|towering|falling)\\b))|j[öo]tun"
       ],
-      "aspecto": "a jotunn: a huge, rough giant of the old myths with weathered skin, a long beard and furs; not blue-skinned, not a monster"
+      "aspecto": "a jotunn: a huge, rough giant of the old myths with weathered skin, a long beard and furs"
     },
     {
       "id": "yggdrasil",

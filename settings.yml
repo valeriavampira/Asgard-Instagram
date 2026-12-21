@@ -194,7 +194,7 @@ stories:
   start_articles: []
 
   # Optional, for pros: your own image style in English (overrides account → image_style)
-  image_style: "dark Nordic oil painting in the tradition of 19th-century romantic paintings of the Norse myths, realistic human proportions, historically accurate Viking Age clothing (wool, linen, leather, simple mail, plain round helmets without horns), muted earth tones and deep blue shadows, dramatic northern sky, painterly brush strokes, highly detailed, not comic book, not superhero, no fantasy armour"
+  image_style: "dark Nordic oil painting in the tradition of 19th-century romantic paintings of the Norse myths, realistic human proportions, historically accurate Viking Age clothing of wool, linen and leather, bare heads or simple wool hoods, muted earth tones and deep blue shadows, dramatic northern sky, painterly brush strokes, realistic and highly detailed like a museum painting"
 
   # Colour for highlighted words in the subtitles
   accent_color: "#F5B700"
