@@ -7,7 +7,7 @@
       "buscar": [
         "\\bodin\\b|\\bodín\\b"
       ],
-      "aspecto": "Odin: tall old man of about 60, as the Edda describes him as a wanderer: long grey-white beard reaching his chest, long grey hair, only ONE eye (a black leather patch over the LEFT eye, he gave the eye at Mimir's well), a battered grey wide-brimmed wanderer's felt hat with a rounded crown and soft drooping brim (not conical, not a straw hat), a long dark blue-grey hooded wool cloak, plain grey wool tunic, leaning on the tall ash-wood spear Gungnir",
+      "aspecto": "Odin: tall old man of about 60, as the Edda describes him as a wanderer: long grey-white beard reaching his chest, long grey hair, only ONE eye (a black leather patch over the LEFT eye, he gave the eye at Mimir's well), a battered grey felt traveller's hat with a LOW ROUND crown and a very broad, floppy brim that shades his face, like a medieval pilgrim's hat, a long dark blue-grey hooded wool cloak, plain grey wool tunic, leaning on the tall ash-wood spear Gungnir",
       "referencia": true
     },
     {
@@ -16,7 +16,7 @@
       "buscar": [
         "\\bthor\\b"
       ],
-      "aspecto": "Thor: tall, broad, very strong man in his late thirties with long red hair and a thick red beard (as in the sagas), fierce eyes, plain Viking Age clothes: knee-length brown wool tunic, short simple mail shirt, the wide iron belt of strength (Megingjord), iron gloves (Jarngreipr), a dark wool cloak, bareheaded with his hair visible",
+      "aspecto": "Thor: very tall man, taller than all others, long legs and heroic proportions, broad shoulders, very strong, in his late thirties with long red hair and a thick red beard (as in the sagas), fierce eyes, plain Viking Age clothes: knee-length brown wool tunic, short simple mail shirt, the wide iron belt of strength (Megingjord), iron gloves (Jarngreipr), a dark wool cloak, bareheaded with his hair visible",
       "referencia": true
     },
     {
@@ -79,7 +79,7 @@
       "buscar": [
         "\\bheimdall"
       ],
-      "aspecto": "Heimdall: tall young watchman god in his early thirties with a youthful face, the white god of the Edda, white-blond hair, a short blond beard, golden teeth visible when he smiles, a white wool cloak over a simple mail shirt, the long curved horn Gjallarhorn at his side, bareheaded with his hair visible",
+      "aspecto": "Heimdall: young watchman god of about 30 with a youthful smooth face, the white god of the Edda: short white-blond hair, a short neat blond beard, golden teeth visible when he smiles, a white wool cloak over a simple mail shirt, the long curved horn Gjallarhorn at his side, bareheaded with his hair visible",
       "referencia": true
     },
     {
@@ -133,7 +133,7 @@
       "buscar": [
         "\\bhel\\b"
       ],
-      "aspecto": "Hel: pale stern young woman whose face and body are split down the middle: the left half normal pale skin, the right half dark blue-black like a corpse, long black hair, a black hooded robe",
+      "aspecto": "Hel: stern young woman whose face is clearly split vertically into two colours: the left half fair living skin, the right half dark blue-black like a corpse, long black hair, a black hooded robe, the hood pushed back so her two-coloured face is fully visible",
       "referencia": true
     },
     {
@@ -169,7 +169,7 @@
       "buscar": [
         "midgard serpent|world serpent|j[öo]rmungand"
       ],
-      "aspecto": "the Midgard Serpent: a colossal dark green sea serpent with black scales and glowing yellow eyes rising out of a stormy sea, the serpent alone in the sea, empty sea around it",
+      "aspecto": "the Midgard Serpent: a colossal dark green sea serpent with black scales and glowing yellow eyes rising out of an empty stormy ocean, only the serpent and the waves",
       "referencia": true
     },
     {
@@ -211,7 +211,7 @@
       "buscar": [
         "\\bthrym\\b"
       ],
-      "aspecto": "Thrym: a huge, coarse giant (jotunn) with weathered skin, a long white beard and grey furs, a broad grinning face, a giant of the old myths, bareheaded with his hair visible",
+      "aspecto": "Thrym: a towering giant twice the height of a man, tall and long-limbed with a big heavy body, (jotunn) with weathered skin, a long white beard and grey furs, a broad grinning face, a giant of the old myths, bareheaded with his hair visible",
       "referencia": true
     },
     {
@@ -220,7 +220,7 @@
       "buscar": [
         "\\bhymir\\b"
       ],
-      "aspecto": "Hymir: a grim frost giant with a frozen white beard and icy eyebrows, dark furs, bareheaded with his hair visible",
+      "aspecto": "Hymir: a towering grim frost giant twice the height of a man, tall and long-limbed, with a frozen white beard and icy eyebrows, dark furs, bareheaded with his hair visible",
       "referencia": true
     },
     {
@@ -261,7 +261,7 @@
       "buscar": [
         "\\bm[íi]mir\\b"
       ],
-      "aspecto": "Mimir: an ancient wise giant with a long white beard and deep calm eyes, bareheaded with his hair visible",
+      "aspecto": "Mimir: a tall, lean, ancient wise man of normal human proportions with a long white beard, deep calm eyes and a dark grey hooded cloak, standing by a well",
       "referencia": true
     },
     {
