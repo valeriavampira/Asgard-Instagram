@@ -896,10 +896,12 @@ def figurenbilder(cfg):
         if os.path.isfile(pfad):
             continue
         tier = any(w in p["aspecto"].lower() for w in ("wolf", "serpent", "horse", "raven", "eagle"))
-        prompt = (f"character reference portrait of {p['aspecto']}, "
-                  + ("the whole animal clearly visible, " if tier else
-                     "full body from head to feet, standing upright in a relaxed pose, front view, face clearly visible, ")
-                  + f"alone, plain dark grey background, {stil}, sharp focus")
+        if tier:  # bei Tieren kein "Porträt" (die Bild-KI stellt sonst einen Menschen dazu)
+            prompt = f"{p['aspecto']}, the whole animal clearly visible, wildlife painting, {stil}, sharp focus"
+        else:
+            prompt = (f"character reference portrait of {p['aspecto']}, full body from head to feet, standing upright "
+                      f"in a relaxed pose, front view, face clearly visible, alone, plain dark grey background, {stil}, "
+                      "sharp focus")
         bild, bestes_n = None, 99
         for versuch in range(3):
             kandidat = ki_bilder.erzeugen(prompt)
