@@ -36,5 +36,32 @@
   },
   "wiki_benutzt": [
     "erz:The Origin of Mjolnir"
-  ]
+  ],
+  "freigabe": {
+    "datum": "2026-12-22",
+    "status": "frei",
+    "schluessel": "eb0bb9fa",
+    "nachricht": 4,
+    "posts": {
+      "reel": {
+        "typ": "reel",
+        "datei": "ausgabe/reel_20261222_0210.mp4",
+        "titelbild": "ausgabe/reel_20261222_0210_titel.jpg",
+        "text": "Los dioses criaron a Fenrir, el lobo que un día los va a devorar.",
+        "merken": [
+          "edda:fenrir"
+        ],
+        "caption": "Los dioses criaron a Fenrir, el lobo que un día los va a devorar.\n\n¿Tyr fue un héroe o un ingenuo? 👇\n\nBasado en la Edda prosaica (Gylfaginning XXXIV). Imágenes generadas con IA.\n\n#fenrir #tyr #mitologianordica #vikingos #asgard #santelmo #buenosaires",
+        "hintergrund": null
+      },
+      "story": {
+        "typ": "story",
+        "datei": "ausgabe/story_20261222_0217.jpg",
+        "caption": "",
+        "text": "Los dioses criaron a Fenrir, el lobo que un día los va a devorar.",
+        "hintergrund": null
+      }
+    }
+  },
+  "telegram_offset": 142054187
 }
