@@ -44,6 +44,9 @@ def segmente(cfg, skript):
                   "sprechen": skript["frage"].replace("*", "") + t(" Schreib es in die Kommentare.",
                                                                    aus(" Tell me in the comments.",
                                                                        " Contámelo en los comentarios."))})
+    if skript.get("quelle_art") == "edda" and ES:  # Serien-Abschluss, gesprochen und im Bild
+        teile[-1]["unterzeile"] = f"Seguinos para más historias nórdicas · {name}"
+        teile[-1]["sprechen"] += " Seguinos para más historias nórdicas."
     return teile
 
 
