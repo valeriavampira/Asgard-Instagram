@@ -4,8 +4,8 @@
     "reel": []
   },
   "zuletzt": {
-    "reel": "2026-12-17",
-    "story": "2026-12-17"
+    "reel": "2026-12-22",
+    "story": "2026-12-22"
   },
   "heute_bild": {},
   "token_erneuert": "2026-12-17",
@@ -35,11 +35,12 @@
     "hash": "f4f6e5a5bdfd"
   },
   "wiki_benutzt": [
-    "erz:The Origin of Mjolnir"
+    "erz:The Origin of Mjolnir",
+    "edda:fenrir"
   ],
   "freigabe": {
     "datum": "2026-12-22",
-    "status": "frei",
+    "status": "gepostet",
     "schluessel": "eb0bb9fa",
     "nachricht": 4,
     "posts": {
