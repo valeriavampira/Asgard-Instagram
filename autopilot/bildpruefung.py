@@ -97,9 +97,16 @@ def pruefen(bild, szene, http=requests, pflicht=""):
     return True, []
 
 
+ECHT = re.compile(r"upright|standing like a human|holding|holds|two eyes|both eyes|two hammers|extra|missing (arm|leg|"
+                  r"hand|head|face|paw)|deform|merged|melted|distort|monster|werewolf|text|letter|writing|watermark|"
+                  r"signature|modern|stolen|should be missing", re.I)
+
+
 def auswerten(daten, pflicht=""):
     """(ok, fehler) aus der strukturierten Antwort: Beine zählen, Gesichter, Schrift, Pflichtpunkt."""
-    fehler = [str(x) for x in daten.get("fehler") or [] if str(x).strip()][:4]
+    # Freitext-Fehler nur zählen, wenn es echte Fehler sind (die Modelle bemängeln sonst Nebensachen wie
+    # Mantelfarbe oder fehlende Details, und die Ersatzbilder sind aufgebraucht, bevor die wichtigen Szenen kommen)
+    fehler = [str(x) for x in daten.get("fehler") or [] if ECHT.search(str(x))][:4]
     for tier in daten.get("tiere") or []:
         art = str(tier.get("art", "")).lower()
         try:
