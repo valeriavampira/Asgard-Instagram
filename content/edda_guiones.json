@@ -54,14 +54,21 @@
       },
       {
         "text": "Llevaron a Fenrir a la isla de Lyngvi y le mostraron la cinta. Era suave como la seda, y eso le dio *desconfianza*.",
-        "bild": "a huge grey wolf on a lonely island in a dark lake sniffing a thin shining ribbon held by the gods"
+        "bild": "a huge grey wolf on four legs sniffing a thin glowing ribbon that one bearded god in a fur cloak holds out towards it, the wolf and the god standing clearly apart, on a rocky island by a dark lake",
+        "pruefen": "the wolf and the man are two clearly separate bodies, not merged; the wolf has four legs",
+        "bild_einfach": "a thin glowing ribbon lying on dark rocks in front of a huge grey wolf on a lonely island"
       },
       {
         "text": "Fenrir dijo que romper una cinta tan fina no le daba ninguna gloria, y que si tenía magia, no se iba a dejar *atar*.",
         "bild": "a huge grey wolf turning his head away from a thin glowing ribbon, gods standing in a half circle on a rocky island"
       },
       {
-        "text": "Fenrir aceptó con una condición: que un dios le pusiera la mano en la boca como prueba de que no había *trampa*.",
+        "text": "Los dioses le prometieron soltarlo si no podía romperla, y le dijeron que negarse era de *cobardes*.",
+        "bild": "Norse gods in cloaks speaking to a huge grey wolf on a rocky island, the wolf listening with narrowed eyes",
+        "pruefen": "the wolf stands on four legs and is clearly separate from the men"
+      },
+      {
+        "text": "Para no quedar como cobarde, Fenrir aceptó, pero con una condición: que un dios le pusiera la mano en la boca como prueba de que no había *trampa*.",
         "bild": "an enormous wolf with open jaws facing a group of hesitant Norse gods on a rocky island"
       },
       {
@@ -71,7 +78,7 @@
         "bild_einfach": "close-up of a warrior's right hand reaching towards the open jaws of a huge grey wolf, dramatic light"
       },
       {
-        "text": "Cuanto más tiraba Fenrir, más se apretaba la cinta. Los dioses se rieron, todos menos Tyr: el lobo le arrancó la *mano*.",
+        "text": "Entonces lo ataron con Gleipnir. Cuanto más tiraba Fenrir, más se apretaba la cinta. Todos se rieron, menos Tyr: el lobo le arrancó la *mano*.",
         "bild": "the huge wolf bound by a shining ribbon struggling on the ground, the god Tyr turning away holding his arm, gods in the background",
         "bild_einfach": "a huge grey wolf on four legs struggling against a thin glowing ribbon wrapped around its body, on a rocky island"
       },
@@ -81,9 +88,7 @@
       },
       {
         "text": "Para que no mordiera más, le clavaron una espada entre las *mandíbulas*: la punta hacia arriba, la empuñadura abajo.",
-        "bild": "side view of an enormous grey wolf lying bound on dark rocks, a long sword standing vertically INSIDE his wide open mouth like a prop, the hilt resting on his lower jaw and the point pushing up against the roof of his mouth, his front paws flat on the ground, stormy sky",
-        "pruefen": "a sword is stuck vertically inside the wolf's open mouth (between the jaws); the wolf lies on all four legs and does not hold the sword with a paw",
-        "bild_einfach": "a huge grey wolf lying bound with a thin glowing ribbon on dark rocks, his jaws wide open, howling in pain under a stormy sky"
+        "bild": "a huge grey wolf bound by a thin glowing ribbon lying on dark rocks, his jaws forced wide open, howling in pain under a stormy sky"
       },
       {
         "text": "De su boca cae tanta baba que forma un río, el *Ván*. Y ahí sigue Fenrir, atado, esperando el Ragnarök.",
