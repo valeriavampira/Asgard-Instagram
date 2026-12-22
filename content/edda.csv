@@ -5,8 +5,9 @@
 # capitulos = capítulos en números romanos (p. ej. XLV-XLVII) | foco = qué parte contar (en inglés, para la IA)
 # wikipedia = artículo de Wikipedia en inglés si la fuente original no se puede leer
 # meses = solo en estos meses (12 = diciembre) | clave = palabra que tiene que estar en el texto (control)
+# desde = recién a partir de esta fecha (MM-DD), p. ej. Yule desde el 24/12
 # figura = personaje principal: el gancho (hook) tiene que nombrar a uno de ellos (separados con /)
-id;titulo;fuente;url;capitulos;foco;wikipedia;meses;clave;figura
+id;titulo;fuente;url;capitulos;foco;wikipedia;meses;clave;figura;desde
 fenrir;Cómo los dioses encadenaron a Fenrir;la Edda prosaica (Gylfaginning XXXIV);gylfaginning;XXXIV;how the gods raised the wolf Fenrir, the fetters Leyding, Dromi and Gleipnir, and how Tyr lost his hand;Fenrir;;Fenri;Fenrir
 thrym;Thor vestido de novia;la Edda poética (Þrymskviða);poema:thrymskvitha;;;Þrymskviða;;Thrym;Thor/Thrym
 cabras-thor;Las cabras mágicas de Thor;la Edda prosaica (Gylfaginning XXI y XLIV);gylfaginning;XXI,XLIV;Thor's two goats and his chariot, how he slaughtered and ate them and brought them back to life with his hammer, and the farmer's son who broke a leg bone;Tanngrisnir and Tanngnjóstr;;goat;Thor/cabras
@@ -41,4 +42,4 @@ sif-mjolnir;El cabello de Sif y la forja de Mjölnir;la Edda prosaica (Skáldska
 # Folclore islandés (no es de la Edda): para activarlo, borrá el # al principio de la línea.
 # yule-lads;Los 13 muchachos de Navidad de Islandia;el folclore islandés;;;one story about Grýla: the troll woman who comes down from the mountains before Christmas with her sack looking for naughty children, her lazy husband and her thirteen sons the Yule Lads and some of their pranks;Yule Lads;12;Gryla/Yule;Grýla/muchachos/Yule
 # yule-cat;El gato de Navidad de Islandia;el folclore islandés;;;the Icelandic Yule Cat and why people got new clothes before Christmas;Yule Cat;12;cat;gato
-yule;Yule, la Navidad de los vikingos;las sagas nórdicas (Heimskringla);;;the pre-Christian Germanic midwinter feast Yule, its link to Odin and the Wild Hunt, and the customs that survive today;Yule;12,1;Yule;Yule/Odín
+yule;Yule, la Navidad de los vikingos;las sagas nórdicas (Heimskringla);;;the pre-Christian Germanic midwinter feast Yule, its link to Odin and the Wild Hunt, and the customs that survive today;Yule;12,1;Yule;Yule/Odín;12-24

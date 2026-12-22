@@ -12,6 +12,7 @@ englischer Bildbeschreibung. Kostenlos über Cloudflare Workers AI; optional üb
 """
 import hashlib
 import json
+from datetime import datetime
 import os
 import random
 import re
@@ -999,7 +1000,10 @@ def _edda(g, verlauf, chat=None):
                 reserviert |= {m.split(":", 1)[1] for m in json.load(f)["reel"].get("merken", []) if ":" in m}
         except (OSError, ValueError, KeyError):
             continue
-    eintraege_frei = [e for e in eintraege if e["id"] not in reserviert] or eintraege
+    heute = datetime.now().strftime("%m-%d")
+    eintraege_frei = [e for e in eintraege if e["id"] not in reserviert
+                      and not ((e.get("desde") or "").strip() and heute < e["desde"].strip()
+                               and e["desde"].strip()[:2] == heute[:2])] or eintraege
     reihe = nordisch.reihenfolge(eintraege_frei, benutzt, abgelehnt)[:3]
     wunsch = os.environ.get("KIT_GESCHICHTE", "").strip()
     if wunsch and os.environ.get("KIT_VORSCHAU"):  # Vorschau einer bestimmten Geschichte
