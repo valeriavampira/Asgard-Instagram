@@ -808,7 +808,10 @@ def freigabe_lauf(cfg, bereitstellen):
         verlauf.update(frisch)
         st["status"] = "gepostet"
         speichern()
-        tg.text(t("✅ Das Reel ist online.", "✅ The Reel is live."))
+        try:  # das Posten ist geschafft; eine fehlende Bestätigung darf den Lauf nicht rot machen
+            tg.text(t("✅ Das Reel ist online.", "✅ The Reel is live."))
+        except Exception as exc:  # noqa: BLE001
+            print(f"Telegram: {type(exc).__name__}")
 
     try:
         if not st and jetzt < zeit:

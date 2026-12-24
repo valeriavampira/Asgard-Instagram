@@ -39,8 +39,17 @@ class Telegram:
         self.http = http
 
     def _rufen(self, methode, dateien=None, frist=60, **daten):
-        resp = self.http.post(f"https://api.telegram.org/bot{self.token}/{methode}", data=daten, files=dateien,
-                              timeout=frist)
+        for versuch in range(4):  # Telegram trennt gelegentlich die Verbindung: kurz warten, neu versuchen
+            try:
+                for f in (dateien or {}).values():
+                    f.seek(0)
+                resp = self.http.post(f"https://api.telegram.org/bot{self.token}/{methode}", data=daten,
+                                      files=dateien, timeout=frist)
+                break
+            except (requests.exceptions.ConnectionError, requests.exceptions.Timeout):
+                if versuch == 3:
+                    raise
+                time.sleep(5 * (versuch + 1))
         ergebnis = resp.json() if resp.headers.get("content-type", "").startswith("application/json") else {}
         if not ergebnis.get("ok"):
             raise RuntimeError(f"Telegram {methode}: HTTP {resp.status_code} {str(ergebnis)[:200]}")
