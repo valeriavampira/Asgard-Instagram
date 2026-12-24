@@ -10,56 +10,147 @@
   "heute_bild": {},
   "token_erneuert": "2026-12-17",
   "profil": {
-    "thema": "Exploring Nordic mythology from the Viking era, based on canonical sources like the Edda",
+    "thema": "Exploring the fascinating world of Nordic mythology and its legendary stories",
     "stil": "factual and helpful",
-    "bildstil": "muted colors, dramatic lighting, reminiscent of Scandinavian landscapes",
-    "bildmotiv": "Norse gods and goddesses in mythical Scandinavian landscapes and scenes",
+    "bildstil": "mystical, dark, and moody Nordic landscapes",
+    "bildmotiv": "Norse gods and goddesses in mythical Scandinavian environments",
     "hashtags": [
       "#nordicmythology",
       "#vikingera",
       "#scandinavianfolklore",
-      "#edda",
-      "#icelandicmythology",
+      "#icelandicmyths",
       "#norwegianmythology",
-      "#loki",
-      "#thor"
+      "#edda",
+      "#mythicalcreatures",
+      "#norsegods"
     ],
     "suchbegriffe": [
-      "Norse mythology",
+      "Nordic mythology",
       "Viking era",
       "Scandinavian folklore",
-      "Edda",
-      "Icelandic mythology"
+      "Icelandic myths",
+      "Norwegian mythology"
     ],
     "suchbegriffe_englisch": [],
-    "hash": "f4f6e5a5bdfd"
+    "hash": "2b59251e8d9a"
   },
   "wiki_benutzt": [
     "erz:The Origin of Mjolnir",
     "edda:fenrir"
   ],
   "freigabe": {
-    "datum": "2026-12-22",
-    "status": "gepostet",
-    "schluessel": "eb0bb9fa",
-    "nachricht": 4,
+    "datum": "2026-12-24",
+    "status": "wartet",
+    "schluessel": "10a5e2cb",
+    "nachricht": 7,
     "posts": {
       "reel": {
         "typ": "reel",
-        "datei": "ausgabe/reel_20261222_0210.mp4",
-        "titelbild": "ausgabe/reel_20261222_0210_titel.jpg",
-        "text": "Los dioses criaron a Fenrir, el lobo que un día los va a devorar.",
+        "datei": "ausgabe/reel_20261224_1402.mp4",
+        "titelbild": "ausgabe/reel_20261224_1402_titel.jpg",
+        "text": "Mucho antes de la Navidad, los vikingos ya tenían su fiesta de invierno: el Yule.",
+        "skript": {
+          "geeignet": true,
+          "titel": "Yule, la Navidad de los vikingos",
+          "hook": {
+            "text": "Mucho antes de la Navidad, los vikingos ya tenían su fiesta de invierno: el Yule.",
+            "bild": "a Viking Age longhouse in deep snow at night, warm firelight glowing from the open door, stars above"
+          },
+          "szenen": [
+            {
+              "text": "En pleno invierno, con días cortísimos y noches heladas, los pueblos del norte celebraban el *Yule*.",
+              "bild": "a snowy Scandinavian landscape at midwinter, a pale low sun just above the horizon, a few turf houses"
+            },
+            {
+              "text": "Las familias y los vecinos se reunían en las casas largas para hacer grandes *banquetes*.",
+              "bild": "a long wooden feast table with roast meat, bread and drinking horns beside a big fire in a Viking longhouse, a few people in the background"
+            },
+            {
+              "text": "Las sagas cuentan que se ofrecían animales a los dioses y se brindaba con cerveza en su *honor*.",
+              "bild": "a Viking chieftain raising a drinking horn beside a fire in a longhouse, warm light"
+            },
+            {
+              "text": "El primer brindis era para Odín, por la victoria. Después, para Njord y Frey, por buenas cosechas y *paz*.",
+              "bild": "two drinking horns raised in a toast above a feast table, firelight, Viking longhouse",
+              "pruefen": "two drinking horns raised in a toast, no faces needed"
+            },
+            {
+              "text": "Por eso, uno de los nombres de Odín es *Jólnir*, que significa \"el del Yule\".",
+              "bild": "Odin, standing in the snow at night under the northern lights, holding a spear",
+              "pruefen": "Odin has only one eye (eye patch or closed empty socket) and a wide-brimmed European traveller's hat, not a conical hat"
+            },
+            {
+              "text": "En la víspera del Yule, los guerreros apoyaban la mano sobre un jabalí sagrado y hacían *juramentos*.",
+              "bild": "a Viking warrior resting one hand on the back of a large wild boar in a torch-lit longhouse",
+              "pruefen": "one boar with four legs and one warrior with two arms",
+              "bild_einfach": "a large wild boar standing in a torch-lit Viking longhouse"
+            },
+            {
+              "text": "Y el folclore escandinavo cuenta que en esas noches Odín cabalgaba por el cielo con la *Cacería Salvaje*.",
+              "bild": "ghostly riders on horses galloping across a stormy night sky above snowy mountains"
+            },
+            {
+              "text": "Pero en el siglo X, el rey Haakon el Bueno de Noruega, que era *cristiano*, cambió las cosas.",
+              "bild": "a Viking Age king with a short beard, a simple crown and a small cross pendant, sitting on a wooden throne in a hall"
+            },
+            {
+              "text": "Ordenó por ley que el Yule se celebrara al mismo tiempo que la *Navidad* de los cristianos.",
+              "bild": "a small wooden stave church in the snow at night, candlelight in its small windows"
+            },
+            {
+              "text": "Cada casa tenía que preparar su cerveza y celebrar mientras durara. Quien no lo hacía, pagaba una *multa*.",
+              "bild": "wooden barrels of ale and drinking horns on a table in a snowy Viking farmhouse, firelight"
+            },
+            {
+              "text": "Con los siglos, las dos fiestas se mezclaron. Por eso en Escandinavia la Navidad todavía se llama *Jul*.",
+              "bild": "a cozy Scandinavian farmhouse in the snow with candles glowing in the windows at night"
+            },
+            {
+              "text": "Y en inglés, la época de Navidad se sigue llamando *Yuletide*. El nombre vikingo nunca desapareció.",
+              "bild": "a snowy village at night with warm glowing windows and lanterns, pine trees"
+            }
+          ],
+          "frage": "¿Vos brindarías por Odín o por Frey?",
+          "hashtags": [
+            "#yule",
+            "#navidad"
+          ],
+          "quelle_art": "edda",
+          "quelle": "las sagas nórdicas (Heimskringla)",
+          "merken": [
+            "edda:yule"
+          ],
+          "quelle_projekt": "edda",
+          "quelle_artikel": "",
+          "wiki_bild": "Yule"
+        },
         "merken": [
-          "edda:fenrir"
+          "edda:yule"
         ],
-        "caption": "Los dioses criaron a Fenrir, el lobo que un día los va a devorar.\n\n¿Tyr fue un héroe o un ingenuo? 👇\n\nBasado en la Edda prosaica (Gylfaginning XXXIV). Imágenes generadas con IA.\n\n#fenrir #tyr #mitologianordica #vikingos #asgard #santelmo #buenosaires",
+        "bildquellen": [
+          "ki",
+          "ki",
+          "ki",
+          "ki",
+          "ki",
+          "ki",
+          "ki",
+          "ki",
+          "ki",
+          "ki",
+          "ki",
+          "ki",
+          "ki"
+        ],
+        "dauer": 100.4,
+        "caption": "Mucho antes de la Navidad, los vikingos ya tenían su fiesta de invierno: el Yule.\n\n¿Vos brindarías por Odín o por Frey? 👇\n\nBasado en las sagas nórdicas (Heimskringla). Imágenes generadas con IA.\n\n#yule #navidad #mitologianordica #vikingos #asgard #santelmo #buenosaires",
         "hintergrund": null
       },
       "story": {
         "typ": "story",
-        "datei": "ausgabe/story_20261222_0217.jpg",
+        "datei": "ausgabe/story_20261224_1412.jpg",
         "caption": "",
-        "text": "Los dioses criaron a Fenrir, el lobo que un día los va a devorar.",
+        "text": "Mucho antes de la Navidad, los vikingos ya tenían su fiesta de invierno: el Yule.",
         "hintergrund": null
       }
     }
