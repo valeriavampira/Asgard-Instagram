@@ -4,7 +4,8 @@ settings.yml:
     daily_story:
       active: true
       start: "2026-12-28"        # erster Tag
-      time: "10:00"              # Uhrzeit (Zeitzone aus schedule → timezone)
+      days: [mon, tue, wed, thu, fri]
+      time: "17:00"              # Uhrzeit (Zeitzone aus schedule → timezone)
       folder: "content/runas"    # Bilder; Reihenfolge aus orden.txt im Ordner (ein Dateiname pro Zeile)
 
 Jedes Bild einmal pro Runde. Sind alle durch, beginnt die Reihe wieder von vorn.
@@ -21,6 +22,8 @@ from .einstellungen import AUSGABE, ROOT
 from .sprache import DATEINAME, t
 
 B, H = 1080, 1920
+TAGE = {"mon": 0, "tue": 1, "wed": 2, "thu": 3, "fri": 4, "sat": 5, "sun": 6,
+        "mo": 0, "di": 1, "mi": 2, "do": 3, "fr": 4, "sa": 5, "so": 6}
 
 
 def einstellungen():
@@ -32,8 +35,9 @@ def einstellungen():
     if not roh.get("active"):
         return None
     h, _, m = str(roh.get("time", "10:00")).partition(":")
+    tage = [TAGE[str(x).lower()[:3]] for x in roh.get("days") or list(TAGE)[:7] if str(x).lower()[:3] in TAGE]
     return {"start": date.fromisoformat(str(roh.get("start"))), "stunde": int(h), "minute": int(m or 0),
-            "ordner": os.path.join(ROOT, str(roh.get("folder", "content/runas")))}
+            "tage": tage, "ordner": os.path.join(ROOT, str(roh.get("folder", "content/runas")))}
 
 
 def reihenfolge(ordner):
@@ -65,7 +69,7 @@ def story_bild(quelle, ziel):
 def faellig(cfg, verlauf, jetzt):
     """Name des heute zu postenden Bildes oder None."""
     e = einstellungen()
-    if not e or jetzt.date() < e["start"]:
+    if not e or jetzt.date() < e["start"] or jetzt.weekday() not in e["tage"]:
         return None
     st = verlauf.get("tagesstory") or {}
     if st.get("zuletzt") == jetzt.date().isoformat():

@@ -247,5 +247,6 @@ own_media:
 daily_story:
   active: true
   start: "2026-12-28"
-  time: "10:00"
+  days: [mon, tue, wed, thu, fri]
+  time: "17:00"
   folder: "content/runas"
