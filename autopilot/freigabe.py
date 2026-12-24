@@ -98,7 +98,12 @@ class Telegram:
 def postzeit(cfg, jetzt):
     """Heutige Reel-Zeit als datetime, oder None wenn heute kein Reel-Tag ist."""
     plan = cfg["plan"]["reel"]
-    if not plan["aktiv"] or jetzt.weekday() not in plan["tage"]:
+    # Ein fertiges Reel für ein bestimmtes Datum (content/fertig/JJJJ-MM-TT/) macht den Tag zum Reel-Tag,
+    # z.B. ein Fest-Reel an einem Freitag. Gepostet wird zur üblichen Uhrzeit, ebenfalls nur nach Freigabe.
+    from .einstellungen import INHALTE
+
+    extra = os.path.isfile(os.path.join(INHALTE, "fertig", jetzt.date().isoformat(), "posts.json"))
+    if not plan["aktiv"] or (jetzt.weekday() not in plan["tage"] and not extra):
         return None
     h, m = plan["uhrzeit"]
     return jetzt.replace(hour=h, minute=m, second=0, microsecond=0)

@@ -1795,5 +1795,104 @@
       "#yule",
       "#navidad"
     ]
+  },
+  "jul-folclore": {
+    "titulo": "El folclore nórdico de Navidad",
+    "hook": {
+      "text": "En Islandia, un gato gigante se comía a quien no estrenaba ropa en Navidad.",
+      "bild": "a huge black cat with glowing yellow eyes sitting on a snowy hill above small Icelandic turf houses at night, northern lights"
+    },
+    "szenen": [
+      {
+        "text": "Mucho antes de la Navidad cristiana, las noches de invierno del norte ya estaban llenas de *criaturas*.",
+        "bild": "a snowy Nordic landscape at midwinter night, northern lights over dark mountains and a few turf houses"
+      },
+      {
+        "text": "Empecemos en *Islandia*, donde ronda el Jólakötturinn, el gato de Yule.",
+        "bild": "small Icelandic turf houses covered in snow under green northern lights, warm light in the windows"
+      },
+      {
+        "text": "Es un gato enorme que recorre las granjas buscando a quien no recibió *ropa nueva* antes de Navidad.",
+        "bild": "a huge black cat prowling between snowy Icelandic turf farmhouses at night, glowing eyes, seen from a distance",
+        "pruefen": "one cat with four legs",
+        "bild_einfach": "a huge black cat walking through deep snow at night"
+      },
+      {
+        "text": "Por eso todos trabajaban duro para terminar la *lana* a tiempo: nadie quería que el gato lo eligiera.",
+        "bild": "two Icelandic women in old wool clothes spinning and knitting wool by an oil lamp inside a turf house"
+      },
+      {
+        "text": "El gato pertenece a *Grýla*, una ogresa de las montañas que baja en invierno buscando niños traviesos.",
+        "bild": "a giant old troll woman with a big sack over her shoulder walking down snowy mountains at dusk, seen from far away",
+        "pruefen": "one troll woman with two arms",
+        "bild_einfach": "snowy Icelandic mountains at dusk with a dark cave entrance"
+      },
+      {
+        "text": "Según la leyenda, Grýla los mete en su bolsa y se los lleva a su cueva para cocinarlos en una *olla*.",
+        "bild": "a dark mountain cave with a big iron cauldron over a fire, steam rising, no people"
+      },
+      {
+        "text": "Sus hijos son los *Jólasveinar*: trece pícaros que bajan de las montañas, uno por noche, desde el 12 de diciembre.",
+        "bild": "a few scruffy bearded men in old Icelandic wool clothes walking in a line through deep snow at night, lanterns"
+      },
+      {
+        "text": "Cada uno tiene su manía: uno roba *skyr*, otro lame las ollas y otro roba las velas.",
+        "bild": "a scruffy bearded man in old wool clothes secretly eating from a wooden tub in a dark Icelandic pantry, candlelight",
+        "pruefen": "one man with two arms"
+      },
+      {
+        "text": "Hoy los niños islandeses dejan un *zapato* en la ventana: dulces si se portaron bien, una papa si no.",
+        "bild": "a small child's leather shoe on a frosty windowsill at night, candlelight inside, snow outside"
+      },
+      {
+        "text": "Y en Año Nuevo, cuentan que los *elfos* se mudan de casa y cruzan los campos en la oscuridad.",
+        "bild": "faint glowing lantern lights moving across a snowy lava field at night under stars, no people visible"
+      },
+      {
+        "text": "Ahora vamos a *Noruega*. En las noches de Yule, la Oskoreia, una cacería de espíritus, cruzaba el cielo.",
+        "bild": "ghostly riders on horses galloping across a stormy night sky above a snowy Norwegian fjord"
+      },
+      {
+        "text": "Por eso en Nochebuena los noruegos escondían las *escobas*: brujas y espíritus podían robarlas para volar.",
+        "bild": "an old wooden broom leaning in the dim corner of a Norwegian farmhouse, snow outside the small window, candlelight"
+      },
+      {
+        "text": "En las granjas vive además el *nisse*, un pequeño espíritu de barba blanca que cuida a los animales.",
+        "bild": "a small old man with a long white beard and a red wool cap standing in a snowy farm barn next to a cow, lantern light",
+        "pruefen": "one small man with two arms, one cow with four legs",
+        "bild_einfach": "a small old man with a long white beard and a red wool cap in a snowy barn"
+      },
+      {
+        "text": "En Nochebuena le dejan un plato de *gachas* con manteca. Si se olvidan, el nisse se venga.",
+        "bild": "a wooden bowl of porridge with a lump of butter on the floor of a barn, a candle beside it, straw"
+      },
+      {
+        "text": "En *Suecia*, el símbolo de estas fiestas es el Julbock, la cabra de Yule hecha de paja.",
+        "bild": "a large straw goat decoration with red ribbons standing in a snowy Swedish village square at night",
+        "pruefen": "one straw goat with four legs"
+      },
+      {
+        "text": "Muchos la relacionan con las cabras de *Thor*, que tiraban de su carro por el cielo.",
+        "bild": "two large goats pulling a wooden chariot across a stormy sky with lightning",
+        "pruefen": "two goats, each with four legs"
+      },
+      {
+        "text": "Antes, jóvenes disfrazados de cabra iban de casa en casa pidiendo comida y *cerveza*.",
+        "bild": "villagers wearing goat masks and fur coats knocking on a farmhouse door in the snow at night, torches"
+      },
+      {
+        "text": "Y en *Finlandia*, Papá Noel se llama Joulupukki, que significa literalmente \"la cabra de Yule\".",
+        "bild": "a log cabin in a snowy Finnish forest at night with smoke from the chimney and warm windows"
+      },
+      {
+        "text": "Con los siglos, la Navidad cristiana se mezcló con todo esto. Pero el gato, los pícaros y la cabra siguen *vivos*.",
+        "bild": "a cozy snowy Scandinavian village at night with candles in every window"
+      }
+    ],
+    "frage": "¿Quién te da más miedo: el gato o Grýla?",
+    "hashtags": [
+      "#yule",
+      "#navidad"
+    ]
   }
 }
