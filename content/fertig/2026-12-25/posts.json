@@ -1,0 +1,20 @@
+{
+  "reel": {
+    "typ": "reel",
+    "datei": "ausgabe/reel_20261224_1436.mp4",
+    "titelbild": "ausgabe/reel_20261224_1436_titel.jpg",
+    "text": "En Islandia, un gato gigante se comía a quien no estrenaba ropa en Navidad.",
+    "merken": [
+      "edda:jul-folclore"
+    ],
+    "caption": "En Islandia, un gato gigante se comía a quien no estrenaba ropa en Navidad.\n\n¿Quién te da más miedo: el gato o Grýla? 👇\n\nBasado en el folclore escandinavo e islandés. Imágenes generadas con IA.\n\n#yule #navidad #mitologianordica #vikingos #asgard #santelmo #buenosaires",
+    "hintergrund": null
+  },
+  "story": {
+    "typ": "story",
+    "datei": "ausgabe/story_20261224_1447.jpg",
+    "caption": "",
+    "text": "En Islandia, un gato gigante se comía a quien no estrenaba ropa en Navidad.",
+    "hintergrund": null
+  }
+}

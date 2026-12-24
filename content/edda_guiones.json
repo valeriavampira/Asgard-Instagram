@@ -1823,13 +1823,13 @@
       },
       {
         "text": "El gato pertenece a *Grýla*, una ogresa de las montañas que baja en invierno buscando niños traviesos.",
-        "bild": "a giant old troll woman with a big sack over her shoulder walking down snowy mountains at dusk, seen from far away",
-        "pruefen": "one troll woman with two arms",
+        "bild": "Grýla, a giant old troll woman with a big sack over her shoulder, walking down snowy mountains at dusk, seen from far away",
+        "pruefen": "one huge troll woman with a sack, no other people",
         "bild_einfach": "snowy Icelandic mountains at dusk with a dark cave entrance"
       },
       {
         "text": "Según la leyenda, Grýla los mete en su bolsa y se los lleva a su cueva para cocinarlos en una *olla*.",
-        "bild": "a dark mountain cave with a big iron cauldron over a fire, steam rising, no people"
+        "bild": "an empty dark mountain cave with a big iron cauldron over a fire, steam rising, nobody in the cave"
       },
       {
         "text": "Sus hijos son los *Jólasveinar*: trece pícaros que bajan de las montañas, uno por noche, desde el 12 de diciembre.",
@@ -1846,7 +1846,7 @@
       },
       {
         "text": "Y en Año Nuevo, cuentan que los *elfos* se mudan de casa y cruzan los campos en la oscuridad.",
-        "bild": "faint glowing lantern lights moving across a snowy lava field at night under stars, no people visible"
+        "bild": "faint glowing lantern lights moving across an empty snowy lava field at night under stars, nobody visible"
       },
       {
         "text": "Ahora vamos a *Noruega*. En las noches de Yule, la Oskoreia, una cacería de espíritus, cruzaba el cielo.",
@@ -1873,8 +1873,8 @@
       },
       {
         "text": "Muchos la relacionan con las cabras de *Thor*, que tiraban de su carro por el cielo.",
-        "bild": "two large goats pulling a wooden chariot across a stormy sky with lightning",
-        "pruefen": "two goats, each with four legs"
+        "bild": "two large billy goats pulling a small wooden chariot across a stormy sky with lightning",
+        "pruefen": "two goats pulling a chariot, each goat with four legs"
       },
       {
         "text": "Antes, jóvenes disfrazados de cabra iban de casa en casa pidiendo comida y *cerveza*.",
