@@ -1,0 +1,25 @@
+# Orden del Futhark antiguo: una runa por día en la story (settings.yml -> daily_story)
+fehu.jpg
+uroz.jpg
+thurisaz.jpg
+ansus.jpg
+raido.jpg
+kaunaz.jpg
+gebo.jpg
+wunjo.jpg
+hagalaz.jpg
+nauthiz.jpg
+isa.jpg
+jera.jpg
+eiwhaz.jpg
+perthro.jpg
+algiz.jpg
+sowilo.jpg
+thiwaz.jpg
+bercano.jpg
+ehwaz.jpg
+mannaz.jpg
+laguz.jpg
+inguz.jpg
+daghaz.jpg
+othala.jpg

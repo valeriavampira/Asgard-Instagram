@@ -695,6 +695,8 @@ def lauf(aktion, bereitstellen=None):
                 freigabe_fehler = freigabe_lauf(cfg, bereitstellen)
             finally:
                 verlauf = inhalte.verlauf_laden()
+        freigabe_fehler = max(freigabe_fehler, tagesstory_lauf(cfg, bereitstellen))
+        verlauf = inhalte.verlauf_laden()
         typen = inhalte.faellig(cfg, verlauf, _jetzt(cfg))
         if freigabe.eingerichtet() and cfg["plan"]["reel"]["aktiv"]:
             typen = [x for x in typen if x not in ("reel", "story")]
@@ -746,6 +748,36 @@ def lauf(aktion, bereitstellen=None):
     finally:
         verlauf_sichern()
     return fehler or freigabe_fehler
+
+
+def tagesstory_lauf(cfg, bereitstellen):
+    """Tägliche Story aus einem Ordner (tagesstory.py). Gibt 1 bei Fehler zurück, sonst 0."""
+    from . import tagesstory
+
+    verlauf = inhalte.verlauf_laden()
+    jetzt = _jetzt(cfg)
+    if not tagesstory.faellig(cfg, verlauf, jetzt):
+        return 0
+    try:
+        token = _token()
+        uid = instagram.konto_pruefen(token, cfg["instagram_name"], cfg["instagram_konto_id"])
+        name = tagesstory.lauf(cfg, verlauf, jetzt, bereitstellen, token, uid, instagram.veroeffentlichen,
+                               inhalte.verlauf_speichern)
+        if name:
+            _zusammenfassung(f"✅ Story: {name}")
+            from . import freigabe
+
+            if freigabe.eingerichtet():
+                try:
+                    freigabe.Telegram().text(t(f"✅ Tages-Story gepostet: {os.path.splitext(name)[0]}",
+                                               f"✅ Daily story posted: {os.path.splitext(name)[0]}"))
+                except Exception:  # noqa: BLE001 - nur eine Info
+                    pass
+        return 0
+    except Exception as exc:  # noqa: BLE001 - Fehler melden, nächster Lauf versucht es erneut
+        print(f"::error::{exc}")
+        _zusammenfassung(f"❌ Story: {exc}")
+        return 1
 
 
 def freigabe_lauf(cfg, bereitstellen):

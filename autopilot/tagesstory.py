@@ -1,0 +1,99 @@
+"""Tägliche Story aus einem Bilder-Ordner, der Reihe nach (z.B. die 24 Runen des Futhark).
+
+settings.yml:
+    daily_story:
+      active: true
+      start: "2026-12-28"        # erster Tag
+      time: "10:00"              # Uhrzeit (Zeitzone aus schedule → timezone)
+      folder: "content/runas"    # Bilder; Reihenfolge aus orden.txt im Ordner (ein Dateiname pro Zeile)
+
+Jedes Bild wird genau einmal gepostet. Sind alle durch, endet die Reihe (kein Neustart).
+Läuft gerade eine Reel-Freigabe (Reel wartet oder ist freigegeben), wird die Story erst danach gepostet,
+damit die Dateien des Reels im Branch "media" bleiben.
+"""
+import os
+from datetime import date
+
+import yaml
+from PIL import Image, ImageFilter
+
+from .einstellungen import AUSGABE, ROOT
+from .sprache import DATEINAME, t
+
+B, H = 1080, 1920
+
+
+def einstellungen():
+    try:
+        with open(os.path.join(ROOT, DATEINAME), encoding="utf-8") as f:
+            roh = (yaml.safe_load(f) or {}).get("daily_story") or {}
+    except OSError:
+        return None
+    if not roh.get("active"):
+        return None
+    h, _, m = str(roh.get("time", "10:00")).partition(":")
+    return {"start": date.fromisoformat(str(roh.get("start"))), "stunde": int(h), "minute": int(m or 0),
+            "ordner": os.path.join(ROOT, str(roh.get("folder", "content/runas")))}
+
+
+def reihenfolge(ordner):
+    datei = os.path.join(ordner, "orden.txt")
+    if os.path.exists(datei):
+        with open(datei, encoding="utf-8") as f:
+            namen = [z.strip() for z in f if z.strip() and not z.startswith("#")]
+    else:
+        namen = sorted(n for n in os.listdir(ordner) if n.lower().endswith((".png", ".jpg", ".jpeg", ".webp")))
+    return [n for n in namen if os.path.exists(os.path.join(ordner, n))]
+
+
+def story_bild(quelle, ziel):
+    """Quadratisches Bild mittig auf 1080x1920, Hintergrund: dasselbe Bild stark vergrößert, unscharf, dunkel."""
+    bild = Image.open(quelle).convert("RGBA")
+    grund = Image.new("RGBA", bild.size, (20, 15, 10, 255))
+    grund.alpha_composite(bild)
+    bild = grund.convert("RGB")
+    hinten = bild.resize((H, H)).crop(((H - B) // 2, 0, (H - B) // 2 + B, H))
+    hinten = hinten.resize((B // 4, H // 4)).filter(ImageFilter.GaussianBlur(12)).resize((B, H))
+    hinten = Image.blend(hinten, Image.new("RGB", (B, H), (0, 0, 0)), 0.55)
+    breite = 1000
+    vorne = bild.resize((breite, int(bild.height * breite / bild.width)), Image.LANCZOS)
+    hinten.paste(vorne, ((B - breite) // 2, (H - vorne.height) // 2))
+    hinten.save(ziel, "JPEG", quality=92)
+    return ziel
+
+
+def faellig(cfg, verlauf, jetzt):
+    """Name des heute zu postenden Bildes oder None."""
+    e = einstellungen()
+    if not e or jetzt.date() < e["start"]:
+        return None
+    st = verlauf.get("tagesstory") or {}
+    if st.get("zuletzt") == jetzt.date().isoformat():
+        return None
+    if (jetzt.hour, jetzt.minute) < (e["stunde"], e["minute"]):
+        return None
+    freigabe = verlauf.get("freigabe") or {}
+    if freigabe.get("datum") == jetzt.date().isoformat() and freigabe.get("status") in ("wartet", "frei"):
+        return None  # erst nach dem Reel, sonst fehlen dessen Dateien im Branch media
+    offen = [n for n in reihenfolge(e["ordner"]) if n not in st.get("benutzt", [])]
+    return offen[0] if offen else None
+
+
+def lauf(cfg, verlauf, jetzt, bereitstellen, token, uid, veroeffentlichen, speichern):
+    """Postet die heutige Story, falls fällig. Gibt den Namen zurück oder None."""
+    name = faellig(cfg, verlauf, jetzt)
+    if not name:
+        return None
+    e = einstellungen()
+    os.makedirs(AUSGABE, exist_ok=True)
+    datei = os.path.join(AUSGABE, f"tagesstory_{os.path.splitext(name)[0]}_{jetzt:%Y%m%d}.jpg")
+    story_bild(os.path.join(e["ordner"], name), datei)
+    bereitstellen()
+    post = {"typ": "story", "datei": os.path.relpath(datei, ROOT), "caption": "", "text": name}
+    veroeffentlichen(token, uid, post)
+    st = verlauf.setdefault("tagesstory", {})
+    st["zuletzt"] = jetzt.date().isoformat()
+    st["benutzt"] = st.get("benutzt", []) + [name]
+    speichern(verlauf)
+    print(t(f"✅ Tages-Story gepostet: {name}", f"✅ Daily story posted: {name}"))
+    return name

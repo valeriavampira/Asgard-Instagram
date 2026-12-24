@@ -241,3 +241,11 @@ own_media:
   # Write a text into the Reel? (true/false). Where it comes from is set above under "texts".
   # With false the caption consists only of the hashtags.
   show_text: true
+
+# Daily story: one image per day from a folder, in order (each image only once)
+#   start = first day, time = posting time, folder = images; order from orden.txt in the folder
+daily_story:
+  active: true
+  start: "2026-12-28"
+  time: "10:00"
+  folder: "content/runas"
