@@ -40,7 +40,7 @@
   ],
   "freigabe": {
     "datum": "2026-12-24",
-    "status": "wartet",
+    "status": "frei",
     "schluessel": "10a5e2cb",
     "nachricht": 7,
     "posts": {
@@ -155,5 +155,5 @@
       }
     }
   },
-  "telegram_offset": 142054187
+  "telegram_offset": 142054196
 }
