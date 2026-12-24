@@ -7,7 +7,7 @@ settings.yml:
       time: "10:00"              # Uhrzeit (Zeitzone aus schedule → timezone)
       folder: "content/runas"    # Bilder; Reihenfolge aus orden.txt im Ordner (ein Dateiname pro Zeile)
 
-Jedes Bild wird genau einmal gepostet. Sind alle durch, endet die Reihe (kein Neustart).
+Jedes Bild einmal pro Runde. Sind alle durch, beginnt die Reihe wieder von vorn.
 Läuft gerade eine Reel-Freigabe (Reel wartet oder ist freigegeben), wird die Story erst danach gepostet,
 damit die Dateien des Reels im Branch "media" bleiben.
 """
@@ -75,8 +75,9 @@ def faellig(cfg, verlauf, jetzt):
     freigabe = verlauf.get("freigabe") or {}
     if freigabe.get("datum") == jetzt.date().isoformat() and freigabe.get("status") in ("wartet", "frei"):
         return None  # erst nach dem Reel, sonst fehlen dessen Dateien im Branch media
-    offen = [n for n in reihenfolge(e["ordner"]) if n not in st.get("benutzt", [])]
-    return offen[0] if offen else None
+    alle = reihenfolge(e["ordner"])
+    offen = [n for n in alle if n not in st.get("benutzt", [])]
+    return offen[0] if offen else (alle[0] if alle else None)  # alle durch: von vorn
 
 
 def lauf(cfg, verlauf, jetzt, bereitstellen, token, uid, veroeffentlichen, speichern):
@@ -93,7 +94,11 @@ def lauf(cfg, verlauf, jetzt, bereitstellen, token, uid, veroeffentlichen, speic
     veroeffentlichen(token, uid, post)
     st = verlauf.setdefault("tagesstory", {})
     st["zuletzt"] = jetzt.date().isoformat()
-    st["benutzt"] = st.get("benutzt", []) + [name]
+    alle = reihenfolge(e["ordner"])
+    benutzt = [n for n in st.get("benutzt", []) if n in alle]
+    if set(alle) <= set(benutzt):  # Runde komplett: neue Runde beginnt mit diesem Bild
+        benutzt = []
+    st["benutzt"] = benutzt + [name]
     speichern(verlauf)
     print(t(f"✅ Tages-Story gepostet: {name}", f"✅ Daily story posted: {name}"))
     return name
