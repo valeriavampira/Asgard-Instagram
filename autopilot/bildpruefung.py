@@ -15,12 +15,12 @@ import requests
 MODELLE = [
     "@cf/meta/llama-4-scout-17b-16e-instruct",
     "@cf/mistralai/mistral-small-3.1-24b-instruct",
-    "@cf/google/gemma-3-12b-it",
 ]
 FRAGE = """You are a strict quality inspector for AI-generated images in an Instagram Reel about Norse myths.
 Intended scene: {szene}
 {pflicht}
-Inspect the image slowly, figure by figure. Then answer ONLY with this JSON:
+Inspect the image slowly, figure by figure. Then answer ONLY with this JSON (compact, no comments; for groups and
+crowds list only the 5 most prominent figures):
 {{"tiere": [{{"art": "wolf", "beine": 4}}],
   "personen": [{{"gesicht_ok": true, "arme": 2, "beine": 2}}],
   "schrift": false,
@@ -43,6 +43,7 @@ Rules for the fields:
 Do NOT complain about setting details, age or size of a figure, colours, clothing or artistic style."""
 
 _tot = set()  # Modelle, die in diesem Lauf nicht antworten
+_aussetzer = {}  # unlesbare Antworten hintereinander je Modell
 
 
 def _jpeg_base64(bild, kante=640):
@@ -61,8 +62,45 @@ def _antwort(daten):
     if isinstance(aus, (dict, list)):
         return aus
     text = str(aus or "")
-    m = re.search(r"\{.*\}", text, re.S)
-    return json.loads(m.group(0)) if m else None
+    return _json_lesen(text)
+
+
+def _json_lesen(text):
+    """Liest das JSON der Antwort, auch wenn das Modell Kommentare, Kommas zu viel oder einen abgeschnittenen
+    Schluss liefert (passiert bei Bildern mit vielen Figuren). None, wenn nichts Brauchbares drinsteht."""
+    start = text.find("{")
+    if start < 0:
+        return None
+    roh = re.sub(r"//[^\n]*", "", text[start:])
+    ende = roh.rfind("}")
+    kandidaten = [roh[:ende + 1]] if ende >= 0 else []
+    # abgeschnitten: hinter dem letzten vollständigen Eintrag schließen
+    stapel, im_text, esc, letzte = [], False, False, None
+    for i, z in enumerate(roh):
+        if im_text:
+            esc = (z == "\\") and not esc
+            if z == '"' and not esc:
+                im_text = False
+            continue
+        if z == '"':
+            im_text = True
+        elif z in "{[":
+            stapel.append("}" if z == "{" else "]")
+        elif z in "}]" and stapel:
+            stapel.pop()
+            letzte = (i, list(stapel))
+    if letzte:
+        i, rest = letzte
+        kandidaten.append(roh[:i + 1] + "".join(reversed(rest)))
+    for k in kandidaten:
+        k = re.sub(r",\s*([}\]])", r"\1", k)
+        try:
+            daten = json.loads(k)
+        except ValueError:
+            continue
+        if isinstance(daten, dict):
+            return daten
+    return None
 
 
 def pruefen(bild, szene, http=requests, pflicht=""):
@@ -80,7 +118,7 @@ def pruefen(bild, szene, http=requests, pflicht=""):
         try:
             resp = http.post(f"https://api.cloudflare.com/client/v4/accounts/{konto}/ai/run/{modell}",
                              headers={"Authorization": f"Bearer {token}"}, timeout=90,
-                             json={"messages": [{"role": "user", "content": inhalt}], "max_tokens": 300,
+                             json={"messages": [{"role": "user", "content": inhalt}], "max_tokens": 900,
                                    "temperature": 0.1})
             if not resp.ok:
                 print(f"  Bildprüfung {modell.split('/')[-1]}: HTTP {resp.status_code}")
@@ -88,8 +126,13 @@ def pruefen(bild, szene, http=requests, pflicht=""):
                 continue
             daten = _antwort(resp.json())
             if not isinstance(daten, dict) or not ({"tiere", "fehler", "pflicht_erfuellt"} & set(daten)):
-                _tot.add(modell)
+                # eine unlesbare Antwort ist kein Grund, das Modell für den ganzen Lauf abzuschalten
+                _aussetzer[modell] = _aussetzer.get(modell, 0) + 1
+                print(f"  Bildprüfung {modell.split('/')[-1]}: Antwort unlesbar")
+                if _aussetzer[modell] >= 3:
+                    _tot.add(modell)
                 continue
+            _aussetzer[modell] = 0
             return auswerten(daten, pflicht)
         except Exception as exc:  # noqa: BLE001 - nächstes Prüfmodell
             print(f"  Bildprüfung {modell.split('/')[-1]}: {type(exc).__name__}")
