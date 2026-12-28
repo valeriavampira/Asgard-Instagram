@@ -1,0 +1,33 @@
+name: Musik-Proben (einmalig)
+on:
+  push:
+    branches: [musik-proben]
+permissions:
+  contents: write
+jobs:
+  musik:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Musik erzeugen
+        env:
+          KEY: ${{ secrets.POLLINATIONS_API_KEY }}
+        run: |
+          mkdir -p content/musik
+          erzeugen() {
+            name="$1"; prompt="$2"
+            enc=$(python3 -c "import urllib.parse,sys;print(urllib.parse.quote(sys.argv[1]))" "$prompt")
+            code=$(curl -s -o "content/musik/$name.mp3" -w "%{http_code}" --max-time 300 \
+              -H "Authorization: Bearer $KEY" \
+              "https://gen.pollinations.ai/audio/$enc?model=elevenlabs/music-v2.5&duration=16&instrumental=true")
+            echo "$name: HTTP $code, $(stat -c %s content/musik/$name.mp3) Bytes, $(file -b content/musik/$name.mp3 | cut -c1-60)"
+            if [ "$code" != "200" ]; then head -c 400 "content/musik/$name.mp3"; echo; rm -f "content/musik/$name.mp3"; fi
+          }
+          erzeugen nordisch_1 "Epic Nordic cinematic film score, instrumental only. Deep thunderous war drums, low male choir humming without words, dark string ostinato, powerful brass horns swelling. Slow, majestic and ominous, like the gates of Valhalla opening. No folk instruments, no fiddle, no flute, no lyre, no vocals with lyrics. Starts with a strong hit, builds for 16 seconds."
+          erzeugen nordisch_2 "Epic dark Viking cinematic trailer music, instrumental only. Massive taiko-style drums and frame drums, deep cello and double bass, distant horn calls, wordless deep choir, rising tension. Heroic and mysterious, modern orchestral sound. No folk instruments, no fiddle, no flute, no tagelharpa, no lyrics. 16 seconds, strong from the first second."
+          erzeugen nordisch_3 "Epic Norse mythology cinematic ambience, instrumental only. Slow heavy drum pulse like a heartbeat, icy atmospheric synth pads, sweeping strings, solemn low brass, wordless choir, cold northern wind texture. Majestic, mystical and powerful. No folk instruments, no fiddle, no flute, no lyrics. 16 seconds, already full at the start."
+          ls -la content/musik
+      - name: Speichern
+        run: |
+          git config user.name "Claude"; git config user.email "noreply@anthropic.com"
+          git add content/musik && git commit -m "Musik-Proben" && git push || echo "nichts zu speichern"
