@@ -13,6 +13,7 @@ Läuft gerade eine Reel-Freigabe (Reel wartet oder ist freigegeben), wird die St
 damit die Dateien des Reels im Branch "media" bleiben.
 """
 import os
+import subprocess
 from datetime import date
 
 import yaml
@@ -37,7 +38,9 @@ def einstellungen():
     h, _, m = str(roh.get("time", "10:00")).partition(":")
     tage = [TAGE[str(x).lower()[:3]] for x in roh.get("days") or list(TAGE)[:7] if str(x).lower()[:3] in TAGE]
     return {"start": date.fromisoformat(str(roh.get("start"))), "stunde": int(h), "minute": int(m or 0),
-            "tage": tage, "ordner": os.path.join(ROOT, str(roh.get("folder", "content/runas")))}
+            "tage": tage, "ordner": os.path.join(ROOT, str(roh.get("folder", "content/runas"))),
+            "musik": os.path.join(ROOT, str(roh["music"])) if roh.get("music") else None,
+            "dauer": int(roh.get("seconds", 15))}
 
 
 def reihenfolge(ordner):
@@ -64,6 +67,21 @@ def story_bild(quelle, ziel):
     hinten.paste(vorne, ((B - breite) // 2, (H - vorne.height) // 2))
     hinten.save(ziel, "JPEG", quality=92)
     return ziel
+
+
+def story_video(bild, musik, ziel, dauer=15):
+    """Macht aus dem Story-Bild ein kurzes Video: langsamer Zoom, Musik mit Ein- und Ausblenden."""
+    from . import video
+    video.ffmpeg_bereit()
+    fps, frames = 30, dauer * 30
+    befehl = ["ffmpeg", "-y", "-loglevel", "error", "-loop", "1", "-framerate", str(fps), "-i", bild,
+              "-stream_loop", "-1", "-i", musik, "-filter_complex",
+              f"[0:v]scale=2160:3840,zoompan=z='1+0.06*on/{frames}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)'"
+              f":d={frames}:s=1080x1920:fps={fps},format=yuv420p[v];"
+              f"[1:a]afade=t=in:d=0.3,afade=t=out:st={dauer - 1.5}:d=1.5,loudnorm=I=-14:TP=-1.5[a]",
+              "-map", "[v]", "-map", "[a]", "-t", str(dauer), "-c:v", "libx264", "-preset", "veryfast",
+              "-crf", "20", "-c:a", "aac", "-b:a", "160k", "-ar", "44100", "-movflags", "+faststart", ziel]
+    subprocess.run(befehl, check=True)
 
 
 def faellig(cfg, verlauf, jetzt):
@@ -93,6 +111,10 @@ def lauf(cfg, verlauf, jetzt, bereitstellen, token, uid, veroeffentlichen, speic
     os.makedirs(AUSGABE, exist_ok=True)
     datei = os.path.join(AUSGABE, f"tagesstory_{os.path.splitext(name)[0]}_{jetzt:%Y%m%d}.jpg")
     story_bild(os.path.join(e["ordner"], name), datei)
+    if e.get("musik") and os.path.exists(e["musik"]):
+        bild, datei = datei, datei[:-4] + ".mp4"
+        story_video(bild, e["musik"], datei, e["dauer"])
+        os.remove(bild)
     bereitstellen()
     post = {"typ": "story", "datei": os.path.relpath(datei, ROOT), "caption": "", "text": name}
     veroeffentlichen(token, uid, post)

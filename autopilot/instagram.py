@@ -154,6 +154,8 @@ def _container(uid, token, post, url):
     daten = {"access_token": token}
     if post["typ"] == "reel":
         daten.update(media_type="REELS", video_url=url, caption=post["caption"])
+    elif post["typ"] == "story" and str(post.get("datei", "")).lower().endswith(".mp4"):
+        daten.update(media_type="STORIES", video_url=url)
     elif post["typ"] == "story":
         daten.update(media_type="STORIES", image_url=url)
     else:
