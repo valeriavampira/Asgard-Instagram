@@ -1,0 +1,20 @@
+{
+  "reel": {
+    "typ": "reel",
+    "datei": "ausgabe/reel_20261229_1405.mp4",
+    "titelbild": "ausgabe/reel_20261229_1405_titel.jpg",
+    "text": "Thor se despertó una mañana y su martillo ya no estaba.",
+    "merken": [
+      "edda:thrym"
+    ],
+    "caption": "Thor se despertó una mañana y su martillo ya no estaba.\n\n¿El plan de Loki fue genial o absurdo? 👇\n\nBasado en la Edda poética (Þrymskviða). Imágenes generadas con IA.\n\n#thor #mjolnir #mitologianordica #vikingos #asgard #santelmo #buenosaires",
+    "hintergrund": null
+  },
+  "story": {
+    "typ": "story",
+    "datei": "ausgabe/story_20261229_1413.jpg",
+    "caption": "",
+    "text": "Thor se despertó una mañana y su martillo ya no estaba.",
+    "hintergrund": null
+  }
+}
