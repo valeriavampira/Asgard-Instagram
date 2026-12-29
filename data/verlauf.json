@@ -41,27 +41,118 @@
     "edda:jul-folclore"
   ],
   "freigabe": {
-    "datum": "2026-12-25",
-    "status": "gepostet",
-    "schluessel": "d60cbced",
-    "nachricht": 11,
+    "datum": "2026-12-29",
+    "status": "wartet",
+    "schluessel": "337a2552",
+    "nachricht": 15,
     "posts": {
       "reel": {
         "typ": "reel",
-        "datei": "ausgabe/reel_20261224_1436.mp4",
-        "titelbild": "ausgabe/reel_20261224_1436_titel.jpg",
-        "text": "En Islandia, un gato gigante se comía a quien no estrenaba ropa en Navidad.",
+        "datei": "ausgabe/reel_20261229_1405.mp4",
+        "titelbild": "ausgabe/reel_20261229_1405_titel.jpg",
+        "text": "Thor se despertó una mañana y su martillo ya no estaba.",
+        "skript": {
+          "geeignet": true,
+          "titel": "Thor vestido de novia",
+          "hook": {
+            "text": "Thor se despertó una mañana y su martillo ya no estaba.",
+            "bild": "Thor, a muscular red-bearded god, sitting up in bed in a wooden Viking hall at dawn, looking around in shock, his hands empty",
+            "pruefen": "the red-bearded man has empty hands and there is NO hammer anywhere in the image"
+          },
+          "szenen": [
+            {
+              "text": "Furioso, Thor le contó a Loki que alguien le había robado *Mjölnir*, el martillo que protegía a los dioses.",
+              "bild": "Thor shouting in rage in a Viking hall while Loki, a slender red-haired trickster, listens with a sly smile"
+            },
+            {
+              "text": "Loki pidió prestado el manto de plumas de Freya y voló hasta el mundo de los *gigantes*.",
+              "bild": "Loki flying in a cloak of falcon feathers over snowy mountains towards the land of the giants",
+              "bild_einfach": "a falcon flying over snowy mountains at dusk"
+            },
+            {
+              "text": "Ahí lo encontró al gigante Thrym, que confesó todo: había escondido el martillo ocho leguas bajo *tierra*.",
+              "bild": "the frost giant Thrym sitting on a mound outside his hall, braiding golden collars for his dogs, grinning"
+            },
+            {
+              "text": "Y solo lo iba a devolver si le daban a la diosa Freya como *esposa*.",
+              "bild": "a huge frost giant laughing in front of his stone hall, Loki in falcon form landing before him"
+            },
+            {
+              "text": "Cuando Freya escuchó el trato, se enfureció tanto que su famoso collar de oro se *rompió*.",
+              "bild": "the goddess Freyja with long golden hair in a furious rage, her golden necklace bursting apart"
+            },
+            {
+              "text": "Entonces Heimdall tuvo una idea: que Thor fuera disfrazado de novia, con velo, joyas y el collar de *Freya*.",
+              "bild": "the gods dressing Thor in a bridal gown and veil in a Viking hall, Thor looking deeply annoyed",
+              "bild_einfach": "Thor, a muscular red-bearded god, wearing a white bridal veil and a golden necklace, looking annoyed, in a Viking hall",
+              "pruefen": "a red-bearded muscular man wearing a bridal veil"
+            },
+            {
+              "text": "Thor se negó, pero Loki le recordó que sin el martillo los gigantes iban a conquistar *Asgard*.",
+              "bild": "Thor in a bridal veil arguing with Loki, gods laughing behind them"
+            },
+            {
+              "text": "En el banquete de bodas, la novia se comió un buey entero, ocho salmones y tres barriles de *hidromiel*.",
+              "bild": "Thor in disguise as a bride, a huge muscular man with a big red beard visible under a white bridal veil, eating a whole roast ox at a long feast table in a giant's stone hall",
+              "bild_einfach": "a veiled bride with very broad shoulders sitting at a long wooden feast table with a whole roast ox in front of her, candlelight",
+              "pruefen": "the veiled bride has a big red beard visible under the veil (it is Thor in disguise)"
+            },
+            {
+              "text": "Thrym se asustó, pero Loki, disfrazado de doncella, le explicó que Freya llevaba ocho noches sin comer de los *nervios*.",
+              "bild": "Loki disguised as a bridesmaid whispering to the frost giant Thrym at a long feast table"
+            },
+            {
+              "text": "Al final Thrym mandó traer el martillo para bendecir a la novia y lo apoyó en su *regazo*.",
+              "bild": "giants placing a short-handled iron war hammer on the lap of a veiled bride with a big red beard visible under the veil",
+              "pruefen": "the veiled bride has a red beard and a hammer lies on her lap"
+            },
+            {
+              "text": "Thor sonrió bajo el velo, agarró a Mjölnir y no dejó a un solo gigante en pie en esa *boda*.",
+              "bild": "Thor throwing off his bridal veil and raising his hammer in a giant's hall, lightning flashing",
+              "bild_einfach": "Thor, a muscular red-bearded god, raising a short-handled iron war hammer in a dark hall, lightning flashing",
+              "pruefen": "the man holds exactly ONE hammer; no letters on the hammer"
+            }
+          ],
+          "frage": "¿El plan de Loki fue genial o absurdo?",
+          "hashtags": [
+            "#thor",
+            "#mjolnir"
+          ],
+          "quelle_art": "edda",
+          "quelle": "la Edda poética (Þrymskviða)",
+          "merken": [
+            "edda:thrym"
+          ],
+          "quelle_projekt": "edda",
+          "quelle_artikel": "",
+          "wiki_bild": "Þrymskviða"
+        },
         "merken": [
-          "edda:jul-folclore"
+          "edda:thrym"
         ],
-        "caption": "En Islandia, un gato gigante se comía a quien no estrenaba ropa en Navidad.\n\n¿Quién te da más miedo: el gato o Grýla? 👇\n\nBasado en el folclore escandinavo e islandés. Imágenes generadas con IA.\n\n#yule #navidad #mitologianordica #vikingos #asgard #santelmo #buenosaires",
+        "bildquellen": [
+          "ki",
+          "ki",
+          "ki",
+          "ki",
+          "ki",
+          "ki",
+          "ki",
+          "ki",
+          "ki",
+          "ki",
+          "ki",
+          "ki"
+        ],
+        "dauer": 89.9,
+        "caption": "Thor se despertó una mañana y su martillo ya no estaba.\n\n¿El plan de Loki fue genial o absurdo? 👇\n\nBasado en la Edda poética (Þrymskviða). Imágenes generadas con IA.\n\n#thor #mjolnir #mitologianordica #vikingos #asgard #santelmo #buenosaires",
         "hintergrund": null
       },
       "story": {
         "typ": "story",
-        "datei": "ausgabe/story_20261224_1447.jpg",
+        "datei": "ausgabe/story_20261229_1413.jpg",
         "caption": "",
-        "text": "En Islandia, un gato gigante se comía a quien no estrenaba ropa en Navidad.",
+        "text": "Thor se despertó una mañana y su martillo ya no estaba.",
         "hintergrund": null
       }
     }
