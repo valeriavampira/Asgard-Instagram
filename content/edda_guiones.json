@@ -1894,5 +1894,67 @@
       "#yule",
       "#navidad"
     ]
+  },
+  "thor": {
+    "titulo": "Quién es Thor",
+    "hook": {
+      "text": "Thor podía comerse a sus cabras a la noche... y a la mañana seguían vivas.",
+      "bild": "Thor, a muscular red-bearded god with braided beard, in Viking clothing, standing beside a wooden chariot with two large horned goats, stormy sky at dusk"
+    },
+    "szenen": [
+      {
+        "text": "Thor es hijo de Odín y de Jörd, la Tierra misma, y el más fuerte de todos los *dioses*.",
+        "bild": "Thor, a muscular red-bearded god with braided beard, in Viking clothing, standing on a mountain top above green valleys, powerful and calm, epic clouds behind him"
+      },
+      {
+        "text": "Es el dios del *trueno*: cuando cruza el cielo en su carro, retumba la tormenta.",
+        "bild": "a wooden chariot pulled by two goats racing through dark storm clouds, lightning around it, seen from below"
+      },
+      {
+        "text": "Su carro lo tiran dos cabras, Tanngnjóstr y *Tanngrisnir*.",
+        "bild": "two large strong goats with curved horns harnessed to a carved Viking chariot, standing on a rocky hill"
+      },
+      {
+        "text": "Si tiene hambre, las cocina, y a la mañana las revive bendiciendo sus pieles con el *martillo*.",
+        "bild": "Thor, a muscular red-bearded god with braided beard, in Viking clothing, raising a short-handled hammer over two goat hides spread on the floor of a farmhouse at dawn"
+      },
+      {
+        "text": "Vive con su esposa Sif, la del cabello de oro, en *Bilskirnir*, un salón de 540 habitaciones.",
+        "bild": "an enormous Viking longhouse hall with many roofs and carved gables on a wide plain, warm light inside, golden sunset"
+      },
+      {
+        "text": "Tiene un cinturón de fuerza, *Megingjörd*: cuando se lo pone, su fuerza crece la mitad más.",
+        "bild": "Thor, a muscular red-bearded god with braided beard, in Viking clothing, tightening a wide belt decorated with iron plates around his waist, determined face, torchlight"
+      },
+      {
+        "text": "Y unos guantes de *hierro*, porque sin ellos no puede agarrar el mango del martillo.",
+        "bild": "a pair of heavy iron gauntlets lying on a wooden table next to a short-handled war hammer, forge light"
+      },
+      {
+        "text": "Ese martillo es *Mjölnir*, y lo forjaron dos enanos, Brokk y Eitri, por una apuesta con Loki.",
+        "bild": "two bearded dwarves working at a glowing forge inside a cave, one pumping the bellows, sparks flying"
+      },
+      {
+        "text": "Loki, convertido en mosca, le picó el ojo a Brokk, y por eso el mango salió *corto*.",
+        "bild": "a dwarf at a forge squinting in pain as a fly buzzes near his eye, red glowing fire, sparks"
+      },
+      {
+        "text": "Aun así, nunca falla el golpe, vuelve solo a su mano y se achica para llevarlo en la *camisa*.",
+        "bild": "Thor, a muscular red-bearded god with braided beard, in Viking clothing, catching a flying short-handled hammer in his iron-gloved hand, lightning in the sky"
+      },
+      {
+        "text": "Con Mjölnir protege a dioses y humanos de los *gigantes*, y por eso los vikingos llevaban su martillo colgado al cuello.",
+        "bild": "a small silver Thor's hammer pendant on a leather cord around the neck of a Viking man, close to his chest, firelight"
+      },
+      {
+        "text": "Pero una mañana, Thor se despertó y Mjölnir ya no *estaba*. Esa historia te la contamos el jueves.",
+        "bild": "Thor, a muscular red-bearded god with braided beard, in Viking clothing, sitting up in bed in a wooden Viking hall at dawn, looking around in shock, his hands empty"
+      }
+    ],
+    "frage": "¿Qué tesoro de Thor elegirías vos?",
+    "hashtags": [
+      "#thor",
+      "#mjolnir"
+    ]
   }
 }
