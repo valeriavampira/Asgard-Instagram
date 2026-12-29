@@ -42,7 +42,7 @@
   ],
   "freigabe": {
     "datum": "2026-12-29",
-    "status": "wartet",
+    "status": "skip",
     "schluessel": "337a2552",
     "nachricht": 15,
     "posts": {
@@ -157,7 +157,7 @@
       }
     }
   },
-  "telegram_offset": 142054197,
+  "telegram_offset": 142054198,
   "tagesstory": {
     "zuletzt": "2026-12-28",
     "benutzt": [
