@@ -4,8 +4,8 @@
     "reel": []
   },
   "zuletzt": {
-    "reel": "2026-12-25",
-    "story": "2026-12-25"
+    "reel": "2026-12-30",
+    "story": "2026-12-30"
   },
   "heute_bild": {},
   "token_erneuert": "2026-12-17",
@@ -38,11 +38,12 @@
     "erz:The Origin of Mjolnir",
     "edda:fenrir",
     "edda:yule",
-    "edda:jul-folclore"
+    "edda:jul-folclore",
+    "edda:thor"
   ],
   "freigabe": {
     "datum": "2026-12-30",
-    "status": "frei",
+    "status": "gepostet",
     "schluessel": "760d8e36",
     "nachricht": 18,
     "posts": {
