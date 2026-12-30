@@ -89,6 +89,21 @@ def tonspur(stimmen, dauern, ziel):
     _ff([*eingang, "-filter_complex", filt, "-map", "[a]", "-c:a", "pcm_s16le", ziel])
 
 
+# Wasserzeichen (Logo) oben rechts in jedem Reel; fehlt die Datei, gibt es keins
+WASSERZEICHEN = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "content", "marca", "logo.png")
+
+
+def wasserzeichen(video, ziel, logo=WASSERZEICHEN, breite=200, deckkraft=0.8):
+    """Legt das Logo halbtransparent oben rechts aufs Video (unter der Kamera-Taste von Instagram).
+    Gibt den Pfad des Videos zurück, das weiterverwendet werden soll."""
+    if not logo or not os.path.exists(logo):
+        return video
+    _ff(["-i", video, "-i", logo, "-filter_complex",
+         f"[1:v]scale={breite}:-1,format=rgba,colorchannelmixer=aa={deckkraft}[l];[0:v][l]overlay=W-w-36:150,"
+         "format=yuv420p", "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", ziel])
+    return ziel
+
+
 def fertigstellen(video, ziel, gesamt, stimme=None, musik=None, musik_lautstaerke=0.3):
     """Video + optional Sprecher + optional Musik (gedämpft, Ende ausgeblendet)."""
     args, filter_teile, n = ["-i", video], [], 1

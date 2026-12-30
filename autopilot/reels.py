@@ -225,6 +225,7 @@ def geschichten_reel(cfg, skript, ziel, musik=None, sprecher=None, bild_quelle=N
 
         stumm = os.path.join(arbeit, "stumm.mp4")
         video.zusammenfuegen(clips, dauern, stumm)
+        stumm = video.wasserzeichen(stumm, os.path.join(arbeit, "stumm_logo.mp4"))
         stimme = None
         if sprecher:
             stimme = os.path.join(arbeit, "stimme.wav")
@@ -357,6 +358,7 @@ def medien_reel(cfg, dateien, ziel, eintrag=None, musik=None):
             clips.append(c)
         stumm = os.path.join(arbeit, "stumm.mp4")
         video.zusammenfuegen(clips, dauern, stumm)
+        stumm = video.wasserzeichen(stumm, os.path.join(arbeit, "stumm_logo.mp4"))
         gesamt = sum(dauern)
         video.fertigstellen(stumm, ziel, gesamt, None, musik, cfg["musik_lautstaerke"])
 
