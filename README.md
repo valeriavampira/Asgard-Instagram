@@ -1,0 +1,9 @@
+## Preview (nothing was posted)
+
+Download it below under **Artifacts** → *preview*.
+
+- **Reel**: Thor podía comerse a sus cabras a la noche... y a la mañana seguían vivas.
+  Caption: `Thor podía comerse a sus cabras a la noche... y a la mañana seguían vivas.  ¿Qué tesoro de Thor elegirías vos? 👇  Basado en la Edda prosaica (Gylfaginning XXI y XLIV, Skáldskaparmál XXXV). Imágenes generadas con IA. Imagen de portada: Max Koch / Wikimedia Commons (Public domain).  #thor #mjolnir #mitologianordica #vikingos #asgard #santelmo #buenosaires`
+  Script: Thor podía comerse a sus cabras a la noche... y a la mañana seguían vivas. / Thor es hijo de Odín y de Jörd, la Tierra misma, y el más fuerte de todos los dioses. / Es el dios del trueno: cuando cruza el cielo en su carro, retumba la tormenta. / Su carro lo tiran dos cabras, Tanngnjóstr y Tanngrisnir. / Si tiene hambre, las cocina, y a la mañana las revive bendiciendo sus pieles con el martillo. / Vive con su esposa Sif, la del cabello de oro, en Bilskirnir, un salón de 540 habitaciones. / Tiene un cinturón de fuerza, Megingjörd: cuando se lo pone, su fuerza crece la mitad más. / Y unos guantes de hierro, porque sin ellos no puede agarrar el mango del martillo. / Ese martillo es Mjölnir, y lo forjaron dos enanos, Brokk y Eitri, por una apuesta con Loki. / Loki, convertido en mosca, le picó el ojo a Brokk, y por eso el mango salió corto. / Aun así, nunca falla el golpe, vuelve solo a su mano y se achica para llevarlo en la camisa. / Con Mjölnir protege a dioses y humanos de los gigantes, y por eso los vikingos llevaban su martillo colgado al cuello. / Pero una mañana, Thor se despertó y Mjölnir ya no estaba. Esa historia te la contamos el jueves. / ¿Qué tesoro de Thor elegirías vos?
+  Source: la Edda prosaica (Gylfaginning XXI y XLIV, Skáldskaparmál XXXV) edda
+- **Story**: Thor podía comerse a sus cabras a la noche... y a la mañana seguían vivas.
