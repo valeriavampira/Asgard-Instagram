@@ -1,0 +1,20 @@
+{
+  "reel": {
+    "typ": "reel",
+    "datei": "ausgabe/reel_20261229_2116.mp4",
+    "titelbild": "ausgabe/reel_20261229_2116_titel.jpg",
+    "text": "Thor podía comerse a sus cabras a la noche... y a la mañana seguían vivas.",
+    "merken": [
+      "edda:thor"
+    ],
+    "caption": "Thor podía comerse a sus cabras a la noche... y a la mañana seguían vivas.\n\n¿Qué tesoro de Thor elegirías vos? 👇\n\nBasado en la Edda prosaica (Gylfaginning y Skáldskaparmál). Imágenes generadas con IA.\n\n#thor #mjolnir #mitologianordica #vikingos #asgard #santelmo #buenosaires",
+    "hintergrund": null
+  },
+  "story": {
+    "typ": "story",
+    "datei": "ausgabe/story_20261229_2120.jpg",
+    "caption": "",
+    "text": "Thor podía comerse a sus cabras a la noche... y a la mañana seguían vivas.",
+    "hintergrund": null
+  }
+}
