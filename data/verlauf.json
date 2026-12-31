@@ -4,8 +4,8 @@
     "reel": []
   },
   "zuletzt": {
-    "reel": "2026-12-30",
-    "story": "2026-12-30"
+    "reel": "2026-12-31",
+    "story": "2026-12-31"
   },
   "heute_bild": {},
   "token_erneuert": "2026-12-17",
@@ -39,11 +39,12 @@
     "edda:fenrir",
     "edda:yule",
     "edda:jul-folclore",
-    "edda:thor"
+    "edda:thor",
+    "edda:thrym"
   ],
   "freigabe": {
     "datum": "2026-12-31",
-    "status": "frei",
+    "status": "gepostet",
     "schluessel": "3e732746",
     "nachricht": 22,
     "posts": {
