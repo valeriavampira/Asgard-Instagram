@@ -22,7 +22,8 @@ Intended scene: {szene}
 Inspect the image slowly, figure by figure. Then answer ONLY with this JSON (compact, no comments; for groups and
 crowds list only the 5 most prominent figures):
 {{"tiere": [{{"art": "wolf", "beine": 4}}],
-  "personen": [{{"gesicht_ok": true, "arme": 2, "beine": 2}}],
+  "personen": [{{"koepfe": 1, "gesicht_ok": true, "arme": 2, "beine": 2}}],
+  "koepfe_gesamt": 1, "koerper_gesamt": 1,
   "schrift": false,
   "modern": false,
   "pflicht_erfuellt": true,
@@ -30,8 +31,12 @@ crowds list only the 5 most prominent figures):
 Rules for the fields:
 - "tiere": every animal you see with the number of legs you can COUNT (count each visible leg and paw;
   if two animals overlap, count carefully which legs belong to which). Birds have 2 legs.
-- "personen": every person or creature with a human-like body: is the face well-formed (not missing, blank,
+- "personen": every person or creature with a human-like body: how many heads are attached to THIS body (look
+  closely where two figures stand close together: two heads growing out of one coat or one pair of shoulders
+  means "koepfe": 2, unless the scene asks for a many-headed giant), is the face well-formed (not missing, blank,
   melted or monstrous unless the scene asks for a monster), and how many arms and legs are attached.
+- "koepfe_gesamt" / "koerper_gesamt": count all human-like heads and all human-like bodies (torsos)
+  separately. Heads without their own torso are a defect.
 - "schrift": true if there is ANY text, letters, writing-like scribbles, signature or watermark.
 - "modern": true only for clearly modern things (cars, phones, power lines, modern buildings or clothes).
 - "pflicht_erfuellt": false if the MUST point above is not clearly visible exactly as described
@@ -163,6 +168,11 @@ def auswerten(daten, pflicht=""):
         if beine and beine != soll:
             fehler.insert(0, f"{art or 'animal'} with {beine} legs")
     for p in daten.get("personen") or []:
+        try:
+            if int(p.get("koepfe", 1)) > 1:
+                fehler.insert(0, "a figure with two heads")
+        except (TypeError, ValueError):
+            pass
         if p.get("gesicht_ok") is False:
             fehler.insert(0, "a face is missing or deformed")
         for teil, soll in (("arme", 2), ("beine", 2)):
@@ -172,6 +182,11 @@ def auswerten(daten, pflicht=""):
                 continue
             if n > soll:
                 fehler.insert(0, f"a person with {n} {'arms' if teil == 'arme' else 'legs'}")
+    try:
+        if int(daten.get("koepfe_gesamt", 0)) > int(daten.get("koerper_gesamt", 99)) >= 1:
+            fehler.insert(0, "more heads than bodies (a body with two heads)")
+    except (TypeError, ValueError):
+        pass
     if daten.get("schrift"):
         fehler.insert(0, "text or writing in the image")
     if daten.get("modern"):
