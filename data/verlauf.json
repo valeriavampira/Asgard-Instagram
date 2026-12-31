@@ -42,32 +42,32 @@
     "edda:thor"
   ],
   "freigabe": {
-    "datum": "2026-12-30",
-    "status": "gepostet",
-    "schluessel": "760d8e36",
-    "nachricht": 18,
+    "datum": "2026-12-31",
+    "status": "frei",
+    "schluessel": "3e732746",
+    "nachricht": 22,
     "posts": {
       "reel": {
         "typ": "reel",
-        "datei": "ausgabe/reel_20261229_2116.mp4",
-        "titelbild": "ausgabe/reel_20261229_2116_titel.jpg",
-        "text": "Thor podía comerse a sus cabras a la noche... y a la mañana seguían vivas.",
+        "datei": "ausgabe/reel_20261229_1405.mp4",
+        "titelbild": "ausgabe/reel_20261229_1405_titel.jpg",
+        "text": "Thor se despertó una mañana y su martillo ya no estaba.",
         "merken": [
-          "edda:thor"
+          "edda:thrym"
         ],
-        "caption": "Thor podía comerse a sus cabras a la noche... y a la mañana seguían vivas.\n\n¿Qué tesoro de Thor elegirías vos? 👇\n\nBasado en la Edda prosaica (Gylfaginning y Skáldskaparmál). Imágenes generadas con IA.\n\n#thor #mjolnir #mitologianordica #vikingos #asgard #santelmo #buenosaires",
+        "caption": "Thor se despertó una mañana y su martillo ya no estaba.\n\n¿El plan de Loki fue genial o absurdo? 👇\n\nBasado en la Edda poética (Þrymskviða). Imágenes generadas con IA.\n\n#thor #mjolnir #mitologianordica #vikingos #asgard #santelmo #buenosaires",
         "hintergrund": null
       },
       "story": {
         "typ": "story",
-        "datei": "ausgabe/story_20261229_2120.jpg",
+        "datei": "ausgabe/story_20261229_1413.jpg",
         "caption": "",
-        "text": "Thor podía comerse a sus cabras a la noche... y a la mañana seguían vivas.",
+        "text": "Thor se despertó una mañana y su martillo ya no estaba.",
         "hintergrund": null
       }
     }
   },
-  "telegram_offset": 142054199,
+  "telegram_offset": 142054200,
   "tagesstory": {
     "zuletzt": "2026-12-30",
     "benutzt": [
