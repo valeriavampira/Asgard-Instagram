@@ -24,6 +24,7 @@ crowds list only the 5 most prominent figures):
 {{"tiere": [{{"art": "wolf", "beine": 4}}],
   "personen": [{{"koepfe": 1, "gesicht_ok": true, "arme": 2, "beine": 2}}],
   "koepfe_gesamt": 1, "koerper_gesamt": 1,
+  "schwebt": false,
   "schrift": false,
   "modern": false,
   "pflicht_erfuellt": true,
@@ -37,6 +38,9 @@ Rules for the fields:
   melted or monstrous unless the scene asks for a monster), and how many arms and legs are attached.
 - "koepfe_gesamt" / "koerper_gesamt": count all human-like heads and all human-like bodies (torsos)
   separately. Heads without their own torso are a defect.
+- "schwebt": true only if a person or animal that should stand, walk or run clearly floats: its shadow is far
+  away from its feet, or it hangs in the air with no contact to the ground, and the scene does not ask for
+  flying (Valkyries, birds, gods in the sky) or jumping. A runner with one foot just lifted is normal.
 - "schrift": true if there is ANY text, letters, writing-like scribbles, signature or watermark.
 - "modern": true only for clearly modern things (cars, phones, power lines, modern buildings or clothes).
 - "pflicht_erfuellt": false if the MUST point above is not clearly visible exactly as described
@@ -187,6 +191,8 @@ def auswerten(daten, pflicht=""):
             fehler.insert(0, "more heads than bodies (a body with two heads)")
     except (TypeError, ValueError):
         pass
+    if daten.get("schwebt"):
+        fehler.insert(0, "a figure floats above the ground (shadow detached)")
     if daten.get("schrift"):
         fehler.insert(0, "text or writing in the image")
     if daten.get("modern"):
